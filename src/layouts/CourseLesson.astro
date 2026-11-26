@@ -1,6 +1,7 @@
 ---
 import '../styles/courses/lesson.css';
 import '../styles/courses/navigation.css';
+import '../styles/courses/readability.css';
 import CourseHeader from '../components/courses/CourseHeader.astro';
 import LessonSlide from '../components/courses/LessonSlide.astro';
 import LessonNotes from '../components/courses/LessonNotes.astro';
@@ -31,17 +32,19 @@ const firstPart = lesson.parts[0];
       <div class="lesson-bar"><div class="lesson-context"><p><span id="part-number" set:text={firstPart.title.slice(0, 2)}></span> <span id="part-title" set:text={firstPart.title.slice(3)}></span></p></div><label for="part-select" class="part-label">하위 파트</label><select id="part-select" disabled aria-label="하위 파트 선택">
         {lesson.parts.map((part) => <option value={part.start} data-summary={part.summary}>{part.title}</option>)}
       </select><button type="button" class="btn btn-ghost next-core" id="next-core">다음 핵심</button></div>
-      <deck-stage width="1920" height="1080" no-rail fit-container aria-label={`Day ${lesson.day} ${lesson.title}`}>
+      <deck-stage width="1920" height="1080" no-rail fit-container style={`--page-foot-note: ${JSON.stringify(`${chapter.program} ${chapter.cohort}기 · ${chapter.title}`)}`} aria-label={`Day ${lesson.day} ${lesson.title}`}>
         <Fragment>{lesson.slides.map((slide) => <LessonSlide slide={slide} day={lesson.day} assetBase={assetBase} />)}</Fragment>
       </deck-stage>
       <div id="mobile-reading" class="mobile-reading" aria-label="모바일 읽기 자료"></div>
       <div class="lesson-footer" role="contentinfo" aria-label="현재 학습 위치"><span id="reading-location">{lesson.day}일차 · {firstPart.title}</span><span id="reading-position">전체 내용 1 / {lesson.slides.length}</span></div>
       <LessonNotes slides={lesson.slides} assetBase={assetBase} />
     </main>
+    <dialog class="lesson-image-dialog" aria-labelledby="image-title"><header><h2 id="image-title">교안 이미지 확대</h2><form method="dialog"><button type="submit" class="btn btn-secondary btn-icon" aria-label="확대 보기 닫기" title="닫기 (Esc)"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18" /></svg></button></form></header><img alt="" /></dialog>
     <noscript>강의 탐색에는 JavaScript가 필요합니다.</noscript>
     <script>
       import '../scripts/courses/lesson.js';
       import '../scripts/courses/navigation.js';
+      import '../scripts/courses/images.js';
     </script>
   </body>
 </html>

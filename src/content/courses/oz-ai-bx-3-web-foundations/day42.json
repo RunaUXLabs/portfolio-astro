@@ -1,0 +1,640 @@
+{
+  "day": 42,
+  "title": "코드를 모르는 디자이너가 웹을 이해하는 가장 빠른 길",
+  "legacyFile": "index.html",
+  "lectureMinutes": 150,
+  "assignmentMinutes": 60,
+  "parts": [
+    {
+      "start": 0,
+      "title": "01 브랜드에서 웹으로",
+      "summary": "기존 브랜드의 문장을 웹 파일과 연결합니다."
+    },
+    {
+      "start": 4,
+      "title": "02 내용과 역할 나누기",
+      "summary": "태그·영역·제목·목록·링크를 직접 작성합니다."
+    },
+    {
+      "start": 9,
+      "title": "03 실행하고 확인하기",
+      "summary": "단계별 예시와 개발자 도구로 결과를 확인합니다."
+    },
+    {
+      "start": 12,
+      "title": "04 데일리 과제",
+      "summary": "내 브랜드 HTML과 역할 설명을 제출합니다."
+    }
+  ],
+  "slides": [
+    {
+      "id": "D42-L01",
+      "label": "어제의 브랜드와 오늘의 웹",
+      "role": "core",
+      "className": "",
+      "titleHtml": "브랜드의 첫 문장을<br>웹페이지에 직접 담습니다.",
+      "blocks": [
+        {
+          "type": "steps",
+          "items": [
+            {
+              "labelHtml": "가져올 것",
+              "bodyHtml": "Day 41의 브랜드 이름·타깃·첫 화면 카피"
+            },
+            {
+              "labelHtml": "오늘 할 일",
+              "bodyHtml": "내용을 나누고 HTML로 작성한 뒤 브라우저에서 확인"
+            },
+            {
+              "labelHtml": "남길 것",
+              "bodyHtml": "작은 HTML 페이지와 영역별 역할 설명"
+            }
+          ]
+        }
+      ],
+      "actionLabel": "함께 확인",
+      "actionHtml": "기존 기획안에서 제목과 설명으로 쓸 문장을 하나씩 고르세요.",
+      "notes": {
+        "briefHtml": "<h3>어제의 브랜드와 오늘의 웹</h3><p>기존 기획안에서 제목과 설명으로 쓸 문장을 하나씩 고르세요.</p>",
+        "summary": "예시·직접 해보기·완료 기준 펼치기",
+        "bodyHtml": "<p>예시의 맛길은 수업용 가상 브랜드입니다. 실제 판매나 신청 기능은 없습니다. 자신의 브랜드 기획을 사용해도 됩니다.</p><p>준비되지 않은 내용은 예시로 연습하고 가상 자료임을 표시하세요. 아직 새 서비스를 완성하는 단계는 아닙니다.</p>"
+      },
+      "demoLinks": [
+        {
+          "label": "HTML 구조 시연",
+          "path": "day/42/demo/"
+        },
+        {
+          "label": "디자인 참고 화면",
+          "path": "day/42/design/"
+        }
+      ]
+    },
+    {
+      "id": "D42-L02",
+      "label": "오늘 끝나면",
+      "role": "core",
+      "className": "",
+      "titleHtml": "화면의 내용과 역할을<br>코드에서 찾을 수 있습니다.",
+      "blocks": [
+        {
+          "type": "steps",
+          "items": [
+            {
+              "labelHtml": "읽기",
+              "bodyHtml": "제목·설명·메뉴가 어떤 태그인지 찾기"
+            },
+            {
+              "labelHtml": "쓰기",
+              "bodyHtml": "태그 안에 내 문장을 넣고 저장하기"
+            },
+            {
+              "labelHtml": "확인",
+              "bodyHtml": "어떤 영역 안에 무엇이 들어 있는지 설명하기"
+            }
+          ]
+        }
+      ],
+      "actionLabel": "함께 확인",
+      "actionHtml": "태그를 외우기보다 지금 화면의 역할을 설명해 보세요.",
+      "notes": {
+        "briefHtml": "<h3>오늘 끝나면</h3><p>태그를 외우기보다 지금 화면의 역할을 설명해 보세요.</p>",
+        "summary": "예시·직접 해보기·완료 기준 펼치기",
+        "bodyHtml": "<p>오늘은 첫 문장 → 큰 영역 → 주제별 구역 → 목록과 링크 순서로 진행합니다. 색·간격·카드 배치는 다음 시간에 CSS로 추가합니다.</p>"
+      }
+    },
+    {
+      "id": "D42-L03",
+      "label": "구조·모양·추가 동작",
+      "role": "core",
+      "className": "",
+      "titleHtml": "같은 내용도<br>보이는 모양은 달라질 수 있습니다.",
+      "blocks": [
+        {
+          "type": "steps",
+          "items": [
+            {
+              "labelHtml": "HTML",
+              "bodyHtml": "제목·문단·링크 등 내용과 의미"
+            },
+            {
+              "labelHtml": "CSS",
+              "bodyHtml": "글자 크기·색·간격·배치"
+            },
+            {
+              "labelHtml": "JavaScript",
+              "bodyHtml": "상태 변화나 추가 상호작용 구현"
+            }
+          ]
+        }
+      ],
+      "actionLabel": "함께 확인",
+      "actionHtml": "디자인 참고 화면과 기본 HTML에서 같은 문장을 찾아보세요.",
+      "notes": {
+        "briefHtml": "<h3>구조·모양·추가 동작</h3><p>디자인 참고 화면과 기본 HTML에서 같은 문장을 찾아보세요.</p>",
+        "summary": "예시·직접 해보기·완료 기준 펼치기",
+        "bodyHtml": "<p><a href=\"/portfolio-astro/courses/oz-ai-bx-3-web-foundations/day/42/demo/\" target=\"_blank\" rel=\"noopener\">코드와 결과를 나란히 보기 →</a></p><p><a href=\"/portfolio-astro/courses/oz-ai-bx-3-web-foundations/day/42/design/\" target=\"_blank\" rel=\"noopener\">디자인 참고 화면 열기 →</a></p><p>두 화면은 같은 내용을 사용합니다. 디자인 참고 화면에만 CSS가 적용되어 있습니다. HTML의 링크 이동처럼 JavaScript 없이 가능한 동작도 있습니다. 세 역할이 반드시 세 파일로 나뉘어야 한다는 뜻은 아닙니다.</p>"
+      }
+    },
+    {
+      "id": "D42-L04",
+      "label": "파일과 브라우저",
+      "role": "reference",
+      "className": "",
+      "titleHtml": "파일을 저장하고<br>브라우저에서 결과를 확인합니다.",
+      "blocks": [
+        {
+          "type": "steps",
+          "items": [
+            {
+              "labelHtml": "작성",
+              "bodyHtml": "VS Code에서 작업 폴더와 index.html 열기"
+            },
+            {
+              "labelHtml": "저장",
+              "bodyHtml": "body 안의 내용 수정 후 저장"
+            },
+            {
+              "labelHtml": "확인",
+              "bodyHtml": "같은 파일을 브라우저에서 열고 새로고침"
+            }
+          ]
+        }
+      ],
+      "actionLabel": "함께 확인",
+      "actionHtml": "제목 문장 한 곳을 바꾸고 실제 화면이 바뀌는지 확인하세요.",
+      "notes": {
+        "briefHtml": "<h3>파일과 브라우저</h3><p>제목 문장 한 곳을 바꾸고 실제 화면이 바뀌는지 확인하세요.</p>",
+        "summary": "예시·직접 해보기·완료 기준 펼치기",
+        "bodyHtml": "<p>처음에는 새 작업 폴더에 index.html을 만듭니다. 시연 보드의 ‘시작 코드 보기’에서 문서 뼈대를 참고하세요. body 안이 주석뿐이면 빈 화면이 정상입니다.</p><p>변경이 보이지 않으면 저장 여부와 브라우저가 열고 있는 파일 경로부터 확인합니다. 문자는 UTF-8로 저장합니다.</p><a href=\"/portfolio-astro/courses/oz-ai-bx-3-web-foundations/day/42/demo/\" target=\"_blank\" rel=\"noopener\">코드와 결과를 나란히 보기 →</a>"
+      }
+    },
+    {
+      "id": "D42-L05",
+      "label": "태그와 속성",
+      "role": "core",
+      "className": "",
+      "titleHtml": "내용에 이름을 붙이면<br>브라우저가 역할을 읽습니다.",
+      "blocks": [
+        {
+          "type": "steps",
+          "items": [
+            {
+              "labelHtml": "태그",
+              "bodyHtml": "h1은 대표 제목, p는 문단"
+            },
+            {
+              "labelHtml": "포함 관계",
+              "bodyHtml": "여는 태그와 닫는 태그 사이에 내용 배치"
+            },
+            {
+              "labelHtml": "속성",
+              "bodyHtml": "href처럼 요소에 필요한 정보를 추가"
+            }
+          ]
+        }
+      ],
+      "actionLabel": "함께 확인",
+      "actionHtml": "h1과 p를 한 줄씩 직접 작성하고 문장을 바꾸세요.",
+      "notes": {
+        "briefHtml": "<h3>태그와 속성</h3><p>h1과 p를 한 줄씩 직접 작성하고 문장을 바꾸세요.</p>",
+        "summary": "예시·직접 해보기·완료 기준 펼치기",
+        "bodyHtml": "<pre><code>&lt;h1&gt;오늘 저녁, 무엇을 먹을지 막막할 때&lt;/h1&gt;\n&lt;p&gt;메뉴의 구성과 조리 방법을 살펴보세요.&lt;/p&gt;</code></pre><p>h1의 기본 글자가 커 보여도 의미는 대표 제목입니다. 글자 크기는 CSS로 조정할 수 있습니다. 모든 HTML 요소에 닫는 태그가 있는 것은 아닙니다. img 같은 요소는 별도 형태로 배웁니다.</p>"
+      }
+    },
+    {
+      "id": "D42-L06",
+      "label": "큰 영역 나누기",
+      "role": "core",
+      "className": "",
+      "titleHtml": "상단 안내·핵심 내용·마무리 정보를<br>먼저 구분합니다.",
+      "blocks": [
+        {
+          "type": "steps",
+          "items": [
+            {
+              "labelHtml": "header",
+              "bodyHtml": "브랜드 이름과 상단 안내"
+            },
+            {
+              "labelHtml": "main",
+              "bodyHtml": "이 페이지의 핵심 내용"
+            },
+            {
+              "labelHtml": "footer",
+              "bodyHtml": "마무리 안내와 관련 정보"
+            }
+          ]
+        }
+      ],
+      "actionLabel": "함께 확인",
+      "actionHtml": "제목과 설명을 main 안으로 넣고 위아래 영역을 추가하세요.",
+      "notes": {
+        "briefHtml": "<h3>큰 영역 나누기</h3><p>제목과 설명을 main 안으로 넣고 위아래 영역을 추가하세요.</p>",
+        "summary": "예시·직접 해보기·완료 기준 펼치기",
+        "bodyHtml": "<p>오늘은 페이지 수준의 header·main·footer를 사용합니다. header와 footer는 다른 문맥에서도 쓰일 수 있습니다.</p><p>들여쓰기는 포함 관계를 읽기 쉽게 합니다. 실제 관계는 태그의 중첩으로 정해집니다. 브라우저가 잘못된 코드를 보정해 보여줄 수 있으니 화면이 보인다는 사실만으로 문법이 맞다고 판단하지 않습니다.</p><a href=\"/portfolio-astro/courses/oz-ai-bx-3-web-foundations/day/42/demo/\" target=\"_blank\" rel=\"noopener\">코드와 결과를 나란히 보기 →</a>"
+      }
+    },
+    {
+      "id": "D42-L07",
+      "label": "구조 그림",
+      "role": "reference",
+      "className": "",
+      "titleHtml": "큰 영역 안에<br>주제별 구역을 넣습니다.",
+      "blocks": [
+        {
+          "type": "html",
+          "html": "<img src=\"assets/structure.svg\" alt=\"header 안의 nav, main 안의 세 section, footer로 나뉜 맛길 페이지 구조\" style=\"display:block;width:100%;max-height:540px;object-fit:contain\" />"
+        }
+      ],
+      "actionLabel": "함께 확인",
+      "actionHtml": "그림에서 메뉴 구역과 그 구역의 제목을 짚어보세요.",
+      "notes": {
+        "briefHtml": "<h3>구조 그림</h3><p>그림에서 메뉴 구역과 그 구역의 제목을 짚어보세요.</p>",
+        "summary": "예시·직접 해보기·완료 기준 펼치기",
+        "bodyHtml": "<p>main 안에 첫 소개·오늘의 메뉴·브랜드 소개가 들어 있습니다. header 안에는 주요 이동 링크를 묶은 nav가 있습니다.</p><p>이것은 예시의 구조입니다. 모든 웹페이지에 똑같은 구역이나 태그 개수가 필요한 것은 아닙니다.</p>"
+      }
+    },
+    {
+      "id": "D42-L08",
+      "label": "주제와 제목 단계",
+      "role": "core",
+      "className": "",
+      "titleHtml": "주제가 달라지는 곳에서<br>구역과 제목을 정합니다.",
+      "blocks": [
+        {
+          "type": "steps",
+          "items": [
+            {
+              "labelHtml": "section",
+              "bodyHtml": "하나의 주제로 묶이는 구역"
+            },
+            {
+              "labelHtml": "h1 → h2 → h3",
+              "bodyHtml": "페이지 제목 → 구역 제목 → 구역 안의 하위 제목"
+            },
+            {
+              "labelHtml": "div",
+              "bodyHtml": "특정 의미 없이 요소를 묶을 때 사용하는 일반 컨테이너"
+            }
+          ]
+        }
+      ],
+      "actionLabel": "함께 확인",
+      "actionHtml": "소개와 메뉴 구역을 나누고 각각의 제목을 붙이세요.",
+      "notes": {
+        "briefHtml": "<h3>주제와 제목 단계</h3><p>소개와 메뉴 구역을 나누고 각각의 제목을 붙이세요.</p>",
+        "summary": "예시·직접 해보기·완료 기준 펼치기",
+        "bodyHtml": "<p>예: h1 ‘오늘 저녁, 무엇을 먹을지 막막할 때’ → h2 ‘오늘의 메뉴’ → h3 ‘구운 채소 한 그릇’.</p><p>글자를 작게 만들려고 h1을 h3으로 바꾸지 않습니다. 시각적 상자를 모두 section으로 만들거나 모든 카드에 article을 강제하지 않습니다. 구역의 의미를 먼저 판단하세요.</p>"
+      }
+    },
+    {
+      "id": "D42-L09",
+      "label": "목록과 이동",
+      "role": "core",
+      "className": "",
+      "titleHtml": "반복되는 내용은 목록으로,<br>이동할 곳은 링크로 연결합니다.",
+      "blocks": [
+        {
+          "type": "steps",
+          "items": [
+            {
+              "labelHtml": "ul·li",
+              "bodyHtml": "메뉴 목록과 개별 메뉴 항목"
+            },
+            {
+              "labelHtml": "nav",
+              "bodyHtml": "주요 이동 링크를 묶는 영역"
+            },
+            {
+              "labelHtml": "a",
+              "bodyHtml": "다른 페이지나 같은 페이지의 구역으로 이동"
+            }
+          ]
+        }
+      ],
+      "actionLabel": "함께 확인",
+      "actionHtml": "메뉴 2개를 목록으로 쓰고 메뉴 구역으로 가는 링크를 만드세요.",
+      "notes": {
+        "briefHtml": "<h3>목록과 이동</h3><p>메뉴 2개를 목록으로 쓰고 메뉴 구역으로 가는 링크를 만드세요.</p>",
+        "summary": "예시·직접 해보기·완료 기준 펼치기",
+        "bodyHtml": "<pre><code>&lt;a href=\"#menus\"&gt;오늘의 메뉴 보기&lt;/a&gt;\n&lt;section id=\"menus\"&gt;\n  &lt;h2&gt;오늘의 메뉴&lt;/h2&gt;\n&lt;/section&gt;</code></pre><p>href에는 #menus, 목적지에는 id=\"menus\"를 씁니다. id는 문서 안에서 중복되지 않게 합니다. 링크는 이동, button은 동작을 실행할 때 사용합니다.</p><a href=\"/portfolio-astro/courses/oz-ai-bx-3-web-foundations/day/42/demo/\" target=\"_blank\" rel=\"noopener\">코드와 결과를 나란히 보기 →</a>"
+      }
+    },
+    {
+      "id": "D42-L10",
+      "label": "작성하고 비교하기",
+      "role": "core",
+      "className": "",
+      "titleHtml": "한 번에 전부 쓰지 않고<br>한 단계씩 실행합니다.",
+      "blocks": [
+        {
+          "type": "steps",
+          "items": [
+            {
+              "labelHtml": "1·2단계",
+              "bodyHtml": "첫 문장 작성 → header·main·footer 추가"
+            },
+            {
+              "labelHtml": "3단계",
+              "bodyHtml": "section과 제목으로 내용 구분"
+            },
+            {
+              "labelHtml": "4단계",
+              "bodyHtml": "목록과 링크 연결"
+            }
+          ]
+        }
+      ],
+      "actionLabel": "함께 확인",
+      "actionHtml": "지금 작성한 파일을 같은 단계의 예시와 비교하세요.",
+      "notes": {
+        "briefHtml": "<h3>작성하고 비교하기</h3><p>지금 작성한 파일을 같은 단계의 예시와 비교하세요.</p>",
+        "summary": "예시·직접 해보기·완료 기준 펼치기",
+        "bodyHtml": "<p><a href=\"/portfolio-astro/courses/oz-ai-bx-3-web-foundations/day/42/demo/\" target=\"_blank\" rel=\"noopener\">코드와 결과를 나란히 보기 →</a></p><p>시연 보드의 코드는 설명용 예시입니다. VS Code에서 수정한 파일이 보드에 자동 반영되는 것은 아닙니다. 자신의 파일을 브라우저로 따로 열어 확인하세요.</p><p>aria-label과 aria-labelledby는 영역의 이름을 연결하는 보조 속성입니다. 오늘은 제공된 예시에서 역할을 짚고 암기 범위를 늘리지 않습니다.</p>"
+      },
+      "demoLinks": [
+        {
+          "label": "HTML 구조 시연",
+          "path": "day/42/demo/"
+        },
+        {
+          "label": "디자인 참고 화면",
+          "path": "day/42/design/"
+        }
+      ]
+    },
+    {
+      "id": "D42-L11",
+      "label": "개발자 도구로 확인",
+      "role": "reference",
+      "className": "",
+      "titleHtml": "화면에서 고른 요소가<br>코드의 어디인지 찾습니다.",
+      "blocks": [
+        {
+          "type": "steps",
+          "items": [
+            {
+              "labelHtml": "선택",
+              "bodyHtml": "브라우저에서 우클릭 → 검사"
+            },
+            {
+              "labelHtml": "범위",
+              "bodyHtml": "요소 선택으로 제목·메뉴·본문 위치 확인"
+            },
+            {
+              "labelHtml": "비교",
+              "bodyHtml": "선택한 요소의 부모와 자식 확인"
+            }
+          ]
+        }
+      ],
+      "actionLabel": "함께 확인",
+      "actionHtml": "제목과 메뉴 구역을 각각 선택하고 어떤 태그인지 말해보세요.",
+      "notes": {
+        "briefHtml": "<h3>개발자 도구로 확인</h3><p>제목과 메뉴 구역을 각각 선택하고 어떤 태그인지 말해보세요.</p>",
+        "summary": "예시·직접 해보기·완료 기준 펼치기",
+        "bodyHtml": "<p>개발자 도구에서 문구를 바꾼 뒤 새로고침하면 원래 내용으로 돌아갑니다. 원본 파일 수정은 VS Code에서 저장합니다.</p><p>실제 사이트에 시맨틱 태그가 없으면 실제 태그와 추정 역할을 구분해 기록합니다. div의 class 이름을 header로 적었다고 접근성 역할이 자동 부여되는 것은 아닙니다.</p>"
+      }
+    },
+    {
+      "id": "D42-L12",
+      "label": "오류를 찾는 순서",
+      "role": "core",
+      "className": "",
+      "titleHtml": "예상과 다르면<br>작은 부분부터 확인합니다.",
+      "blocks": [
+        {
+          "type": "steps",
+          "items": [
+            {
+              "labelHtml": "내용이 그대로",
+              "bodyHtml": "저장 여부와 열고 있는 파일 경로"
+            },
+            {
+              "labelHtml": "연결이 안 됨",
+              "bodyHtml": "href와 id의 철자·중복 여부"
+            },
+            {
+              "labelHtml": "구조가 이상함",
+              "bodyHtml": "여는 태그·닫는 태그·포함 관계"
+            }
+          ]
+        }
+      ],
+      "actionLabel": "함께 확인",
+      "actionHtml": "링크의 목적지 이름을 한 번 틀리게 쓴 뒤 찾아서 고쳐보세요.",
+      "notes": {
+        "briefHtml": "<h3>오류를 찾는 순서</h3><p>링크의 목적지 이름을 한 번 틀리게 쓴 뒤 찾아서 고쳐보세요.</p>",
+        "summary": "예시·직접 해보기·완료 기준 펼치기",
+        "bodyHtml": "<p>작업 사본에서 #menus를 #menu로 바꿔 확인하고 다시 복구합니다. 주소 끝이 바뀌는 것과 올바른 목적지로 이동하는 것은 다릅니다.</p><p>페이지가 짧으면 스크롤 이동이 작을 수 있습니다. 창의 높이를 줄여 확인하세요. 모르는 부분은 오류 화면과 질문을 남깁니다.</p>"
+      }
+    },
+    {
+      "id": "D42-L13",
+      "label": "오늘의 필수 과제",
+      "role": "task",
+      "className": "",
+      "titleHtml": "내 브랜드의 내용을 담은<br>HTML 한 페이지를 만듭니다.",
+      "blocks": [
+        {
+          "type": "steps",
+          "items": [
+            {
+              "labelHtml": "구조",
+              "bodyHtml": "header·main·footer와 본문 구역 2개 이상"
+            },
+            {
+              "labelHtml": "내용",
+              "bodyHtml": "제목 단계·설명·메뉴 목록"
+            },
+            {
+              "labelHtml": "이동",
+              "bodyHtml": "목적지가 있는 페이지 내부 링크 1개"
+            }
+          ]
+        }
+      ],
+      "actionLabel": "오늘의 과제",
+      "actionHtml": "자신의 브랜드 카피로 작성하고 저장한 파일을 다시 열어보세요.",
+      "notes": {
+        "briefHtml": "<h3>오늘의 필수 과제</h3><p>자신의 브랜드 카피로 작성하고 저장한 파일을 다시 열어보세요.</p>",
+        "summary": "예시·직접 해보기·완료 기준 펼치기",
+        "bodyHtml": "<p>브랜드 자료가 없으면 맛길 예시로 연습하고 가상 예시임을 표시합니다. CSS 스타일링과 실제 신청·결제 기능은 오늘 필수 범위가 아닙니다.</p><p>파일명은 index.html로 통일하고 관련 자료가 있다면 같은 작업 폴더 안에서 관리하세요.</p>"
+      }
+    },
+    {
+      "id": "D42-L14",
+      "label": "작성 예시와 기록",
+      "role": "task",
+      "className": "",
+      "titleHtml": "코드와 화면을 연결해<br>역할을 세 줄로 설명합니다.",
+      "blocks": [
+        {
+          "type": "table",
+          "headers": [
+            "영역",
+            "사용한 태그",
+            "이 영역이 하는 일"
+          ],
+          "rows": [
+            [
+              "상단 안내",
+              "header·nav",
+              "브랜드와 이동 메뉴 안내"
+            ],
+            [
+              "핵심 내용",
+              "main·section",
+              "소개와 메뉴를 주제별로 전달"
+            ],
+            [
+              "하단 정보",
+              "footer",
+              "가상 예시 안내와 처음으로 이동"
+            ]
+          ]
+        }
+      ],
+      "actionLabel": "오늘의 과제",
+      "actionHtml": "표의 빈칸을 자신의 페이지 기준으로 채우세요.",
+      "notes": {
+        "briefHtml": "<h3>작성 예시와 기록</h3><p>표의 빈칸을 자신의 페이지 기준으로 채우세요.</p>",
+        "summary": "예시·직접 해보기·완료 기준 펼치기",
+        "bodyHtml": "<p>예시: 상단 안내 / header·nav / 브랜드를 보여주고 메뉴 구역으로 이동한다.</p><p>코드 캡처와 실행 화면 캡처를 각 1장 남기세요. 캡처에는 설명할 요소가 읽혀야 합니다. 파일 자체도 제출 문서에서 찾을 수 있게 연결합니다.</p>"
+      }
+    },
+    {
+      "id": "D42-L15",
+      "label": "혼자 진행하는 순서",
+      "role": "task",
+      "className": "",
+      "titleHtml": "문장부터 쓰고<br>영역과 연결을 덧붙입니다.",
+      "blocks": [
+        {
+          "type": "steps",
+          "items": [
+            {
+              "labelHtml": "먼저",
+              "bodyHtml": "제목·설명을 입력하고 저장"
+            },
+            {
+              "labelHtml": "다음",
+              "bodyHtml": "큰 영역과 주제별 구역으로 묶기"
+            },
+            {
+              "labelHtml": "마지막",
+              "bodyHtml": "목록·링크를 넣고 실제로 클릭"
+            }
+          ]
+        }
+      ],
+      "actionLabel": "오늘의 과제",
+      "actionHtml": "막히면 직전 단계 예시를 참고하고 다음 변경 한 가지를 직접 해보세요.",
+      "notes": {
+        "briefHtml": "<h3>혼자 진행하는 순서</h3><p>막히면 직전 단계 예시를 참고하고 다음 변경 한 가지를 직접 해보세요.</p>",
+        "summary": "예시·직접 해보기·완료 기준 펼치기",
+        "bodyHtml": "<p>첫 문장이 보이는지 확인하기 전 전체 코드를 한 번에 붙여 넣지 마세요. 문장 수정 → 저장 → 새로고침을 반복해 내 파일이 맞는지 확인합니다.</p><p>남의 완성본과 똑같은 모양인지보다 내가 바꾼 태그가 어떤 역할인지 설명하는 것이 중요합니다.</p>"
+      }
+    },
+    {
+      "id": "D42-L16",
+      "label": "완료 기준",
+      "role": "task",
+      "className": "",
+      "titleHtml": "보이는 화면과<br>작성한 구조를 함께 확인합니다.",
+      "blocks": [
+        {
+          "type": "steps",
+          "items": [
+            {
+              "labelHtml": "실행",
+              "bodyHtml": "파일을 다시 열어도 작성한 내용이 보임"
+            },
+            {
+              "labelHtml": "구조",
+              "bodyHtml": "제목·본문 구역·메뉴의 포함 관계 설명 가능"
+            },
+            {
+              "labelHtml": "연결",
+              "bodyHtml": "내부 링크의 목적지가 있고 실제 이동 확인"
+            }
+          ]
+        }
+      ],
+      "actionLabel": "오늘의 과제",
+      "actionHtml": "세 기준을 직접 확인하고 미완료 항목은 질문과 함께 표시하세요.",
+      "notes": {
+        "briefHtml": "<h3>완료 기준</h3><p>세 기준을 직접 확인하고 미완료 항목은 질문과 함께 표시하세요.</p>",
+        "summary": "예시·직접 해보기·완료 기준 펼치기",
+        "bodyHtml": "<p>체크: 본문 구역 2개 이상 / 제목 단계 / 상단·본문·하단 구분 / 내부 링크 / 역할 설명 3행 / 코드·실행 화면 캡처 / HTML 파일 위치.</p><p>미완료 표시를 완료로 판단하지 않습니다. 어디까지 했고 무엇을 확인해야 하는지 구체적으로 적습니다.</p>"
+      }
+    },
+    {
+      "id": "D42-L17",
+      "label": "필수와 확장",
+      "role": "task",
+      "className": "",
+      "titleHtml": "필수 결과를 확인한 뒤<br>실제 웹의 구조를 더 살펴봅니다.",
+      "blocks": [
+        {
+          "type": "steps",
+          "items": [
+            {
+              "labelHtml": "필수",
+              "bodyHtml": "자신의 HTML·실행 화면·역할 설명"
+            },
+            {
+              "labelHtml": "확장",
+              "bodyHtml": "실제 사이트 한 영역의 태그와 역할 비교"
+            },
+            {
+              "labelHtml": "기록",
+              "bodyHtml": "바꾼 내용 또는 해결한 문제 한 가지"
+            }
+          ]
+        }
+      ],
+      "actionLabel": "오늘의 과제",
+      "actionHtml": "확장 활동은 필수 결과를 확인한 뒤 선택하세요.",
+      "notes": {
+        "briefHtml": "<h3>필수와 확장</h3><p>확장 활동은 필수 결과를 확인한 뒤 선택하세요.</p>",
+        "summary": "예시·직접 해보기·완료 기준 펼치기",
+        "bodyHtml": "<p>확장 예시: 실제 태그는 div이지만 화면상 메뉴를 묶는 역할로 보인다. 태그와 역할을 별도 열에 기록합니다.</p><p>모든 태그를 찾아야 한다고 생각하지 마세요. 없는 태그는 없다고 쓰고, 관찰과 추측을 구분합니다.</p>"
+      }
+    },
+    {
+      "id": "D42-L18",
+      "label": "다음 시간으로",
+      "role": "task",
+      "className": "",
+      "titleHtml": "오늘의 구조에<br>배치와 간격을 더합니다.",
+      "blocks": [
+        {
+          "type": "steps",
+          "items": [
+            {
+              "labelHtml": "오늘",
+              "bodyHtml": "어떤 내용이 어떤 구역 안에 있는지"
+            },
+            {
+              "labelHtml": "다음",
+              "bodyHtml": "안쪽 여백·내용 사이 간격·배치 방향"
+            },
+            {
+              "labelHtml": "준비",
+              "bodyHtml": "오늘 HTML과 대응하는 Figma 화면"
+            }
+          ]
+        }
+      ],
+      "actionLabel": "오늘의 과제",
+      "actionHtml": "HTML 파일을 보관하고 다음에 바꿔볼 배치 한 가지를 적으세요.",
+      "notes": {
+        "briefHtml": "<h3>다음 시간으로</h3><p>HTML 파일을 보관하고 다음에 바꿔볼 배치 한 가지를 적으세요.</p>",
+        "summary": "예시·직접 해보기·완료 기준 펼치기",
+        "bodyHtml": "<p>예: 메뉴 2개를 옆으로 놓고 싶다. 카드 안쪽에 여백을 두고 싶다.</p><p>Day 43에는 같은 파일에 CSS를 연결합니다. 디자인 참고 화면의 CSS 전체를 복사하는 대신 padding·gap·방향을 작은 규칙부터 작성합니다.</p>"
+      }
+    }
+  ]
+}

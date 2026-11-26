@@ -1,0 +1,645 @@
+{
+  "day": 43,
+  "title": "CSS는 그림이 아니라 레이아웃의 규칙이다",
+  "legacyFile": "day43.html",
+  "lectureMinutes": 150,
+  "assignmentMinutes": 60,
+  "parts": [
+    {
+      "start": 0,
+      "title": "01 구조에서 배치로",
+      "summary": "CSS 연결과 선택자를 확인합니다."
+    },
+    {
+      "start": 4,
+      "title": "02 공간과 배치 규칙",
+      "summary": "박스 모델과 Flexbox를 비교합니다."
+    },
+    {
+      "start": 9,
+      "title": "03 Figma와 결과 비교",
+      "summary": "설정과 실제 적용값을 연결합니다."
+    },
+    {
+      "start": 12,
+      "title": "04 데일리 과제",
+      "summary": "카드 배치와 비교표를 완성합니다."
+    }
+  ],
+  "slides": [
+    {
+      "id": "D43-L01",
+      "label": "어제의 구조, 오늘의 배치",
+      "role": "core",
+      "className": "",
+      "titleHtml": "같은 HTML에<br>배치 규칙을 더합니다.",
+      "blocks": [
+        {
+          "type": "steps",
+          "items": [
+            {
+              "labelHtml": "가져올 것",
+              "bodyHtml": "Day 42 HTML과 브랜드 소개 문장"
+            },
+            {
+              "labelHtml": "바꿀 것",
+              "bodyHtml": "카드 안쪽 여백·카드 사이 간격·배치 방향"
+            },
+            {
+              "labelHtml": "남길 것",
+              "bodyHtml": "HTML/CSS 파일과 Figma–CSS 비교표 3행"
+            }
+          ]
+        }
+      ],
+      "actionLabel": "직접 확인",
+      "actionHtml": "어제 만든 메뉴 목록에서 카드로 보여 줄 항목 2개를 찾으세요.",
+      "notes": {
+        "briefHtml": "<h3>어제의 구조, 오늘의 배치</h3><p>어제 만든 메뉴 목록에서 카드로 보여 줄 항목 2개를 찾으세요.</p>",
+        "summary": "예시·직접 해보기·완료 기준 펼치기",
+        "bodyHtml": "<p>맛길 예시도 어제의 제목·목록·링크를 유지합니다. 오늘은 목록에 class를 붙여 CSS를 적용합니다.</p><p>이 수업에서 카드는 제목과 설명을 한 묶음으로 보여 주는 화면 요소입니다. card라는 HTML 태그가 있는 것은 아닙니다. 목록 항목인 li에 card라는 class 이름을 붙여 사용합니다.</p>"
+      }
+    },
+    {
+      "id": "D43-L02",
+      "label": "시연 먼저 보기",
+      "role": "core",
+      "className": "",
+      "titleHtml": "어떤 값이 바뀌었는지<br>화면에서 찾아봅니다.",
+      "blocks": [
+        {
+          "type": "steps",
+          "items": [
+            {
+              "labelHtml": "관찰",
+              "bodyHtml": "카드 경계에서 글자까지의 거리"
+            },
+            {
+              "labelHtml": "비교",
+              "bodyHtml": "두 카드 사이의 빈 공간"
+            },
+            {
+              "labelHtml": "예측",
+              "bodyHtml": "가로 배치를 세로로 바꾸면 움직일 요소"
+            }
+          ]
+        }
+      ],
+      "actionLabel": "직접 확인",
+      "actionHtml": "변경 전 결과를 먼저 예상한 뒤 시연 값을 바꿔보세요.",
+      "notes": {
+        "briefHtml": "<h3>시연 먼저 보기</h3><p>변경 전 결과를 먼저 예상한 뒤 시연 값을 바꿔보세요.</p>",
+        "summary": "예시·직접 해보기·완료 기준 펼치기",
+        "bodyHtml": "<p><a href=\"/portfolio-astro/courses/oz-ai-bx-3-web-foundations/day/43/demo/\" target=\"_blank\" rel=\"noopener\">Day 43 CSS 시연 열기</a></p><p>padding → gap → flex-direction 순서로 한 번에 하나만 바꿉니다. 화면의 색은 공간을 구분하기 위한 수업용 표시입니다.</p><hr><h3>고급 시연 · 토스 첫 화면</h3><p><a href=\"/portfolio-astro/courses/oz-ai-bx-3-web-foundations/day/43/advanced/\" target=\"_blank\" rel=\"noopener\">토스 랜딩 스터디 열기</a></p><p>완성 화면 → 구조 보기 → HTML·CSS 순서로 봅니다. 상단 메뉴와 제목에서 오늘 배운 flex를 찾고, 여백·모서리·글자 크기를 바꿔 인상을 비교합니다. position(위치 지정)·영상 위에 겹치는 요소·폭에 따른 배치 전환은 선택 관찰입니다. 오늘의 필수 제출물은 기초 시연 수준의 카드 목록입니다.</p><p>토스의 실제 소스가 아닌 수업용 재구현입니다. 영상·이미지는 토스 공개 주소를 참조하므로 인터넷 연결이 필요합니다.</p>"
+      },
+      "demoLinks": [
+        {
+          "label": "기초 · CSS 배치",
+          "path": "day/43/demo/"
+        },
+        {
+          "label": "고급 · 토스 랜딩",
+          "path": "day/43/advanced/"
+        }
+      ]
+    },
+    {
+      "id": "D43-L03",
+      "label": "CSS 파일 연결",
+      "role": "core",
+      "className": "",
+      "titleHtml": "HTML은 내용과 구조를,<br>CSS는 표현 규칙을 담습니다.",
+      "blocks": [
+        {
+          "type": "steps",
+          "items": [
+            {
+              "labelHtml": "같은 폴더",
+              "bodyHtml": "index.html 옆에 style.css 만들기"
+            },
+            {
+              "labelHtml": "연결",
+              "bodyHtml": "head 안에 CSS 파일을 연결하는 link 태그 작성"
+            },
+            {
+              "labelHtml": "확인",
+              "bodyHtml": "body의 배경색을 바꾸고 저장·새로고침"
+            }
+          ]
+        }
+      ],
+      "actionLabel": "직접 확인",
+      "actionHtml": "배경색 하나를 바꿔 파일이 연결됐는지 확인하세요.",
+      "notes": {
+        "briefHtml": "<h3>CSS 파일 연결</h3><p>배경색 하나를 바꿔 파일이 연결됐는지 확인하세요.</p>",
+        "summary": "예시·직접 해보기·완료 기준 펼치기",
+        "bodyHtml": "<pre><code>&lt;link rel=&quot;stylesheet&quot; href=&quot;style.css&quot;&gt;</code></pre><pre><code>body { background: #f7f5ee; }</code></pre><p>링크는 head 안에 넣습니다. 두 파일을 모두 저장하고 브라우저를 새로고침하세요. style.css.txt로 저장되지 않았는지도 확인합니다.</p><p>이 link 태그는 사용자가 클릭하는 a 태그와 다릅니다. stylesheet는 연결할 파일이 스타일시트(CSS 파일)임을 나타냅니다.</p>"
+      }
+    },
+    {
+      "id": "D43-L04",
+      "label": "선택자와 class",
+      "role": "core",
+      "className": "",
+      "titleHtml": "어느 요소를 바꿀지<br>이름으로 지정합니다.",
+      "blocks": [
+        {
+          "type": "steps",
+          "items": [
+            {
+              "labelHtml": "HTML",
+              "bodyHtml": "목록에 class=\"cards\", 항목에 class=\"card\""
+            },
+            {
+              "labelHtml": "CSS",
+              "bodyHtml": ".cards는 목록, .card는 각 항목을 선택"
+            },
+            {
+              "labelHtml": "선언",
+              "bodyHtml": "속성: 값; 을 중괄호 안에 작성"
+            }
+          ]
+        }
+      ],
+      "actionLabel": "직접 확인",
+      "actionHtml": "카드 두 개에 같은 class를 붙이고 함께 바뀌는지 확인하세요.",
+      "notes": {
+        "briefHtml": "<h3>선택자와 class</h3><p>카드 두 개에 같은 class를 붙이고 함께 바뀌는지 확인하세요.</p>",
+        "summary": "예시·직접 해보기·완료 기준 펼치기",
+        "bodyHtml": "<pre><code>&lt;ul class=&quot;cards&quot;&gt;\n  &lt;li class=&quot;card&quot;&gt;첫 메뉴&lt;/li&gt;\n  &lt;li class=&quot;card&quot;&gt;둘째 메뉴&lt;/li&gt;\n&lt;/ul&gt;</code></pre><pre><code>.card { background: white; }</code></pre><p>class 속성에는 점을 넣지 않습니다. CSS의 .card에서만 점을 붙입니다.</p><p>선택자는 CSS를 적용할 대상을 찾는 표현입니다. 이 예시에서 .card는 class에 card가 포함된 모든 요소를 찾습니다. card와 cards는 개발자가 붙인 이름이며, CSS가 미리 정한 카드 종류가 아닙니다.</p>"
+      }
+    },
+    {
+      "id": "D43-L05",
+      "label": "박스 모델",
+      "role": "core",
+      "className": "",
+      "titleHtml": "내용 바깥에는<br>서로 다른 공간이 있습니다.",
+      "blocks": [
+        {
+          "type": "steps",
+          "items": [
+            {
+              "labelHtml": "padding",
+              "bodyHtml": "내용과 테두리 사이의 안쪽 공간"
+            },
+            {
+              "labelHtml": "border",
+              "bodyHtml": "박스의 경계"
+            },
+            {
+              "labelHtml": "margin",
+              "bodyHtml": "박스 바깥쪽 공간"
+            }
+          ]
+        }
+      ],
+      "actionLabel": "직접 확인",
+      "actionHtml": "카드 경계와 글자 사이를 가리키며 padding을 설명하세요.",
+      "notes": {
+        "briefHtml": "<h3>박스 모델</h3><p>카드 경계와 글자 사이를 가리키며 padding을 설명하세요.</p>",
+        "summary": "예시·직접 해보기·완료 기준 펼치기",
+        "bodyHtml": "<p>박스 모델은 요소의 내용 영역·padding·border·margin을 나누어 보는 방식입니다. 카드 테두리 안쪽에서 내용 영역이 시작되기 전까지가 padding입니다. 배경색은 내용 영역에도 칠해지므로 흰색 영역 전체를 padding이라고 부르지 않습니다.</p><p>기초 시연의 h3 기본 margin은 0으로 맞췄습니다. 제목에 margin이 있으면 테두리에서 글자까지의 거리에 그 여백도 더해질 수 있습니다. 개발자 도구의 박스 모델 표시에서 padding 값을 직접 확인하세요.</p>"
+      }
+    },
+    {
+      "id": "D43-L06",
+      "label": "padding과 gap",
+      "role": "core",
+      "className": "",
+      "titleHtml": "안쪽 여백과 요소 간격은<br>서로 다른 곳에 적용합니다.",
+      "blocks": [
+        {
+          "type": "steps",
+          "items": [
+            {
+              "labelHtml": "카드 자신",
+              "bodyHtml": ".card { padding: 24px; }"
+            },
+            {
+              "labelHtml": "목록 부모",
+              "bodyHtml": ".cards { display: flex; gap: 24px; }"
+            },
+            {
+              "labelHtml": "확인",
+              "bodyHtml": "안쪽만 바꾸기 → 카드 사이만 바꾸기"
+            }
+          ]
+        }
+      ],
+      "actionLabel": "직접 확인",
+      "actionHtml": "padding 12→24, gap 12→24를 각각 바꾸고 차이를 말해보세요.",
+      "notes": {
+        "briefHtml": "<h3>padding과 gap</h3><p>padding 12→24, gap 12→24를 각각 바꾸고 차이를 말해보세요.</p>",
+        "summary": "예시·직접 해보기·완료 기준 펼치기",
+        "bodyHtml": "<p>부모 요소는 다른 요소를 바로 감싸는 요소입니다. 이 예시에서 ul.cards가 부모이고, 그 안의 li.card 두 개가 직접 자식입니다.</p><p>gap은 이 목록의 카드 사이 간격입니다. 목록 가장자리의 여백은 목록의 padding, 카드 경계 안쪽의 여백은 각 카드의 padding입니다. 같은 속성도 어느 요소에 적용했는지 함께 읽습니다.</p><pre><code>.cards { list-style: none; margin: 0; padding: 0; }</code></pre><p>위 코드는 브라우저 기본 목록 표시·여백을 없애는 시작 단계입니다. 기초 시연은 영역 구분을 위해 이어서 .cards에 padding: 16px를 줬습니다. 조절기의 padding은 .card에 적용되며 목록의 16px는 그대로 남습니다.</p>"
+      },
+      "demoLinks": [
+        {
+          "label": "기초 · CSS 배치",
+          "path": "day/43/demo/"
+        },
+        {
+          "label": "고급 · 토스 랜딩",
+          "path": "day/43/advanced/"
+        }
+      ]
+    },
+    {
+      "id": "D43-L07",
+      "label": "폭을 읽는 방법",
+      "role": "reference",
+      "className": "",
+      "titleHtml": "지정한 폭에 무엇이<br>포함되는지 확인합니다.",
+      "blocks": [
+        {
+          "type": "steps",
+          "items": [
+            {
+              "labelHtml": "content-box",
+              "bodyHtml": "내용 폭 240 + 좌우 padding 합 48 + 좌우 border 합 4 = 292px"
+            },
+            {
+              "labelHtml": "border-box",
+              "bodyHtml": "테두리까지의 폭 240px, 내용 폭 188px"
+            },
+            {
+              "labelHtml": "공통 설정",
+              "bodyHtml": "box-sizing: border-box로 계산 기준 통일"
+            }
+          ]
+        }
+      ],
+      "actionLabel": "직접 확인",
+      "actionHtml": "개발자 도구에서 width와 padding을 함께 확인하세요.",
+      "notes": {
+        "briefHtml": "<h3>폭을 읽는 방법</h3><p>개발자 도구에서 width와 padding을 함께 확인하세요.</p>",
+        "summary": "예시·직접 해보기·완료 기준 펼치기",
+        "bodyHtml": "<pre><code>*, *::before, *::after { box-sizing: border-box; }</code></pre><p>계산 예시는 padding 24px, border 2px이며 margin은 포함하지 않습니다. flex로 줄어들지 않는 단독 박스로 비교하세요.</p><p><a href=\"https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Properties/box-sizing\">MDN: box-sizing</a></p><p>여기서 바깥 폭은 테두리 바깥쪽까지를 뜻합니다. margin을 포함한 점유 공간과 구분하세요. px는 이 예시에서 CSS 길이를 지정하는 단위이며 기기의 물리적 픽셀과 항상 일치하지 않습니다.</p>"
+      }
+    },
+    {
+      "id": "D43-L08",
+      "label": "배치를 정하는 부모",
+      "role": "core",
+      "className": "",
+      "titleHtml": "나란히 놓을 요소들의<br>부모에 flex를 적용합니다.",
+      "blocks": [
+        {
+          "type": "steps",
+          "items": [
+            {
+              "labelHtml": "부모",
+              "bodyHtml": "ul.cards에 display: flex"
+            },
+            {
+              "labelHtml": "직접 자식",
+              "bodyHtml": "li.card 두 개가 flex 항목"
+            },
+            {
+              "labelHtml": "카드 내부",
+              "bodyHtml": "제목·설명 배치는 카드 자체의 규칙으로 결정"
+            }
+          ]
+        }
+      ],
+      "actionLabel": "직접 확인",
+      "actionHtml": "display: flex를 어느 요소에 썼는지 코드에서 짚으세요.",
+      "notes": {
+        "briefHtml": "<h3>배치를 정하는 부모</h3><p>display: flex를 어느 요소에 썼는지 코드에서 짚으세요.</p>",
+        "summary": "예시·직접 해보기·완료 기준 펼치기",
+        "bodyHtml": "<pre><code>.cards {\n  display: flex;\n  gap: 24px;\n}\n.card { flex: 1; min-width: 0; }</code></pre><p>이 예시의 row 배치에서는 두 카드에 같은 flex 값을 주고 padding·border도 같게 맞춰 가로 공간을 나눕니다. flex: 1을 언제나 width: 50%와 같은 뜻으로 사용하지는 않습니다. column에서는 주축이 세로가 되며 부모의 높이 조건도 영향을 줍니다.</p><p>min-width: 0은 내용 때문에 생기는 기본 최소 너비 제한을 줄입니다. 긴 문자열의 줄바꿈 규칙은 별도로 확인해야 합니다.</p>"
+      }
+    },
+    {
+      "id": "D43-L09",
+      "label": "방향과 두 축",
+      "role": "core",
+      "className": "",
+      "titleHtml": "방향을 바꾸면<br>정렬의 기준축도 바뀝니다.",
+      "blocks": [
+        {
+          "type": "steps",
+          "items": [
+            {
+              "labelHtml": "row",
+              "bodyHtml": "이 예시에서 주축은 가로"
+            },
+            {
+              "labelHtml": "column",
+              "bodyHtml": "이 예시에서 주축은 세로"
+            },
+            {
+              "labelHtml": "정렬",
+              "bodyHtml": "justify-content는 주축, align-items는 교차축"
+            }
+          ]
+        }
+      ],
+      "actionLabel": "직접 확인",
+      "actionHtml": "flex-direction을 바꾸기 전에 주축의 방향을 손으로 가리켜 보세요.",
+      "notes": {
+        "briefHtml": "<h3>방향과 두 축</h3><p>flex-direction을 바꾸기 전에 주축의 방향을 손으로 가리켜 보세요.</p>",
+        "summary": "예시·직접 해보기·완료 기준 펼치기",
+        "bodyHtml": "<p>주축은 flex 항목이 놓이는 방향이고, 교차축은 그 방향에 수직인 축입니다. 이 수업처럼 왼쪽에서 오른쪽으로 쓰는 가로쓰기 문서에서 row는 가로, column은 세로 방향입니다.</p><p>flex-direction과 direction은 서로 다른 CSS 속성입니다. 이 실습에서 바꾸는 속성은 flex-direction입니다.</p><p>justify-content는 주축 방향으로 남는 공간을 배분합니다. flex: 1인 항목들이 공간을 이미 채웠다면 justify-content 값을 바꿔도 차이가 잘 보이지 않을 수 있습니다. align-items는 교차축 방향의 정렬을 정합니다.</p><p><a href=\"https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Properties/flex-direction\">MDN: flex-direction</a></p>"
+      }
+    },
+    {
+      "id": "D43-L10",
+      "label": "Figma와 CSS 연결",
+      "role": "core",
+      "className": "",
+      "titleHtml": "비슷한 설정을 찾고<br>적용 대상을 함께 기록합니다.",
+      "blocks": [
+        {
+          "type": "steps",
+          "items": [
+            {
+              "labelHtml": "안쪽 여백",
+              "bodyHtml": "Auto Layout의 안쪽 여백 → 이 예시의 .card padding"
+            },
+            {
+              "labelHtml": "아이템 간격",
+              "bodyHtml": "Auto Layout의 고정 아이템 간격 → 이 예시의 .cards gap"
+            },
+            {
+              "labelHtml": "방향",
+              "bodyHtml": "가로·세로 Auto Layout → 이 예시의 flex-direction"
+            }
+          ]
+        }
+      ],
+      "actionLabel": "직접 확인",
+      "actionHtml": "각 설정을 부모와 자식 중 어디에 적용했는지 적으세요.",
+      "notes": {
+        "briefHtml": "<h3>Figma와 CSS 연결</h3><p>각 설정을 부모와 자식 중 어디에 적용했는지 적으세요.</p>",
+        "summary": "예시·직접 해보기·완료 기준 펼치기",
+        "bodyHtml": "<p>비교표 예시: 카드 안쪽 여백 / Figma 24 / .card padding: 24px / 테두리와 글자 사이가 넓어짐.</p><p>Frame 하나가 언제나 div 하나가 되는 것은 아닙니다. HTML은 콘텐츠 역할에 맞게 정하고 CSS로 배치를 더합니다.</p><p>화살표는 이번 예시에서 비교하는 설정이라는 뜻이며 모든 Figma 화면에 같은 코드가 자동 대응한다는 뜻은 아닙니다. 여기서는 고정 간격을 비교합니다. Auto 간격은 남는 공간을 나누는 방식이므로 고정 gap과 구분하세요.</p>"
+      }
+    },
+    {
+      "id": "D43-L11",
+      "label": "폭과 내용 길이",
+      "role": "reference",
+      "className": "",
+      "titleHtml": "긴 제목이 들어가도<br>내용을 읽을 수 있어야 합니다.",
+      "blocks": [
+        {
+          "type": "steps",
+          "items": [
+            {
+              "labelHtml": "짧은 내용",
+              "bodyHtml": "두 카드의 기본 배치 확인"
+            },
+            {
+              "labelHtml": "긴 내용",
+              "bodyHtml": "제목을 두 배로 늘려 줄바꿈 확인"
+            },
+            {
+              "labelHtml": "피할 것",
+              "bodyHtml": "글자가 잘리는데 높이를 고정해서 숨기기"
+            }
+          ]
+        }
+      ],
+      "actionLabel": "직접 확인",
+      "actionHtml": "제목을 길게 바꾸고 카드의 높이·줄바꿈을 살펴보세요.",
+      "notes": {
+        "briefHtml": "<h3>폭과 내용 길이</h3><p>제목을 길게 바꾸고 카드의 높이·줄바꿈을 살펴보세요.</p>",
+        "summary": "예시·직접 해보기·완료 기준 펼치기",
+        "bodyHtml": "<p>시연에서 긴 제목을 켜고 row/column을 번갈아 확인하세요. Figma의 Hug contents(내용에 맞춰 크기 조정)·Fill container(부모의 남는 공간 채우기)는 CSS 속성 하나와 항상 같지 않습니다. 부모 배치와 콘텐츠 크기에 따라 auto, flex, width 등을 조합합니다.</p>"
+      }
+    },
+    {
+      "id": "D43-L12",
+      "label": "적용되지 않을 때",
+      "role": "core",
+      "className": "",
+      "titleHtml": "파일부터 적용값까지<br>순서대로 좁혀봅니다.",
+      "blocks": [
+        {
+          "type": "steps",
+          "items": [
+            {
+              "labelHtml": "연결",
+              "bodyHtml": "style.css 위치·철자·저장 여부"
+            },
+            {
+              "labelHtml": "대상",
+              "bodyHtml": "class와 선택자, 부모와 자식 확인"
+            },
+            {
+              "labelHtml": "적용값",
+              "bodyHtml": "개발자 도구에서 취소선과 실제 계산값 확인"
+            }
+          ]
+        }
+      ],
+      "actionLabel": "직접 확인",
+      "actionHtml": "일부러 class 철자를 바꾸고 원인을 찾아 복구하세요.",
+      "notes": {
+        "briefHtml": "<h3>적용되지 않을 때</h3><p>일부러 class 철자를 바꾸고 원인을 찾아 복구하세요.</p>",
+        "summary": "예시·직접 해보기·완료 기준 펼치기",
+        "bodyHtml": "<p>개발자 도구에서 바꾼 값은 파일에 자동 저장되지 않습니다. 확인한 값을 VS Code의 CSS 파일에 옮기고 다시 열어 재현되는지 확인합니다.</p><p>이 수업의 기본 파일 편집 방식에서는 개발자 도구 변경이 VS Code 파일에 자동 반영되지 않습니다. Styles 패널의 취소선은 다른 규칙에 밀려 적용되지 않는 선언일 수 있고, Computed 패널에서는 브라우저가 계산한 값을 확인합니다.</p>"
+      }
+    },
+    {
+      "id": "D43-L13",
+      "label": "필수 과제",
+      "role": "task",
+      "className": "",
+      "titleHtml": "내 브랜드 카드에<br>세 가지 배치 규칙을 적용합니다.",
+      "blocks": [
+        {
+          "type": "steps",
+          "items": [
+            {
+              "labelHtml": "파일",
+              "bodyHtml": "Day 42 HTML에 style.css 연결"
+            },
+            {
+              "labelHtml": "화면",
+              "bodyHtml": "같은 CSS를 적용한 카드 2개를 하나의 flex 목록에 배치"
+            },
+            {
+              "labelHtml": "기록",
+              "bodyHtml": "안쪽 여백·간격·방향 비교표 3행"
+            }
+          ]
+        }
+      ],
+      "actionLabel": "오늘의 과제",
+      "actionHtml": "자신의 브랜드 문장을 유지한 채 카드 목록을 완성하세요.",
+      "notes": {
+        "briefHtml": "<h3>필수 과제</h3><p>자신의 브랜드 문장을 유지한 채 카드 목록을 완성하세요.</p>",
+        "summary": "예시·직접 해보기·완료 기준 펼치기",
+        "bodyHtml": "<p>제출: index.html, style.css, 결과 캡처 1장, 비교표 3행과 변경 이유 1개. 파일은 같은 폴더에서 열 수 있게 보관하고 수업 제출 채널에 각각 첨부하거나 안내된 저장 위치를 공유합니다.</p>"
+      }
+    },
+    {
+      "id": "D43-L14",
+      "label": "기록 예시",
+      "role": "task",
+      "className": "",
+      "titleHtml": "값만 적지 말고<br>화면의 변화까지 적습니다.",
+      "blocks": [
+        {
+          "type": "steps",
+          "items": [
+            {
+              "labelHtml": "안쪽 여백",
+              "bodyHtml": ".card / padding 12→24 / 글자가 경계에서 멀어짐"
+            },
+            {
+              "labelHtml": "간격",
+              "bodyHtml": ".cards / gap 12→24 / 카드 사이가 넓어짐"
+            },
+            {
+              "labelHtml": "방향",
+              "bodyHtml": ".cards / row→column / 카드가 위아래로 놓임"
+            }
+          ]
+        }
+      ],
+      "actionLabel": "오늘의 과제",
+      "actionHtml": "내 화면에서 직접 확인한 변화로 세 행을 채우세요.",
+      "notes": {
+        "briefHtml": "<h3>기록 예시</h3><p>내 화면에서 직접 확인한 변화로 세 행을 채우세요.</p>",
+        "summary": "예시·직접 해보기·완료 기준 펼치기",
+        "bodyHtml": "<p>권장 열: 대상 / Figma 설정 / CSS 선택자·속성 / 적용값 / 관찰 결과. Figma 화면이 없으면 시연의 기준값을 사용하고 “수업 예시 기준”이라고 표시합니다.</p>"
+      }
+    },
+    {
+      "id": "D43-L15",
+      "label": "스스로 작성하는 순서",
+      "role": "task",
+      "className": "",
+      "titleHtml": "연결 확인부터<br>한 단계씩 저장합니다.",
+      "blocks": [
+        {
+          "type": "steps",
+          "items": [
+            {
+              "labelHtml": "1단계",
+              "bodyHtml": "CSS 연결과 글자색 변경"
+            },
+            {
+              "labelHtml": "2단계",
+              "bodyHtml": "카드 padding과 목록 gap 적용"
+            },
+            {
+              "labelHtml": "3단계",
+              "bodyHtml": "flex-direction 변경 후 비교표 작성"
+            }
+          ]
+        }
+      ],
+      "actionLabel": "오늘의 과제",
+      "actionHtml": "단계가 끝날 때마다 저장하고 새로고침하세요.",
+      "notes": {
+        "briefHtml": "<h3>스스로 작성하는 순서</h3><p>단계가 끝날 때마다 저장하고 새로고침하세요.</p>",
+        "summary": "예시·직접 해보기·완료 기준 펼치기",
+        "bodyHtml": "<p>막히면 시연 페이지의 HTML·CSS 원문으로 복구할 수 있습니다. 먼저 제공 코드 그대로 실행한 다음 내 브랜드 문장으로 바꾸세요. 복구 후에는 바꾼 속성 한 가지를 직접 설명합니다.</p>"
+      }
+    },
+    {
+      "id": "D43-L16",
+      "label": "완료 기준",
+      "role": "task",
+      "className": "",
+      "titleHtml": "코드를 보며<br>변경 이유를 말할 수 있습니다.",
+      "blocks": [
+        {
+          "type": "steps",
+          "items": [
+            {
+              "labelHtml": "실행",
+              "bodyHtml": "다시 연 HTML에 CSS가 적용됨"
+            },
+            {
+              "labelHtml": "설명",
+              "bodyHtml": "padding·gap의 위치와 적용 대상을 짚음"
+            },
+            {
+              "labelHtml": "검증",
+              "bodyHtml": "긴 제목에서도 내용이 사라지지 않음"
+            }
+          ]
+        }
+      ],
+      "actionLabel": "오늘의 과제",
+      "actionHtml": "짝에게 속성 하나를 바꿔 보여 주고 결과를 설명하세요.",
+      "notes": {
+        "briefHtml": "<h3>완료 기준</h3><p>짝에게 속성 하나를 바꿔 보여 주고 결과를 설명하세요.</p>",
+        "summary": "예시·직접 해보기·완료 기준 펼치기",
+        "bodyHtml": "<p>시각적 완성도와 함께, 어떤 CSS 규칙으로 그 결과를 만들었는지 설명하는 것이 오늘의 기준입니다. 비교표와 실제 적용값이 다르면 코드 또는 기록을 수정합니다.</p>"
+      }
+    },
+    {
+      "id": "D43-L17",
+      "label": "선택 확장",
+      "role": "task",
+      "className": "",
+      "titleHtml": "필수 과제를 마쳤다면<br>한 가지만 더 비교합니다.",
+      "blocks": [
+        {
+          "type": "steps",
+          "items": [
+            {
+              "labelHtml": "Grid",
+              "bodyHtml": "같은 목록을 두 열 격자로 배치"
+            },
+            {
+              "labelHtml": "변수",
+              "bodyHtml": "반복되는 간격을 CSS 변수로 통일"
+            },
+            {
+              "labelHtml": "폭",
+              "bodyHtml": "고정 폭과 유동 폭의 차이 기록"
+            }
+          ]
+        }
+      ],
+      "actionLabel": "오늘의 과제",
+      "actionHtml": "확장 하나를 고르고 변경 전후 차이를 남기세요.",
+      "notes": {
+        "briefHtml": "<h3>선택 확장</h3><p>확장 하나를 고르고 변경 전후 차이를 남기세요.</p>",
+        "summary": "예시·직접 해보기·완료 기준 펼치기",
+        "bodyHtml": "<pre><code>.cards { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px; }</code></pre><p>Grid를 선택했다면 flex-direction은 더 이상 해당 목록의 방향을 결정하지 않습니다. 배치 방식이 바뀌었다는 점을 기록하세요.</p><p>CSS 변수는 여러 규칙에서 같은 값을 다시 쓰기 위한 이름입니다. 예를 들어 --space: 24px를 정하고 gap: var(--space)로 사용합니다. Grid는 행과 열을 함께 다루는 배치 방식입니다. 두 개념 모두 선택 확장입니다.</p>"
+      }
+    },
+    {
+      "id": "D43-L18",
+      "label": "다음 시간으로",
+      "role": "core",
+      "className": "",
+      "titleHtml": "폭이 좁아지면<br>어떤 규칙을 바꿔야 할까요?",
+      "blocks": [
+        {
+          "type": "steps",
+          "items": [
+            {
+              "labelHtml": "보관",
+              "bodyHtml": "오늘 HTML/CSS와 비교표"
+            },
+            {
+              "labelHtml": "예상",
+              "bodyHtml": "카드·메뉴·긴 문장에서 불편한 곳"
+            },
+            {
+              "labelHtml": "다음",
+              "bodyHtml": "화면 폭에 따른 배치와 접근성 점검"
+            }
+          ]
+        }
+      ],
+      "actionLabel": "직접 확인",
+      "actionHtml": "브라우저 폭을 줄이며 불편한 지점 한 곳을 메모하세요.",
+      "notes": {
+        "briefHtml": "<h3>다음 시간으로</h3><p>브라우저 폭을 줄이며 불편한 지점 한 곳을 메모하세요.</p>",
+        "summary": "예시·직접 해보기·완료 기준 펼치기",
+        "bodyHtml": "<p>오늘은 문제를 발견해 남깁니다. 다음 시간에는 같은 페이지에 폭에 따른 규칙을 추가하고 키보드 이동·명도 대비 등을 확인합니다.</p>"
+      }
+    }
+  ]
+}

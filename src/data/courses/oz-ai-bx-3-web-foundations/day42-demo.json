@@ -1,0 +1,18 @@
+[
+  {
+    "name": "첫 문장",
+    "source": "<!doctype html>\n<html lang=\"ko\">\n<head>\n  <meta charset=\"UTF-8\">\n  <meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">\n  <title>맛길 | 오늘의 식사를 고르는 길</title>\n</head>\n<body>\n  <h1>오늘 저녁, 무엇을 먹을지 막막할 때</h1>\n  <p>메뉴의 구성과 조리 방법을 보고 나에게 맞는 식사를 골라 보세요.</p>\n</body>\n</html>\n"
+  },
+  {
+    "name": "큰 영역",
+    "source": "<!doctype html>\n<html lang=\"ko\">\n<head>\n  <meta charset=\"UTF-8\">\n  <meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">\n  <title>맛길 | 오늘의 식사를 고르는 길</title>\n</head>\n<body>\n  <header>맛길 · 상단 안내</header>\n  <main>\n  <h1>오늘 저녁, 무엇을 먹을지 막막할 때</h1>\n  <p>메뉴의 구성과 조리 방법을 보고 나에게 맞는 식사를 골라 보세요.</p>\n  </main>\n  <footer>수업용 가상 브랜드입니다.</footer>\n</body>\n</html>\n"
+  },
+  {
+    "name": "주제별 구역",
+    "source": "<!doctype html>\n<html lang=\"ko\">\n<head>\n  <meta charset=\"UTF-8\">\n  <meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">\n  <title>맛길 | 오늘의 식사를 고르는 길</title>\n</head>\n<body>\n  <header>맛길</header>\n  <main>\n    <section>\n      <h1>오늘 저녁, 무엇을 먹을지 막막할 때</h1>\n      <p>메뉴의 구성과 조리 방법을 보고 나에게 맞는 식사를 골라 보세요.</p>\n    </section>\n    <section>\n      <h2>오늘의 메뉴</h2>\n      <p>구운 채소 한 그릇</p>\n      <p>따뜻한 두부 한 그릇</p>\n    </section>\n    <section>\n      <h2>맛길이 돕는 선택</h2>\n      <p>식사를 고르는 데 필요한 정보를 전합니다.</p>\n    </section>\n  </main>\n  <footer>수업용 가상 브랜드입니다.</footer>\n</body>\n</html>\n"
+  },
+  {
+    "name": "목록과 링크",
+    "source": "<!doctype html>\n<html lang=\"ko\">\n<head>\n  <meta charset=\"UTF-8\">\n  <meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">\n  <title>맛길 | 오늘의 식사를 고르는 길</title>\n</head>\n<body>\n  <header>\n    <a href=\"#home\">맛길</a>\n    <nav aria-label=\"주요 메뉴\">\n      <a href=\"#menus\">메뉴 살펴보기</a>\n      <a href=\"#about\">맛길 소개</a>\n    </nav>\n  </header>\n\n  <main id=\"home\">\n    <section aria-labelledby=\"intro-title\">\n      <h1 id=\"intro-title\">오늘 저녁, 무엇을 먹을지 막막할 때</h1>\n      <p>메뉴의 구성과 조리 방법을 보고 나에게 맞는 식사를 골라 보세요.</p>\n      <a href=\"#menus\">오늘의 메뉴 보기</a>\n    </section>\n\n    <section id=\"menus\" aria-labelledby=\"menus-title\">\n      <h2 id=\"menus-title\">오늘의 메뉴</h2>\n      <ul>\n        <li>\n          <h3>구운 채소 한 그릇</h3>\n          <p>채소와 곡물을 담은 메뉴입니다. 구성과 조리 방법을 확인해 보세요.</p>\n        </li>\n        <li>\n          <h3>따뜻한 두부 한 그릇</h3>\n          <p>두부와 채소를 담은 메뉴입니다. 구성과 조리 방법을 확인해 보세요.</p>\n        </li>\n      </ul>\n    </section>\n\n    <section id=\"about\" aria-labelledby=\"about-title\">\n      <h2 id=\"about-title\">맛길이 돕는 선택</h2>\n      <p>눈길을 끄는 사진에 앞서, 식사를 고르는 데 필요한 정보를 전합니다.</p>\n    </section>\n  </main>\n\n  <footer>\n    <p>맛길 · 웹 구조 학습을 위한 가상 브랜드입니다.</p>\n    <a href=\"#home\">처음으로</a>\n  </footer>\n</body>\n</html>\n"
+  }
+]

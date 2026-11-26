@@ -1,0 +1,117 @@
+---
+import DemoHeader from "../../../../../components/courses/DemoHeader.astro";
+import { Code } from 'astro:components';
+import { sections, behavior, documentSource, stylesheet, reference } from '../../../../../data/courses/oz-ai-bx-3-web-foundations/day43-landing';
+const base = `${import.meta.env.BASE_URL}courses/oz-ai-bx-3-web-foundations/`;
+---
+<!doctype html>
+<html lang="ko">
+<head><meta charset="utf-8"/><meta name="viewport" content="width=device-width,initial-scale=1"/><title>DAY 43 · CSS 레이아웃 시연 · 고급</title><meta name="description" content="토스 첫 화면을 참고한 수업용 재구현에서 HTML 구조와 CSS의 역할을 살펴봅니다."/></head>
+<body class="demo-lab demo-advanced">
+  <a class="skip" href="#workspace">시연 화면으로 이동</a>
+  <DemoHeader day={43} title="CSS 레이아웃 시연 · 고급" description="토스 첫 랜딩 화면을 참고한 수업용 재구현입니다. 완성 화면·구조·코드를 순서대로 살펴보세요." advanced/>
+  <main>
+    <div class="toolbar">
+      <div class="view-controls" role="group" aria-label="보기 모드">
+        <button data-view="present" aria-pressed="true">완성 화면</button>
+        <button data-view="inspect" aria-pressed="false">구조 보기</button>
+        <button data-view="code" aria-pressed="false">HTML · CSS</button>
+      </div>
+      <div class="size-controls" role="group" aria-label="미리보기 화면 폭">
+        <button data-width="1440" aria-pressed="true">데스크톱 <span>1440</span></button>
+        <button data-width="768" aria-pressed="false">태블릿 <span>768</span></button>
+        <button data-width="390" aria-pressed="false">모바일 <span>390</span></button>
+      </div>
+      <a href={`${base}day/43/landing/`} target="_blank" rel="noopener" class="open-preview">화면만 열기 ↗</a>
+    </div>
+    <div class="workspace" id="workspace" data-view="present">
+      <section class="preview-area" aria-label="랜딩페이지 미리보기">
+        <div class="canvas-meta"><span><i></i> 수업용 재구현</span><output id="scale-label">1440 × 900</output></div>
+        <div class="canvas"><div class="frame-size"><iframe id="landing" title="토스 첫 화면 수업용 HTML·CSS 재구현" src={`${base}day/43/landing/`}></iframe></div></div>
+        <div class="canvas-caption"><span id="view-hint">표시 %는 시연 도구의 축소 배율입니다. CSS가 판단하는 폭은 선택한 1440·768·390px입니다.</span><span>참고 화면 확인 · {reference.checkedAt}</span></div>
+      </section>
+      <aside class="inspector" id="inspector" hidden aria-label="구조와 코드 패널">
+        <div class="panel-head"><p>화면을 나누면, 규칙이 보입니다.</p><label for="section-select">살펴볼 영역</label><select id="section-select">{sections.map(s=><option value={s.id}>{s.number} / {s.title}</option>)}</select></div>
+        <div class="concept"><span id="concept">{sections[0].concept}</span><p id="explanation">{sections[0].description}</p></div>
+        <details class="tuning"><summary>디자인 값 바꾸기</summary>
+          <div class="slider-row"><label for="inset">프레임 바깥 여백</label><output id="inset-value">20px</output><input id="inset" type="range" min="12" max="64" value="20" step="4"/></div>
+          <div class="slider-row"><label for="radius">모서리 반경</label><output id="radius-value">40px</output><input id="radius" type="range" min="0" max="64" value="40" step="4"/></div>
+          <div class="slider-row"><label for="font">제목 크기 기준 (vw)</label><output id="font-value">4.5vw</output><input id="font" type="range" min="3" max="6" value="4.5" step=".1"/></div>
+          <div class="slider-row"><label for="shade">하단 명암</label><output id="shade-value">0.64</output><input id="shade" type="range" min="0" max=".9" value=".64" step=".01"/></div>
+          <p>이 예시의 600px 이하 화면에서는 별도로 지정한 여백·제목·모서리 값이 적용됩니다. vw는 미리보기 화면 폭의 1%입니다.</p><button id="reset-values">기준값 복구</button>
+        </details>
+        <div class="code-toolbar"><div role="group" aria-label="코드 언어"><button data-language="html" aria-pressed="true">HTML</button><button data-language="css" aria-pressed="false">CSS</button><button data-language="js" aria-pressed="false">JS</button></div><button id="copy-code">코드 복사</button></div>
+        <div class="code-area" tabindex="0" aria-label="선택한 영역의 소스 코드">
+          {sections.map(s=><>
+            <div class="code-pane" data-section={s.id} data-lang="html" hidden={s.id!=='all'}><Code code={s.html} lang="html" theme="github-dark"/></div>
+            <div class="code-pane" data-section={s.id} data-lang="css" hidden><Code code={s.css} lang="css" theme="github-dark"/></div>
+          </>)}
+          <div class="code-pane" data-section="all" data-lang="js" hidden><Code code={behavior} lang="javascript" theme="github-dark"/></div>
+        </div>
+        <div class="override" hidden><p>현재 조절값 · CSS 맨 아래에 적용</p><pre id="override-code"></pre></div>
+        <p class="copy-status" role="status" id="copy-status"></p>
+        <details class="save-guide"><summary>VS Code에서 직접 실행하기</summary><ol><li>영역을 ‘전체 페이지’로 선택합니다.</li><li>HTML을 index.html, CSS를 style.css, JS를 script.js에 복사합니다.</li><li>세 파일을 같은 폴더에 저장하고 index.html을 브라우저로 엽니다.</li></ol><p>영상·로고·폰트는 인터넷 연결이 필요합니다. JS는 영상 재생 제어용이며, 화면 배치는 HTML·CSS로 만듭니다.</p></details>
+      </aside>
+    </div>
+    <section class="lesson-guide" aria-labelledby="guide-title">
+      <div><p class="eyebrow">이번 시연에서 볼 것</p><h2 id="guide-title">큰 화면도,<br>작은 규칙의 조합.</h2></div>
+      <ol><li><span>01</span><h3>완성 화면에서 인상 찾기</h3><p>영상·제목·여백 중 시선을 먼저 끄는 요소를 말해봅니다.</p></li><li><span>02</span><h3>구조를 선택해 코드 읽기</h3><p>상단 메뉴, 프레임, 영상, 제목을 선택하고 각각의 역할을 확인합니다.</p></li><li><span>03</span><h3>값 하나로 분위기 바꾸기</h3><p>모서리·여백·타이포그래피를 바꾼 뒤 무엇이 달라졌는지 설명합니다.</p></li></ol>
+    </section>
+  </main>
+  <footer class="lab-footer"><p><strong>수업용 재구현.</strong> 토스의 실제 배포 코드가 아닙니다. 첫 화면의 구성 원리를 단순화해 새로 작성했습니다.</p><p>화면 참고·영상·이미지·상표: <a href={reference.url} target="_blank" rel="noopener">토스 ↗</a> · 공식 공개 미디어를 외부 주소로 참조합니다. 사이트 전체의 스크롤 연출과 서비스 기능은 포함하지 않습니다.</p></footer>
+</body>
+</html>
+<style>
+  :global(*){box-sizing:border-box} :global(body){margin:0;background:#111419;color:#f2f4f6;font-family:system-ui,'Malgun Gothic',sans-serif;line-height:1.6} :global(button),:global(select){font:inherit} :global(button),:global(a),:global(select),:global(summary){-webkit-tap-highlight-color:transparent} :global(button){cursor:pointer} :global(a){color:inherit;text-decoration:none} :global(:focus-visible){outline:3px solid #75afff;outline-offset:4px} :global([hidden]){display:none!important}.skip{position:absolute;top:-80px;left:20px;z-index:20;background:white;color:#111;padding:12px}.skip:focus{top:12px}
+  .lab-header{padding:24px 32px;display:flex;align-items:center;gap:32px;border-bottom:1px solid #30353d}.identity{display:flex;align-items:center;gap:16px;margin-right:auto}.identity>a{width:48px;height:48px;border:1px solid #59616d;border-radius:12px;display:flex;align-items:center;justify-content:center;font-size:22px;letter-spacing:-1px}.identity>a span{font-size:14px;align-self:flex-start;margin-top:7px}.identity p{margin:0;color:#9da7b5;font-size:12px}.identity h1{font-size:20px;letter-spacing:-.5px;margin:2px 0 0;font-weight:600}.mode-links{display:flex;padding:4px;background:#20252d;border-radius:10px;gap:4px}.mode-links a{font-size:13px;padding:10px 16px;color:#abb5c4;border-radius:7px}.mode-links [aria-current]{background:#f4f6f8;color:#20252d}.reference-link{font-size:13px;color:#bac3cf}.toolbar{display:flex;align-items:center;gap:24px;padding:16px 32px;flex-wrap:wrap}.toolbar button{border:0;background:transparent;color:#a5afbc;padding:10px 14px;border-radius:7px;font-size:13px;min-height:40px}.toolbar button[aria-pressed=true]{color:#f5f7fa;background:#303741}.toolbar button:hover{background:#252c35;color:white}.view-controls{display:flex;gap:4px}.size-controls{display:flex;gap:2px;margin-left:auto}.size-controls span{color:#9ba8b9;font-size:11px;margin-left:5px;font-variant-numeric:tabular-nums}.open-preview{font-size:12px;color:#b4bdca}.workspace{display:grid;grid-template-columns:minmax(0,1fr);border-top:1px solid #30353d}.workspace:not([data-view=present]){grid-template-columns:minmax(0,1fr) 440px}.preview-area{min-width:0;padding:20px 24px 24px;background:#1c2128;align-self:start}.canvas-meta{display:flex;align-items:center;justify-content:space-between;color:#aab5c4;font-size:11px;margin-bottom:12px}.canvas-meta span{display:flex;gap:8px;align-items:center}.canvas-meta i{width:6px;height:6px;border-radius:50%;background:#6895d4}.canvas{width:100%;min-height:200px;background:#13171c;padding:0;overflow:hidden;display:flex;justify-content:center;border-radius:10px;border:1px solid #3a414b}.frame-size{position:relative;flex:none;background:white}iframe{display:block;border:0;background:white;transform-origin:top left;width:1440px;height:900px}.canvas-caption{display:flex;justify-content:space-between;gap:24px;margin-top:16px;color:#aab4c2;font-size:12px}.canvas-caption span:last-child{white-space:nowrap;color:#8c98aa}.inspector{min-width:0;background:#181c22;border-left:1px solid #363c46;padding:24px;max-height:calc(100vh - 175px);overflow:auto;position:sticky;top:0}.panel-head>p{font-size:12px;color:#94a0b2;margin:0 0 16px}.panel-head label{font-size:12px;color:#b6c1cf;display:block;margin-bottom:6px}.panel-head select{width:100%;padding:12px 14px;background:#252c35;border:1px solid #414b58;border-radius:8px;color:white;font-size:15px}.concept{margin:24px 0}.concept>span{font-size:19px;letter-spacing:-.6px;color:#95c1ff}.concept p{font-size:13px;color:#bbc4d0;line-height:1.8;margin:10px 0 0}.tuning{padding:16px 0;border-top:1px solid #343c48;border-bottom:1px solid #343c48}.tuning summary{cursor:pointer;font-size:13px;font-weight:600}.slider-row{display:grid;grid-template-columns:1fr auto;gap:4px;margin-top:16px;font-size:12px;color:#b4c0cf}.slider-row output{color:#f1f5fa;font-variant-numeric:tabular-nums}.slider-row input{grid-column:1/-1;width:100%;accent-color:#74acff;min-height:20px;cursor:pointer}.tuning p{font-size:11px;color:#94a0b2}.tuning button,#copy-code{border:1px solid #424c5b;background:#252d38;color:#d7e0ed;border-radius:6px;padding:7px 11px;font-size:12px;min-height:36px}.code-toolbar{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-top:24px}.code-toolbar>div{display:flex;gap:4px}.code-toolbar [data-language]{padding:8px 10px;border:0;border-bottom:2px solid transparent;background:transparent;color:#a2adbc;font:12px ui-monospace,monospace}.code-toolbar [aria-pressed=true]{color:#96c3ff;border-color:#74acff}.code-area{margin-top:12px;border:1px solid #35404e;border-radius:8px;max-height:500px;overflow:auto;background:#24292e}.code-area :global(pre){margin:0;padding:18px;font:12px/1.85 ui-monospace,SFMono-Regular,Consolas,monospace;width:max-content;min-width:100%;tab-size:2}.override p{font-size:11px;color:#94a0b2}.override pre{padding:12px;background:#222a34;border-radius:6px;color:#b9d6ff;font-size:11px;white-space:pre-wrap}.copy-status{font-size:12px;color:#8fb1e0;min-height:20px}.save-guide{font-size:12px;color:#b5bfcc;line-height:1.9}.save-guide summary{cursor:pointer;color:#dee5ee}.save-guide ol{padding-left:20px}.lesson-guide{max-width:1320px;margin:auto;padding:80px 40px;display:grid;grid-template-columns:1fr 2fr;gap:64px}.eyebrow{color:#8fa2b8;font-size:12px;margin:0 0 16px}.lesson-guide h2{font-size:34px;line-height:1.35;letter-spacing:-1.3px;font-weight:500;margin:0}.lesson-guide ol{list-style:none;display:grid;grid-template-columns:repeat(3,1fr);gap:32px;padding:0;margin:0}.lesson-guide li>span{font-size:12px;color:#87b4f1}.lesson-guide h3{font-size:16px;font-weight:500;margin:20px 0 10px}.lesson-guide li p{font-size:13px;color:#a8b3c1;line-height:1.8}.lab-footer{border-top:1px solid #30353d;padding:28px 40px;color:#939faf;font-size:12px}.lab-footer p{margin:4px 0}.lab-footer strong{color:#c8d2e0;font-weight:500}.lab-footer a{text-decoration:underline}.reference-link:hover,.open-preview:hover{color:white}
+  @media(max-width:1100px){.toolbar{gap:12px;padding:12px 20px}.size-controls{margin-left:0}.workspace:not([data-view=present]){grid-template-columns:minmax(0,1fr) 380px}.canvas-caption{flex-direction:column;gap:4px}.lab-header{padding:20px}.lesson-guide{gap:24px;padding:48px 24px}.lesson-guide ol{gap:20px}}
+  @media(max-width:800px){.workspace:not([data-view=present]){grid-template-columns:1fr}.inspector{position:static;max-height:none;border-left:0;border-top:1px solid #363c46}.lab-header{gap:16px;flex-wrap:wrap}.identity{flex:1;min-width:220px}.reference-link{display:none}.identity h1{font-size:18px}.toolbar{gap:8px}.toolbar button{padding:10px;font-size:12px}.size-controls span{display:none}.open-preview{margin-left:auto}.preview-area{padding:16px 12px}.lesson-guide{grid-template-columns:1fr}.lesson-guide ol{grid-template-columns:1fr;gap:24px}.lesson-guide h3{margin-top:8px}.lab-footer{padding:24px}.canvas-meta{font-size:10px}}
+</style>
+<script define:vars={{sections,behavior,documentSource,stylesheet}}>
+  const workspace = document.querySelector('#workspace');
+  const inspector = document.querySelector('#inspector');
+  const frame = document.querySelector('#landing');
+  const sizeBox = document.querySelector('.frame-size');
+  const canvas = document.querySelector('.canvas');
+  let view = 'present', selection = 'all', language = 'html', width = window.innerWidth < 600 ? 390 : 1440;
+  const defaults = {inset:20,radius:40,font:4.5,shade:.64};
+  function send(data) { frame.contentWindow?.postMessage({channel:'landing-study',...data},location.origin); }
+  function values() { return Object.fromEntries(Object.keys(defaults).map(key=>[key,Number(document.getElementById(key).value)])); }
+  function overrides() {const v=values(); return `:root {\n  --page-inset: ${v.inset}px;\n  --hero-radius: ${v.radius}px;\n  --type-scale: ${v.font}vw;\n  --shade: ${v.shade};\n}`;}
+  function resize() {
+    const available = Math.max(200,canvas.clientWidth-2);
+    const height = width===390?844:width===768?1024:900;
+    const chromeHeight = document.querySelector('.demo-header').offsetHeight + document.querySelector('.demo-intro').offsetHeight + document.querySelector('.toolbar').offsetHeight + 100;
+    const availableHeight = Math.max(300,window.innerHeight-chromeHeight);
+    const scale = Math.min(1,available/width,availableHeight/height);
+    frame.style.width=width+'px';frame.style.height=height+'px';frame.style.transform=`scale(${scale})`;
+    sizeBox.style.width=width*scale+'px';sizeBox.style.height=height*scale+'px';
+    document.querySelector('#scale-label').textContent=`${width} × ${height} · 표시 ${Math.round(scale*100)}%`;
+  }
+  function showCode() {
+    const part=sections.find(s=>s.id===selection);
+    document.querySelector('#concept').textContent=language==='js'?'영상 제어 · JavaScript':part.concept;
+    document.querySelector('#explanation').textContent=language==='js'?'배치와 스타일은 HTML·CSS가 담당합니다. 이 코드는 영상 재생·정지와 모션 감소 설정만 처리합니다.':part.description;
+    document.querySelectorAll('.code-pane').forEach(p=>p.hidden=!(p.dataset.lang===language&&p.dataset.section===(language==='js'?'all':selection)));
+    document.querySelectorAll('[data-language]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.language===language)));
+    document.querySelector('.override').hidden=language!=='css';
+    document.querySelector('#override-code').textContent=overrides();
+    document.querySelector('#copy-status').textContent='';
+  }
+  function inspect(){send({type:'inspect',active:view==='inspect',id:selection});}
+  function setView(next){view=next;workspace.dataset.view=view;inspector.hidden=view==='present';document.querySelectorAll('[data-view]').forEach(b=>{if(b.tagName==='BUTTON')b.setAttribute('aria-pressed',String(b.dataset.view===view));});document.querySelector('#view-hint').textContent=view==='inspect'?'파란 경계가 보이는 화면 영역을 클릭하거나 오른쪽 목록에서 선택하세요.':view==='code'?'미리보기와 코드가 같은 원본을 사용합니다. 선택한 영역의 규칙을 비교하세요.':'표시 %는 시연 도구의 축소 배율입니다. CSS가 판단하는 폭은 선택한 1440·768·390px입니다.';inspect();requestAnimationFrame(resize);}
+  document.querySelectorAll('button[data-view]').forEach(b=>b.addEventListener('click',()=>setView(b.dataset.view)));
+  document.querySelectorAll('[data-width]').forEach(b=>b.addEventListener('click',()=>{width=Number(b.dataset.width);document.querySelectorAll('[data-width]').forEach(item=>item.setAttribute('aria-pressed',String(item===b)));resize();}));
+  document.querySelector('#section-select').addEventListener('change',event=>{selection=event.target.value;showCode();inspect();});
+  document.querySelectorAll('[data-language]').forEach(b=>b.addEventListener('click',()=>{language=b.dataset.language;showCode();}));
+  function updateValues(){const v=values();for(const key of Object.keys(defaults)){document.getElementById(key+'-value').textContent=v[key]+(key==='font'?'vw':key==='shade'?'':'px');}send({type:'values',...v});document.querySelector('#override-code').textContent=overrides();}
+  for(const key of Object.keys(defaults))document.getElementById(key).addEventListener('input',updateValues);
+  document.querySelector('#reset-values').addEventListener('click',()=>{for(const key of Object.keys(defaults))document.getElementById(key).value=defaults[key];updateValues();});
+  document.querySelector('#copy-code').addEventListener('click',async()=>{const part=sections.find(s=>s.id===selection);const source=language==='js'?behavior:language==='html'?part.html:part.css+'\n\n/* 시연에서 조절한 값 */\n'+overrides();try{await navigator.clipboard.writeText(source);document.querySelector('#copy-status').textContent=selection==='all'||language==='js'?'복사했습니다. 해당 파일에 붙여넣으세요.':'선택 영역의 코드 조각을 복사했습니다. 전체 실행은 ‘전체 페이지’를 선택하세요.';}catch{document.querySelector('#copy-status').textContent='복사가 차단됐습니다. 코드 영역을 직접 선택해 복사하세요.';}});
+  window.addEventListener('message',event=>{if(event.origin!==location.origin||event.source!==frame.contentWindow||event.data?.channel!=='landing-study')return;if(event.data.type==='selected'&&sections.some(s=>s.id===event.data.id)){selection=event.data.id;document.querySelector('#section-select').value=selection;showCode();inspect();}});
+  frame.addEventListener('load',()=>{updateValues();inspect();});
+  new ResizeObserver(resize).observe(canvas);
+  window.addEventListener('resize',resize);
+  document.querySelectorAll('[data-width]').forEach(b=>b.setAttribute('aria-pressed',String(Number(b.dataset.width)===width)));
+  showCode();resize();
+</script>

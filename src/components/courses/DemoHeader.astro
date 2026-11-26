@@ -1,0 +1,24 @@
+---
+import '../../styles/courses/demo-lab.css';
+const { day, title, description, advanced = false } = Astro.props;
+const lessons = Object.values(import.meta.glob('../../content/courses/oz-ai-bx-3-web-foundations/day*.json', { eager: true, import: 'default' })) as { day: number; title: string }[];
+const lessonTitle = lessons.find(lesson => lesson.day === Number(day))?.title ?? title;
+const base = `${import.meta.env.BASE_URL}courses/oz-ai-bx-3-web-foundations/day/`;
+---
+<header class="demo-header">
+  <a class="demo-back" href={`${base}${day}/`}>← {day}일차 교안</a>
+  <div class="demo-heading"><p>DAY {day} · {title}</p><h1>{lessonTitle}</h1></div>
+  <nav aria-label="시연 선택">
+    <a href={`${base}42/demo/`} aria-current={day === 42 ? 'page' : undefined}>42 · HTML</a>
+    <a href={`${base}43/demo/`} aria-current={day === 43 && !advanced ? 'page' : undefined}>43 · CSS 기초</a>
+    <a href={`${base}43/advanced/`} aria-current={advanced ? 'page' : undefined}>43 · CSS 고급</a>
+    <a href={`${base}44/demo/`} aria-current={day === 44 ? 'page' : undefined}>44 · 반응형</a>
+    <a href={`${base}45/demo/`} aria-current={day === 45 ? 'page' : undefined}>45 · 서비스 기획</a>
+    <a href={`${base}46/demo/`} aria-current={day === 46 ? 'page' : undefined}>46 · 화면 명세</a>
+  </nav>
+</header>
+{description && <p class="demo-intro">{description}</p>}
+
+<script>
+  import '../../scripts/courses/demo-return.js';
+</script>

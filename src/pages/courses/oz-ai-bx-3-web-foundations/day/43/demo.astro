@@ -1,0 +1,73 @@
+---
+import DemoHeader from "../../../../../components/courses/DemoHeader.astro";
+import stages from '../../../../../data/courses/oz-ai-bx-3-web-foundations/day42-demo.json';
+const source = stages[3].source.replace('<ul>', '<ul class="cards">').replaceAll('<li>', '<li class="card">');
+const base = `${import.meta.env.BASE_URL}courses/oz-ai-bx-3-web-foundations/`;
+---
+<!doctype html>
+<html lang="ko">
+<head><meta charset="utf-8"/><meta name="viewport" content="width=device-width,initial-scale=1"/><title>DAY 43 · CSS 레이아웃 시연 · 기초</title></head>
+<body class="demo-lab">
+  <DemoHeader day={43} title="CSS 레이아웃 시연 · 기초" description="한 번에 하나의 값을 바꾸고 결과를 예상해 보세요. 42일차의 HTML 구조를 그대로 사용합니다."/>
+  <main>
+    <form aria-label="배치 규칙 조절" onsubmit="return false">
+      <label>카드 padding <select id="padding"><option>12</option><option selected>24</option><option>32</option><option>48</option></select> px</label>
+      <label>목록 gap <select id="gap"><option>0</option><option>12</option><option selected>24</option><option>48</option></select> px</label>
+      <label>목록 flex-direction <select id="direction"><option value="row">row · 가로</option><option value="column">column · 세로</option></select></label>
+      <label><input type="checkbox" id="long-title"/> 긴 제목 넣기</label>
+      <button type="reset">기준값으로 복구</button>
+    </form>
+    <p id="readout" role="status" aria-live="polite"></p>
+    <div class="workspace">
+      <section><h2>브라우저 결과</h2><p>연한 파란 영역은 목록, 흰색 영역은 카드입니다.</p><iframe title="CSS 적용 결과" id="preview" sandbox="allow-same-origin"></iframe></section>
+      <section><h2>style.css</h2><p>조절값이 아래 코드에도 반영됩니다.</p><button type="button" id="copy-css">CSS 복사</button><pre><code id="css"></code></pre></section>
+    </div>
+    <details><summary>index.html 원문 · CSS 연결 포함</summary><p>아래 코드를 index.html로, 위 코드를 같은 폴더의 style.css로 저장하세요. 브라우저 시연은 CSS를 문서에 직접 넣어 보여 줍니다.</p><button type="button" id="copy-html">HTML 복사</button><pre><code id="html"></code></pre></details>
+    <p id="copy-status" role="status"></p>
+    <section class="questions"><h2>화면을 보며 설명하기</h2><ol><li>padding을 24에서 48로 바꾸면 카드의 어느 공간이 달라지나요?</li><li>padding을 복구하고 gap만 0으로 바꾸면 무엇이 붙나요?</li><li>column으로 바꾸면 두 카드의 위치는 어떻게 달라지나요?</li><li>긴 제목을 넣어도 내용이 보이나요? 높이를 고정하면 어떤 문제가 생길까요?</li></ol><p>실습 후에는 개발자 도구에서 확인한 값을 VS Code 파일에 직접 저장하세요.</p></section>
+  </main>
+</body>
+</html>
+<style>
+  :global(*){box-sizing:border-box} :global(body){margin:0;background:#f5f7fb;color:#202b3a;font-family:system-ui,'Malgun Gothic',sans-serif;line-height:1.7}
+  header,main{max-width:1440px;margin:auto;padding:24px 4%}header{border-bottom:1px solid #bcc1c8}h1{font-size:clamp(26px,4vw,42px);line-height:1.3;word-break:keep-all}h2{font-size:21px}a{color:inherit}form{display:flex;flex-wrap:wrap;gap:20px;align-items:center;background:#e3eaf5;padding:20px;border:1px solid #b4bbc5;border-radius:12px}label{display:flex;align-items:center;gap:8px}select,button{font:inherit;padding:8px 12px;border:1px solid #66707f;background:white;color:#202b3a;border-radius:6px}button{cursor:pointer}input{width:20px;height:20px} :focus-visible{outline:3px solid #9c5e18;outline-offset:3px}.workspace{display:grid;grid-template-columns:1.1fr 1fr;gap:28px}.workspace>section{min-width:0}iframe{width:100%;height:680px;border:1px solid #b4bbc5;background:white;border-radius:10px}pre{max-height:600px;overflow:auto;white-space:pre-wrap;overflow-wrap:anywhere;background:#182333;color:#e8effa;padding:20px;border-radius:10px;font-size:14px}summary{cursor:pointer;font-size:20px;font-weight:600}details,.questions{margin-top:32px;padding-top:24px;border-top:1px solid #b4bbc5}#readout{min-height:2em}#copy-status{min-height:1.7em}@media(max-width:850px){.workspace{grid-template-columns:1fr}iframe{height:580px}}
+</style>
+<script define:vars={{source}}>
+  const controls = document.querySelector('form');
+  const preview = document.querySelector('#preview');
+  preview.addEventListener('load', () => {
+    const doc = preview.contentDocument;
+    if (!doc) return;
+    const menus = doc.getElementById('menus');
+    if (menus && doc.scrollingElement) doc.scrollingElement.scrollTop = menus.offsetTop;
+    doc.addEventListener('click', event => {
+      const link = event.target.closest('a[href^="#"]');
+      if (!link) return;
+      event.preventDefault();
+      doc.getElementById(link.getAttribute('href').slice(1))?.scrollIntoView();
+    });
+  });
+  let css = '', html = '';
+  function render() {
+    const padding = document.querySelector('#padding').value;
+    const gap = document.querySelector('#gap').value;
+    const direction = document.querySelector('#direction').value;
+    const long = document.querySelector('#long-title').checked;
+    css = `/* 페이지 기본 설정 */\n*, *::before, *::after { box-sizing: border-box; }\nbody { margin: 0; padding: 24px; font-family: system-ui, sans-serif; color: #202b3a; line-height: 1.7; }\nheader, main, footer { max-width: 960px; margin: 0 auto; }\na { color: #283e5c; }\nnav { display: flex; flex-wrap: wrap; gap: 16px; }\nsection { margin: 32px 0; }\nh1 { font-size: 28px; line-height: 1.4; }\nh3, .card p { margin: 0; }\n.card p { margin-top: 12px; }\n\n/* 메뉴 목록: 카드의 배치와 사이 간격 */\n.cards {\n  display: flex;\n  flex-direction: ${direction};\n  gap: ${gap}px;\n  list-style: none;\n  margin: 0;\n  padding: 16px;\n  background: #d8dfe9;\n}\n\n/* 개별 카드: 안쪽 여백 */\n.card {\n  flex: 1;\n  min-width: 0;\n  padding: ${padding}px;\n  border: 2px solid #586474;\n  background: white;\n  overflow-wrap: anywhere;\n}`;
+    html = source.replace('</head>', '  <link rel="stylesheet" href="style.css">\n</head>');
+    if (long) html = html.replace('구운 채소 한 그릇', '바쁜 하루를 마친 저녁에 천천히 즐기는 구운 채소와 곡물 한 그릇');
+    document.querySelector('#css').textContent = css;
+    document.querySelector('#html').textContent = html;
+    document.querySelector('#preview').srcdoc = html.replace('<link rel="stylesheet" href="style.css">', `<style>${css}</style>`);
+    document.querySelector('#readout').textContent = `카드 안쪽 ${padding}px · 카드 사이 ${gap}px · ${direction === 'row' ? '가로 배치 / 주축 가로' : '세로 배치 / 주축 세로'}`;
+  }
+  controls.addEventListener('change', render);
+  controls.addEventListener('reset', () => setTimeout(render, 0));
+  async function copy(value) {
+    try { await navigator.clipboard.writeText(value); document.querySelector('#copy-status').textContent = '복사했습니다. VS Code의 해당 파일에 붙여넣고 저장하세요.'; }
+    catch { document.querySelector('#copy-status').textContent = '복사가 차단됐습니다. 코드 영역을 직접 선택해 복사하세요.'; }
+  }
+  document.querySelector('#copy-css').addEventListener('click', () => copy(css));
+  document.querySelector('#copy-html').addEventListener('click', () => copy(html));
+  render();
+</script>

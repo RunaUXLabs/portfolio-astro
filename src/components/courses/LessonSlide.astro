@@ -15,6 +15,13 @@ const { slide, day, assetBase } = Astro.props;
   <div class="kicker"><span>DAY {day} · {slide.label}</span></div>
   <h2 class="slide-title" set:html={richHtml(slide.titleHtml, assetBase)} />
   <LessonBlocks blocks={slide.blocks} assetBase={assetBase} />
+  {slide.demoLinks?.length > 0 && <nav class="slide-demo-links" aria-label="이 장표의 시연 자료">{slide.demoLinks.map(link => <a class="btn btn-primary" target="_blank" rel="noopener" title="시연 자료 새 탭에서 열기" href={`${assetBase}${link.path}`}>{link.label} <span aria-hidden="true">↗</span></a>)}</nav>}
   <div class="takeaway"><span>{slide.actionLabel}</span><p set:html={richHtml(slide.actionHtml, assetBase)} /></div>
   <div class="page-foot" aria-hidden="true"></div>
 </section>
+
+<style>
+.slide-demo-links{display:flex;flex-wrap:wrap;gap:12px;margin-top:20px}
+.slide-demo-links .btn{gap:16px;min-height:44px;font-size:32px;text-decoration:none}
+@media(max-width:760px){.slide-demo-links .btn{font-size:16px}}
+</style>

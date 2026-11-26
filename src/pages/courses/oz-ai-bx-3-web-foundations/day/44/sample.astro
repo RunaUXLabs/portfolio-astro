@@ -1,0 +1,21 @@
+---
+import DemoReturnNav from "../../../../../components/courses/DemoReturnNav.astro";
+import { markup, baseCSS, responsiveCSS } from '../../../../../data/courses/oz-ai-bx-3-web-foundations/day44-responsive';
+const body = markup.split('<body>')[1].split('</body>')[0];
+---
+<!doctype html><html lang="ko"><head><meta charset="utf-8"/><meta name="viewport" content="width=device-width,initial-scale=1"/><title>맛길 · 반응형 실습 결과</title><style is:inline set:html={baseCSS}></style><style is:inline id="responsive-rule" set:html={responsiveCSS}></style></head><body><DemoReturnNav day={44}/><Fragment set:html={body}/></body></html>
+<script define:vars={{responsiveCSS}}>
+  const rule = document.querySelector('#responsive-rule');
+  function report() {
+    parent.postMessage({channel:'responsive-study',type:'measure',width:innerWidth,
+      direction:getComputedStyle(document.querySelector('.cards')).flexDirection,
+      overflow:document.documentElement.scrollWidth>document.documentElement.clientWidth},location.origin);
+  }
+  window.addEventListener('message', event => {
+    if(event.origin!==location.origin||event.source!==parent||event.data?.channel!=='responsive-study')return;
+    if(event.data.type==='rule'){rule.textContent=event.data.enabled?responsiveCSS:'';requestAnimationFrame(report);}
+  });
+  new ResizeObserver(report).observe(document.documentElement);
+  window.addEventListener('resize',report);
+  report();
+</script>

@@ -49,6 +49,7 @@
     articles.forEach((article) => { article.hidden = article.dataset.noteFor !== slides[index]?.id; });
     const hash = `#${index + 1}`;
     if (location.hash !== hash) history.replaceState(null, '', hash);
+    try { localStorage.setItem(`course-position:${location.pathname}`, hash); } catch {}
   };
   slides.forEach((slide, index) => {
     const clone = slide.cloneNode(true);
@@ -169,3 +170,15 @@
     }
   }, true);
 })();
+
+// Preserve the lesson tab for every authored demonstration link, including notes.
+function prepareDemoLink(link) {
+  if (!(link instanceof HTMLAnchorElement)) return;
+  const url = new URL(link.href, location.href);
+  if (url.origin === location.origin && /\/day\/\d+\/(demo|advanced|design|landing|sample)\//.test(url.pathname)) {
+    link.target = '_blank'; link.rel = 'noopener';
+    link.title = '시연 자료 새 탭에서 열기';
+  }
+}
+requestAnimationFrame(() => document.querySelectorAll('#lesson a[href]').forEach(prepareDemoLink));
+document.addEventListener('click', event => prepareDemoLink(event.target.closest?.('#lesson a[href]')), true);

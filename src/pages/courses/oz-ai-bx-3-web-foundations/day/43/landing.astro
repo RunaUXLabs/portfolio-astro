@@ -1,0 +1,60 @@
+---
+import DemoReturnNav from "../../../../../components/courses/DemoReturnNav.astro";
+import { markup, stylesheet, behavior } from '../../../../../data/courses/oz-ai-bx-3-web-foundations/day43-landing';
+---
+<!doctype html>
+<html lang="ko" data-type="software">
+<head>
+  <meta charset="utf-8"/><meta name="viewport" content="width=device-width,initial-scale=1"/>
+  <meta name="page-type" content="software"/><meta name="site-kind" content="software"/>
+  <meta name="description" content="토스 첫 화면의 배치 원리를 설명하는 수업용 HTML·CSS 재구현"/>
+  <title>토스 첫 화면 · 수업용 재구현</title>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;600;700&display=swap"/>
+  <style is:inline set:html={stylesheet}></style>
+  <style is:inline>
+    [data-inspect] [data-part] { outline: 1px dashed rgb(49 130 246 / .8); outline-offset: -2px; cursor: crosshair; }
+    [data-inspect] [data-selected] { outline: 3px solid #3182f6; outline-offset: -3px; }
+    [data-inspect] .hero-title { background: rgb(0 56 150 / .22); }
+    [data-inspect] .hero-video { outline-offset: -10px; }
+    .inspector-label { position: fixed; left: 24px; top: 86px; z-index: 10; padding: 10px 14px; border-radius: 8px; background: #1769d2; color: white; font: 13px/1.5 system-ui; pointer-events: none; }
+    .inspector-label[hidden] { display: none; }
+  </style>
+</head>
+<body><DemoReturnNav day={43}/>
+  <a class="skip-link" href="#main">본문으로 이동</a>
+  <Fragment set:html={markup}/>
+  <div class="inspector-label" hidden aria-live="polite"></div>
+  <script is:inline set:html={behavior}></script>
+  <script>
+    const label = document.querySelector<HTMLElement>('.inspector-label')!;
+    const names = {navigation:'01 · header / flex',frame:'02 · section.hero / relative',media:'03 · video / cover',headline:'04 · h1 / flex',responsive:'05 · @media'};
+    const values = document.createElement('style'); document.head.append(values);
+    window.addEventListener('message', event => {
+      if (event.origin !== location.origin || event.source !== parent || event.data?.channel !== 'landing-study') return;
+      const data = event.data;
+      if (data.type === 'inspect') {
+        document.body.toggleAttribute('data-inspect', !!data.active);
+        document.querySelectorAll('[data-selected]').forEach(el => el.removeAttribute('data-selected'));
+        if (data.active && Object.hasOwn(names, data.id)) {
+          document.querySelector(`[data-part="${data.id}"]`)?.setAttribute('data-selected','');
+          label.textContent = names[data.id]; label.hidden = false;
+        } else label.hidden = true;
+      }
+      if (data.type === 'values') {
+        const inset = Math.min(64,Math.max(12,Number(data.inset)||20));
+        const radius = Math.min(64,Math.max(0,Number(data.radius)||0));
+        const type = Math.min(6,Math.max(3,Number(data.font)||4.5));
+        const shade = Math.min(.9,Math.max(0,Number(data.shade)||0));
+        values.textContent = `:root { --page-inset: ${inset}px; --hero-radius: ${radius}px; --type-scale: ${type}vw; --shade: ${shade}; }`;
+      }
+    });
+    document.addEventListener('click', event => {
+      if (!document.body.hasAttribute('data-inspect')) return;
+      const element = (event.target as Element).closest<HTMLElement>('[data-part]');
+      if (!element) return;
+      event.preventDefault();
+      parent.postMessage({channel:'landing-study',type:'selected',id:element.dataset.part},location.origin);
+    });
+  </script>
+</body>
+</html>

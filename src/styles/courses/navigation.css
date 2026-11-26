@@ -44,3 +44,6 @@
   .mobile-reading .reading-part-banner h2 { font-size: 29px; line-height: 1.45; margin: 0 0 18px; }
   .mobile-reading .reading-part-banner > p:last-child { font-size: 15px; line-height: 1.8; color: var(--color-neutral-300); margin: 0; }
 }
+
+/* Shared keyboard focus for lesson controls, links and image-dialog controls. */
+.btn:focus-visible{outline:2px solid var(--color-accent-300);outline-offset:4px}

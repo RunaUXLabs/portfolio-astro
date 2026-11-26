@@ -1,0 +1,31 @@
+---
+const { day } = Astro.props;
+const base = `${import.meta.env.BASE_URL}courses/oz-ai-bx-3-web-foundations/day/`;
+---
+<nav class="demo-return" hidden aria-label="교안과 시연으로 돌아가기" data-day={day} data-base={base}>
+  <a data-lesson href={`${base}${day}/`}>← {day}일차 교안</a>
+  <a data-demo href={`${base}${day}/${day === 43 ? 'advanced' : 'demo'}/`}>시연으로 돌아가기</a>
+</nav>
+<style>
+  .demo-return[hidden]{display:none!important}
+  .demo-return:not([hidden]){position:fixed;z-index:10000;right:16px;bottom:16px;display:flex;flex-wrap:wrap;gap:8px;max-width:calc(100% - 32px);padding:8px;background:#fff;border:1px solid #cbd5e1;border-radius:12px;box-shadow:0 4px 24px #0002}
+  .demo-return a{display:inline-flex;align-items:center;min-height:44px;padding:8px 12px;color:#171f2a;background:#f1f5f9;border-radius:6px;font:600 14px/1.5 system-ui;text-decoration:none}
+  .demo-return a:focus-visible{outline:3px solid #2563eb;outline-offset:2px}
+  @media print{.demo-return{display:none!important}}
+</style>
+<script>
+  const nav = document.querySelector<HTMLElement>('.demo-return');
+  if (nav && window.self === window.top) {
+    const day = nav.dataset.day === '43' && new URLSearchParams(location.search).get('lesson') === '44' ? '44' : nav.dataset.day;
+    const lesson = nav.querySelector<HTMLAnchorElement>('[data-lesson]')!;
+    const demo = nav.querySelector<HTMLAnchorElement>('[data-demo]')!;
+    lesson.href = `${nav.dataset.base}${day}/`;
+    try {
+      const hash = localStorage.getItem(`course-position:${new URL(lesson.href).pathname}`);
+      if (hash && /^#\d+$/.test(hash)) lesson.hash = hash;
+    } catch {}
+    lesson.textContent = `← ${day}일차 교안`;
+    demo.href = `${nav.dataset.base}${day}/${day === '43' ? 'advanced' : 'demo'}/`;
+    nav.hidden = false;
+  }
+</script>

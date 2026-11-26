@@ -1,0 +1,46 @@
+/* Shared teaching workspace; example documents inside frames retain their own CSS. */
+body.demo-lab.demo-lab{margin:0;background:#15191f;color:#e7edf5;font-family:system-ui,'Malgun Gothic',sans-serif;line-height:1.7}
+body.demo-lab.demo-lab *{box-sizing:border-box}
+body.demo-lab.demo-lab .demo-header{max-width:none;display:flex;align-items:center;flex-wrap:wrap;gap:24px;margin:0;padding:22px 32px;border-bottom:1px solid #343c48;background:#181c22}
+body.demo-lab.demo-lab .demo-back{font-size:13px;white-space:nowrap;color:#c4d5eb;min-height:44px;display:inline-flex;align-items:center}
+body.demo-lab.demo-lab .demo-heading p{font-size:11px;letter-spacing:.08em;color:#94a0b2;margin:0 0 4px}
+body.demo-lab.demo-lab .demo-heading h1{font-size:22px;font-weight:600;line-height:1.4;margin:0;letter-spacing:-.03em}
+body.demo-lab.demo-lab .demo-header nav{margin:0 0 0 auto;display:flex;gap:4px;flex-wrap:wrap}
+body.demo-lab.demo-lab .demo-header nav a{padding:10px 12px;font-size:12px;border-radius:6px;color:#aab5c4;text-decoration:none;min-height:44px}
+body.demo-lab.demo-lab .demo-header nav a[aria-current=page]{background:#2a3545;color:#a6ceff}
+body.demo-lab.demo-lab .demo-intro{margin:0;padding:16px 32px;color:#aab5c4;font-size:13px;border-bottom:1px solid #30353d}
+body.demo-lab.demo-lab>main{max-width:none;margin:0;padding:24px 32px 48px}
+body.demo-lab.demo-lab a{color:#b8d7ff}
+body.demo-lab.demo-lab button,body.demo-lab.demo-lab select{font:inherit;font-size:13px;min-height:44px;padding:8px 12px;border:1px solid #465366;background:#252d38;color:#e2eaf5;border-radius:6px;cursor:pointer}
+body.demo-lab.demo-lab button:hover{background:#344257}
+body.demo-lab.demo-lab button[aria-pressed=true]{background:#a6ceff;color:#142236;border-color:#a6ceff}
+body.demo-lab.demo-lab :focus-visible{outline:3px solid #8bbcff;outline-offset:4px}
+body.demo-lab.demo-lab form,body.demo-lab.demo-lab .controls,body.demo-lab.demo-lab #steps{display:flex;align-items:center;flex-wrap:wrap;gap:16px;padding:16px 20px;margin:0;background:#1c2128;border:1px solid #343c48;border-radius:8px}
+body.demo-lab.demo-lab label{color:#c2ccda;font-size:13px}
+body.demo-lab.demo-lab input{accent-color:#8bbcff}
+body.demo-lab.demo-lab:not(.demo-advanced) .workspace,body.demo-lab.demo-lab .comparison,body.demo-lab.demo-lab .panels{display:grid;grid-template-columns:minmax(0,1fr) 440px;gap:0;border:1px solid #343c48;border-radius:10px;overflow:hidden;align-items:start}
+body.demo-lab.demo-lab:not(.demo-advanced) .workspace>section,body.demo-lab.demo-lab .panels>section,body.demo-lab.demo-lab .preview-wrap{min-width:0;padding:20px 24px;background:#1c2128;border:0;border-radius:0}
+body.demo-lab.demo-lab:not(.demo-advanced) .workspace>section:last-child,body.demo-lab.demo-lab .panels>section:first-child,body.demo-lab.demo-lab .code-panel{background:#181c22;border-left:1px solid #343c48;padding:20px 24px;border-radius:0}
+body.demo-lab.demo-lab .panels>section:last-child{grid-column:1;grid-row:1;background:#1c2128;border-left:0}
+body.demo-lab.demo-lab .panels>section:first-child{grid-column:2;grid-row:1}
+body.demo-lab.demo-lab h2{font-size:20px;letter-spacing:-.03em}
+body.demo-lab.demo-lab:not(.demo-advanced) .workspace p,body.demo-lab.demo-lab .preview-meta,body.demo-lab.demo-lab .preview-note,body.demo-lab.demo-lab .rule-note,body.demo-lab.demo-lab .section-heading>p,body.demo-lab.demo-lab .eyebrow{font-size:12px;color:#aab5c4}
+body.demo-lab.demo-lab:not(.demo-advanced) iframe{width:100%;border:0;border-radius:6px;background:#fff}
+body.demo-lab.demo-lab pre{background:#24292e;color:#dce7f5;padding:20px;border:1px solid #343c48;border-radius:6px;font:12px/1.85 ui-monospace,Consolas,monospace;overflow:auto;max-height:680px}
+body.demo-lab.demo-lab .tip{background:#202b3a;border-left:3px solid #8bbcff;color:#c5d8f2;font-size:13px}
+body.demo-lab.demo-lab .links{align-items:center;margin:16px 0}
+body.demo-lab.demo-lab details,body.demo-lab.demo-lab .questions{background:#181c22;border:1px solid #343c48;border-radius:8px;padding:24px;margin-top:24px}
+body.demo-lab.demo-lab summary{font-size:14px}
+body.demo-lab.demo-lab .canvas{background:#13171c}
+body.demo-lab.demo-lab main>section{padding:24px 0 40px}
+body.demo-lab.demo-lab .access-grid article{background:#1c2128;border-color:#343c48}
+body.demo-lab.demo-lab .access-grid article>p,body.demo-lab.demo-lab .focus-examples p,body.demo-lab.demo-lab .record-grid{color:#b4bfce}
+body.demo-lab.demo-lab .contrast-example{padding:20px;border-radius:8px}
+body.demo-lab.demo-lab .record strong{color:#e7edf5}
+body.demo-lab.demo-lab footer{background:#181c22;border-top:1px solid #343c48;color:#aab5c4;padding:24px 32px}
+/* Intentional accessibility comparison states must remain different. */
+body.demo-lab.demo-lab .focus-bad:focus{outline:none}
+body.demo-lab.demo-lab .focus-good:focus-visible{outline:3px solid #8bbcff;outline-offset:5px}
+body.demo-lab.demo-lab.demo-advanced>main{padding:0}
+@media(max-width:1000px){body.demo-lab.demo-lab:not(.demo-advanced) .workspace,body.demo-lab.demo-lab .comparison,body.demo-lab.demo-lab .panels{grid-template-columns:1fr}body.demo-lab.demo-lab .panels>section:last-child{grid-column:1;grid-row:1}body.demo-lab.demo-lab .panels>section:first-child{grid-column:1;grid-row:2}body.demo-lab.demo-lab .demo-header nav{margin-left:0;flex-basis:100%}}
+@media(max-width:600px){body.demo-lab.demo-lab .demo-header{padding:16px;gap:12px}body.demo-lab.demo-lab .demo-heading{flex:1;min-width:180px}body.demo-lab.demo-lab .demo-heading h1{font-size:18px}body.demo-lab.demo-lab .demo-intro{padding:12px 16px}body.demo-lab.demo-lab>main{padding:16px}body.demo-lab.demo-lab:not(.demo-advanced) .workspace>section,body.demo-lab.demo-lab .panels>section,body.demo-lab.demo-lab .preview-wrap,body.demo-lab.demo-lab .code-panel{padding:16px}body.demo-lab.demo-lab .demo-header nav a{padding:8px;font-size:11px}}

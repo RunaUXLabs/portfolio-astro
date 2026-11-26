@@ -1,0 +1,18 @@
+{
+  "slug": "oz-ai-bx-3-web-foundations",
+  "id": "web-foundations",
+  "courseId": "ai-bx",
+  "cohort": "3",
+  "program": "AI BX",
+  "organization": "오즈코딩스쿨",
+  "title": "웹 이론과 바이브 코딩 포트폴리오",
+  "description": "디자인을 웹 구조와 배치 규칙으로 이해하고 브랜드 웹서비스의 구현 명세로 연결합니다.",
+  "assetPath": "courses/oz-ai-bx-3-web-foundations/",
+  "days": [
+    42,
+    43,
+    44,
+    45,
+    46
+  ]
+}

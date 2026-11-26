@@ -1,0 +1,709 @@
+{
+  "day": 44,
+  "title": "반응형은 마법이 아니라 규칙이다",
+  "legacyFile": "day44.html",
+  "lectureMinutes": 150,
+  "assignmentMinutes": 60,
+  "parts": [
+    {
+      "start": 0,
+      "title": "01 화면 폭과 변화",
+      "summary": "축소와 반응형을 구분합니다."
+    },
+    {
+      "start": 4,
+      "title": "02 배치 규칙 바꾸기",
+      "summary": "조건 전후의 배치를 검증합니다."
+    },
+    {
+      "start": 9,
+      "title": "03 읽기와 조작 점검",
+      "summary": "기본 접근성을 직접 확인합니다."
+    },
+    {
+      "start": 14,
+      "title": "04 데일리 과제",
+      "summary": "반응형 페이지와 확인 기록을 제출합니다."
+    }
+  ],
+  "slides": [
+    {
+      "id": "D44-L01",
+      "label": "어제의 파일에서 시작",
+      "role": "core",
+      "className": "",
+      "titleHtml": "화면 폭이 달라도<br>내용을 읽고 이동할 수 있게.",
+      "blocks": [
+        {
+          "type": "steps",
+          "items": [
+            {
+              "labelHtml": "가져올 것",
+              "bodyHtml": "Day 43 HTML/CSS와 카드 두 개"
+            },
+            {
+              "labelHtml": "오늘 할 일",
+              "bodyHtml": "좁은 폭의 배치 규칙과 기본 접근성 점검"
+            },
+            {
+              "labelHtml": "남길 것",
+              "bodyHtml": "반응형 페이지·변경 규칙·확인 기록"
+            }
+          ]
+        }
+      ],
+      "actionLabel": "직접 확인",
+      "actionHtml": "어제 만든 페이지의 폭을 줄이며 불편한 곳 한 곳을 찾으세요.",
+      "notes": {
+        "briefHtml": "<h3>어제의 파일에서 시작</h3><p>어제 만든 페이지의 폭을 줄이며 불편한 곳 한 곳을 찾으세요.</p>",
+        "summary": "예시·직접 해보기·완료 기준 펼치기",
+        "bodyHtml": "<p>새 브랜드나 새 페이지를 만들지 않습니다. 메뉴가 겹치는지, 카드의 문장이 너무 잘게 끊기는지, 링크를 찾고 누를 수 있는지 살펴봅니다.</p>"
+      }
+    },
+    {
+      "id": "D44-L02",
+      "label": "작아지는 화면 관찰",
+      "role": "core",
+      "className": "",
+      "titleHtml": "축소와 재배치를<br>구분해 봅니다.",
+      "blocks": [
+        {
+          "type": "steps",
+          "items": [
+            {
+              "labelHtml": "축소 표시",
+              "bodyHtml": "큰 화면의 모양을 작은 크기로 보여 주기"
+            },
+            {
+              "labelHtml": "반응형 배치",
+              "bodyHtml": "화면 폭에 맞춰 줄바꿈·크기·배치를 조정하기"
+            },
+            {
+              "labelHtml": "관찰",
+              "bodyHtml": "글자가 작아졌는지, 카드 방향이 바뀌었는지"
+            }
+          ]
+        }
+      ],
+      "actionLabel": "직접 확인",
+      "actionHtml": "시연에서 960px와 390px를 비교해 달라진 규칙을 말하세요.",
+      "notes": {
+        "briefHtml": "<h3>작아지는 화면 관찰</h3><p>시연에서 960px와 390px를 비교해 달라진 규칙을 말하세요.</p>",
+        "summary": "예시·직접 해보기·완료 기준 펼치기",
+        "bodyHtml": "<p><a href=\"/portfolio-astro/courses/oz-ai-bx-3-web-foundations/day/44/demo/\" target=\"_blank\" rel=\"noopener\">Day 44 반응형·접근성 실험실 열기</a></p><p>시연의 표시 배율은 화면에 미리보기를 넣기 위한 축소입니다. media query는 별도로 표시된 미리보기의 CSS 화면 폭을 기준으로 판단합니다.</p>"
+      },
+      "demoLinks": [
+        {
+          "label": "반응형·접근성 시연",
+          "path": "day/44/demo/"
+        }
+      ]
+    },
+    {
+      "id": "D44-L03",
+      "label": "화면 폭의 의미",
+      "role": "core",
+      "className": "",
+      "titleHtml": "CSS가 보는 폭을<br>기록합니다.",
+      "blocks": [
+        {
+          "type": "steps",
+          "items": [
+            {
+              "labelHtml": "뷰포트",
+              "bodyHtml": "웹페이지가 표시되는 영역"
+            },
+            {
+              "labelHtml": "CSS px",
+              "bodyHtml": "화면 배치에 사용하는 길이 단위"
+            },
+            {
+              "labelHtml": "viewport 설정",
+              "bodyHtml": "모바일에서 기기 너비에 맞게 표시하도록 설정"
+            }
+          ]
+        }
+      ],
+      "actionLabel": "직접 확인",
+      "actionHtml": "HTML의 head에서 viewport 설정을 확인하세요.",
+      "notes": {
+        "briefHtml": "<h3>화면 폭의 의미</h3><p>HTML의 head에서 viewport 설정을 확인하세요.</p>",
+        "summary": "예시·직접 해보기·완료 기준 펼치기",
+        "bodyHtml": "<pre><code>&lt;meta name=&quot;viewport&quot; content=&quot;width=device-width, initial-scale=1&quot;&gt;</code></pre><p>뷰포트는 브라우저 창 전체나 모니터 해상도와 같지 않을 수 있습니다. CSS px를 기기의 물리 픽셀 수와 동일하게 생각하지 마세요. 이 설정만으로 반응형 배치가 완성되지는 않습니다. 사용자의 확대를 막는 설정은 추가하지 않습니다.</p>"
+      }
+    },
+    {
+      "id": "D44-L04",
+      "label": "브레이크포인트",
+      "role": "core",
+      "className": "",
+      "titleHtml": "기기 이름보다<br>불편해지는 폭을 기준으로.",
+      "blocks": [
+        {
+          "type": "steps",
+          "items": [
+            {
+              "labelHtml": "뜻",
+              "bodyHtml": "레이아웃 규칙을 바꾸는 조건의 경계"
+            },
+            {
+              "labelHtml": "정하기",
+              "bodyHtml": "내용이 읽기 어려워지는 지점부터 관찰"
+            },
+            {
+              "labelHtml": "예시",
+              "bodyHtml": "오늘은 600px 이하에서 카드 배치를 전환"
+            }
+          ]
+        }
+      ],
+      "actionLabel": "직접 확인",
+      "actionHtml": "왜 이 폭에서 바꾸는지 화면의 문제로 설명하세요.",
+      "notes": {
+        "briefHtml": "<h3>브레이크포인트</h3><p>왜 이 폭에서 바꾸는지 화면의 문제로 설명하세요.</p>",
+        "summary": "예시·직접 해보기·완료 기준 펼치기",
+        "bodyHtml": "<p>600px는 수업용 예제의 값입니다. 모든 휴대폰이나 태블릿을 분류하는 표준 너비가 아닙니다. 콘텐츠·글자 크기·여백에 따라 적절한 기준이 달라집니다.</p>"
+      }
+    },
+    {
+      "id": "D44-L05",
+      "label": "같은 HTML, 다른 규칙",
+      "role": "core",
+      "className": "",
+      "titleHtml": "좁은 폭에서<br>카드를 위아래로 놓습니다.",
+      "blocks": [
+        {
+          "type": "steps",
+          "items": [
+            {
+              "labelHtml": "기본",
+              "bodyHtml": "목록은 flex-direction: row"
+            },
+            {
+              "labelHtml": "조건",
+              "bodyHtml": "@media (max-width: 600px)"
+            },
+            {
+              "labelHtml": "변경",
+              "bodyHtml": "목록을 column으로, gap을 16px로"
+            }
+          ]
+        }
+      ],
+      "actionLabel": "직접 확인",
+      "actionHtml": "기존 CSS 아래에 media query를 추가하세요.",
+      "notes": {
+        "briefHtml": "<h3>같은 HTML, 다른 규칙</h3><p>기존 CSS 아래에 media query를 추가하세요.</p>",
+        "summary": "예시·직접 해보기·완료 기준 펼치기",
+        "bodyHtml": "<pre><code>@media (max-width: 600px) {\n  .cards {\n    flex-direction: column;\n    gap: 16px;\n  }\n}</code></pre><p>media query는 조건에 맞을 때 안쪽 CSS를 적용하는 구문입니다. max-width: 600px는 600px를 포함합니다. 이 예시에서는 같은 .cards 선택자의 규칙을 뒤에 작성해 해당 속성을 바꿉니다. 모든 media query가 모든 CSS보다 우선하는 것은 아닙니다.</p>"
+      }
+    },
+    {
+      "id": "D44-L06",
+      "label": "전환점의 양쪽 확인",
+      "role": "core",
+      "className": "",
+      "titleHtml": "600px와 601px를<br>바로 비교합니다.",
+      "blocks": [
+        {
+          "type": "steps",
+          "items": [
+            {
+              "labelHtml": "599px",
+              "bodyHtml": "조건에 해당 → column"
+            },
+            {
+              "labelHtml": "600px",
+              "bodyHtml": "경계값도 포함 → column"
+            },
+            {
+              "labelHtml": "601px",
+              "bodyHtml": "조건 밖 → 기본 row"
+            }
+          ]
+        }
+      ],
+      "actionLabel": "직접 확인",
+      "actionHtml": "시연의 599·600·601 버튼을 눌러 실제 방향을 확인하세요.",
+      "notes": {
+        "briefHtml": "<h3>전환점의 양쪽 확인</h3><p>시연의 599·600·601 버튼을 눌러 실제 방향을 확인하세요.</p>",
+        "summary": "예시·직접 해보기·완료 기준 펼치기",
+        "bodyHtml": "<p>폭을 넓혔을 때도 기본 배치로 돌아오는지 확인합니다. 시연의 상태 표시에는 브라우저에서 실제 계산한 flex-direction이 나옵니다. CSS를 켰다는 사실만으로 기대한 결과가 나왔다고 판단하지 않습니다.</p>"
+      }
+    },
+    {
+      "id": "D44-L07",
+      "label": "줄바꿈과 여백",
+      "role": "core",
+      "className": "",
+      "titleHtml": "내용을 숨기지 않고<br>들어갈 공간을 조정합니다.",
+      "blocks": [
+        {
+          "type": "steps",
+          "items": [
+            {
+              "labelHtml": "카드",
+              "bodyHtml": "좁은 폭에서는 한 줄에 하나씩"
+            },
+            {
+              "labelHtml": "제목",
+              "bodyHtml": "화면에 맞는 크기와 자연스러운 줄바꿈"
+            },
+            {
+              "labelHtml": "메뉴",
+              "bodyHtml": "링크를 없애기 전에 줄바꿈·대체 탐색 검토"
+            }
+          ]
+        }
+      ],
+      "actionLabel": "직접 확인",
+      "actionHtml": "긴 문장을 넣고 가로 넘침과 내용 잘림을 확인하세요.",
+      "notes": {
+        "briefHtml": "<h3>줄바꿈과 여백</h3><p>긴 문장을 넣고 가로 넘침과 내용 잘림을 확인하세요.</p>",
+        "summary": "예시·직접 해보기·완료 기준 펼치기",
+        "bodyHtml": "<p>고정 높이와 overflow: hidden으로 긴 문장을 잘라 문제를 감추지 않습니다. 43일차 토스 고급 시연은 첫 화면 분석용으로 메뉴를 간소화한 예제입니다. 실제 서비스에서 메뉴를 숨길 때는 필요한 이동 수단을 남겨야 합니다.</p>"
+      }
+    },
+    {
+      "id": "D44-L08",
+      "label": "실제 화면과 비교",
+      "role": "reference",
+      "className": "",
+      "titleHtml": "큰 화면의 규칙도<br>폭을 바꾸면 드러납니다.",
+      "blocks": [
+        {
+          "type": "steps",
+          "items": [
+            {
+              "labelHtml": "고급 예제",
+              "bodyHtml": "토스 첫 화면의 제목과 영상"
+            },
+            {
+              "labelHtml": "같은 HTML",
+              "bodyHtml": "세 구절을 담은 하나의 h1 유지"
+            },
+            {
+              "labelHtml": "다른 CSS",
+              "bodyHtml": "가로 제목을 세로로, 영상의 보이는 위치 조정"
+            }
+          ]
+        }
+      ],
+      "actionLabel": "직접 확인",
+      "actionHtml": "고급 시연에서 600px와 601px의 제목 배치를 비교하세요.",
+      "notes": {
+        "briefHtml": "<h3>실제 화면과 비교</h3><p>고급 시연에서 600px와 601px의 제목 배치를 비교하세요.</p>",
+        "summary": "예시·직접 해보기·완료 기준 펼치기",
+        "bodyHtml": "<p><a href=\"/portfolio-astro/courses/oz-ai-bx-3-web-foundations/day/44/demo/#advanced\" target=\"_blank\" rel=\"noopener\">고급 화면 폭 비교 열기</a></p><p>영상의 object-fit: cover는 비율을 유지하며 영역을 채웁니다. 일부가 잘리면 중요한 대상이 남는지 확인합니다. 토스 실제 배포 코드가 아닌 수업용 재구현입니다.</p>"
+      }
+    },
+    {
+      "id": "D44-L09",
+      "label": "확대해서 읽기",
+      "role": "reference",
+      "className": "",
+      "titleHtml": "작은 화면과 확대 모두<br>내용이 이어져야 합니다.",
+      "blocks": [
+        {
+          "type": "steps",
+          "items": [
+            {
+              "labelHtml": "폭",
+              "bodyHtml": "넓은 폭·좁은 폭·경계 전후를 확인"
+            },
+            {
+              "labelHtml": "확대",
+              "bodyHtml": "브라우저 확대 후 읽기와 조작 확인"
+            },
+            {
+              "labelHtml": "기록",
+              "bodyHtml": "잘림·가로 이동·겹침이 생긴 위치"
+            }
+          ]
+        }
+      ],
+      "actionLabel": "직접 확인",
+      "actionHtml": "브라우저를 200%로 확대하고 제목과 링크를 확인하세요.",
+      "notes": {
+        "briefHtml": "<h3>확대해서 읽기</h3><p>브라우저를 200%로 확대하고 제목과 링크를 확인하세요.</p>",
+        "summary": "예시·직접 해보기·완료 기준 펼치기",
+        "bodyHtml": "<p>수업의 200% 점검만으로 WCAG 전체 충족을 판단하지 않습니다. WCAG 2.2의 Reflow 기준은 일반적인 세로 스크롤 콘텐츠에서 320 CSS px 상당의 폭에서도 정보·기능 손실과 양방향 스크롤 없이 읽을 수 있는지를 다루며, 본질적으로 2차원 배치가 필요한 콘텐츠에는 예외가 있습니다.</p><p>시연 안의 축소 표시 대신 ‘화면만 열기’에서 브라우저 자체 확대를 사용하세요.</p><p><a href=\"https://www.w3.org/WAI/WCAG22/Understanding/reflow.html\">W3C: Reflow</a></p>"
+      }
+    },
+    {
+      "id": "D44-L10",
+      "label": "접근성의 시작",
+      "role": "core",
+      "className": "",
+      "titleHtml": "보이고, 읽히고,<br>조작되는지 확인합니다.",
+      "blocks": [
+        {
+          "type": "steps",
+          "items": [
+            {
+              "labelHtml": "대상",
+              "bodyHtml": "장애가 있는 사람을 포함한 다양한 사용자"
+            },
+            {
+              "labelHtml": "오늘의 범위",
+              "bodyHtml": "키보드 이동·초점·대비·대체 텍스트"
+            },
+            {
+              "labelHtml": "판단",
+              "bodyHtml": "확인한 항목과 미확인 항목을 구분"
+            }
+          ]
+        }
+      ],
+      "actionLabel": "직접 확인",
+      "actionHtml": "마우스를 잠시 놓고 페이지를 이용해 보세요.",
+      "notes": {
+        "briefHtml": "<h3>접근성의 시작</h3><p>마우스를 잠시 놓고 페이지를 이용해 보세요.</p>",
+        "summary": "예시·직접 해보기·완료 기준 펼치기",
+        "bodyHtml": "<p>접근성은 특정 사용자만을 위한 별도 화면을 만드는 뜻이 아닙니다. 오늘의 기본 점검은 전체 접근성 평가의 일부입니다. 자동 검사 통과와 실제 사용 가능 여부도 구분합니다.</p>"
+      }
+    },
+    {
+      "id": "D44-L11",
+      "label": "키보드와 초점",
+      "role": "core",
+      "className": "",
+      "titleHtml": "지금 초점이 있는 위치가<br>눈에 보여야 합니다.",
+      "blocks": [
+        {
+          "type": "steps",
+          "items": [
+            {
+              "labelHtml": "이동",
+              "bodyHtml": "Tab은 다음, Shift+Tab은 이전 초점 가능 요소"
+            },
+            {
+              "labelHtml": "초점",
+              "bodyHtml": "키보드 입력을 받을 현재 요소"
+            },
+            {
+              "labelHtml": "표시",
+              "bodyHtml": ":focus-visible로 현재 위치를 드러내기"
+            }
+          ]
+        }
+      ],
+      "actionLabel": "직접 확인",
+      "actionHtml": "첫 링크부터 끝 링크까지 순서와 표시를 확인하세요.",
+      "notes": {
+        "briefHtml": "<h3>키보드와 초점</h3><p>첫 링크부터 끝 링크까지 순서와 표시를 확인하세요.</p>",
+        "summary": "예시·직접 해보기·완료 기준 펼치기",
+        "bodyHtml": "<pre><code>a:focus-visible, button:focus-visible {\n  outline: 3px solid #2563eb;\n  outline-offset: 5px;\n}</code></pre><p>초점은 마우스를 올리는 hover와 다릅니다. 링크는 Enter, 기본 HTML 버튼은 Enter 또는 Space로 실행할 수 있습니다. 단순히 클릭되는 div를 버튼 대신 사용하지 않습니다. 초점 표시를 없애면 현재 위치를 놓칠 수 있습니다.</p><p><a href=\"https://www.w3.org/WAI/WCAG22/Understanding/focus-visible.html\">W3C: Focus Visible</a></p>"
+      },
+      "demoLinks": [
+        {
+          "label": "반응형·접근성 시연",
+          "path": "day/44/demo/#accessibility"
+        }
+      ]
+    },
+    {
+      "id": "D44-L12",
+      "label": "글자와 배경의 대비",
+      "role": "core",
+      "className": "",
+      "titleHtml": "느낌으로 판단하지 않고<br>색상 조합을 측정합니다.",
+      "blocks": [
+        {
+          "type": "steps",
+          "items": [
+            {
+              "labelHtml": "일반 글자",
+              "bodyHtml": "WCAG AA 기준: 최소 4.5:1"
+            },
+            {
+              "labelHtml": "큰 글자",
+              "bodyHtml": "기준에 해당하는 큰 글자: 최소 3:1"
+            },
+            {
+              "labelHtml": "실습",
+              "bodyHtml": "일반 본문은 4.5:1 이상으로 확인"
+            }
+          ]
+        }
+      ],
+      "actionLabel": "직접 확인",
+      "actionHtml": "실험실의 문제 예시와 수정 예시에서 대비값을 비교하세요.",
+      "notes": {
+        "briefHtml": "<h3>글자와 배경의 대비</h3><p>실험실의 문제 예시와 수정 예시에서 대비값을 비교하세요.</p>",
+        "summary": "예시·직접 해보기·완료 기준 펼치기",
+        "bodyHtml": "<p>큰 글자는 기준상 18pt 이상(약 24 CSS px), 또는 굵은 14pt 이상(약 18.67 CSS px)입니다. 로고·비활성 UI 등에는 예외가 있습니다. 오늘의 고정 색 본문 예시에는 일반 글자 기준을 적용합니다.</p><p>사진·영상·투명도가 있는 배경은 실제 겹친 색과 장면도 확인해야 합니다. 계산 결과가 기준 미만이면 반올림해 통과로 처리하지 않습니다.</p><p><a href=\"https://www.w3.org/WAI/WCAG22/Understanding/contrast-minimum.html\">W3C: Contrast Minimum</a></p>"
+      },
+      "demoLinks": [
+        {
+          "label": "반응형·접근성 시연",
+          "path": "day/44/demo/#accessibility"
+        }
+      ]
+    },
+    {
+      "id": "D44-L13",
+      "label": "이미지의 대체 텍스트",
+      "role": "reference",
+      "className": "",
+      "titleHtml": "이미지가 전달하는<br>정보를 먼저 생각합니다.",
+      "blocks": [
+        {
+          "type": "steps",
+          "items": [
+            {
+              "labelHtml": "정보 이미지",
+              "bodyHtml": "이 문맥에서 필요한 정보를 alt에 작성"
+            },
+            {
+              "labelHtml": "장식 이미지",
+              "bodyHtml": "정보를 추가하지 않으면 alt=\"\""
+            },
+            {
+              "labelHtml": "이미지 링크",
+              "bodyHtml": "링크 목적을 알 수 있는 이름 제공"
+            }
+          ]
+        }
+      ],
+      "actionLabel": "직접 확인",
+      "actionHtml": "내 이미지 하나를 정보·장식 중 어느 용도로 썼는지 설명하세요.",
+      "notes": {
+        "briefHtml": "<h3>이미지의 대체 텍스트</h3><p>내 이미지 하나를 정보·장식 중 어느 용도로 썼는지 설명하세요.</p>",
+        "summary": "예시·직접 해보기·완료 기준 펼치기",
+        "bodyHtml": "<pre><code>&lt;img src=&quot;menu.jpg&quot; alt=&quot;구운 채소와 곡물로 구성한 한 그릇 메뉴&quot;&gt;</code></pre><p>모든 이미지에 파일명이나 “이미지”를 반복해서 넣지 않습니다. 주변 문장과 중복되는 장식인지, 이미지에만 있는 정보인지 판단합니다. 이미지 링크에 별도 글자가 없다면 목적을 설명하는 접근 가능한 이름이 필요합니다. 이미지가 없는 학생은 예시를 분류하고 실제 파일을 억지로 추가하지 않습니다.</p>"
+      }
+    },
+    {
+      "id": "D44-L14",
+      "label": "누를 수 있는 영역",
+      "role": "reference",
+      "className": "",
+      "titleHtml": "아이콘 크기와<br>조작 영역을 구분합니다.",
+      "blocks": [
+        {
+          "type": "steps",
+          "items": [
+            {
+              "labelHtml": "그림",
+              "bodyHtml": "눈에 보이는 아이콘의 크기"
+            },
+            {
+              "labelHtml": "영역",
+              "bodyHtml": "실제로 누를 수 있는 링크·버튼의 범위"
+            },
+            {
+              "labelHtml": "오늘의 예시",
+              "bodyHtml": "이동 링크 높이를 44px 이상으로 확보"
+            }
+          ]
+        }
+      ],
+      "actionLabel": "직접 확인",
+      "actionHtml": "개발자 도구에서 링크가 차지하는 영역을 확인하세요.",
+      "notes": {
+        "briefHtml": "<h3>누를 수 있는 영역</h3><p>개발자 도구에서 링크가 차지하는 영역을 확인하세요.</p>",
+        "summary": "예시·직접 해보기·완료 기준 펼치기",
+        "bodyHtml": "<p>44px는 이 실습의 설계값이며 모든 상황의 AA 최소 기준이라는 뜻이 아닙니다. WCAG 2.2 AA의 Target Size Minimum은 24×24 CSS px를 기준으로 하며 간격, 문장 안 링크, 동등한 대체 조작 등 예외 조건이 있습니다.</p><p>영역의 너비·높이와 인접 요소 간격을 함께 살펴봅니다.</p><p><a href=\"https://www.w3.org/WAI/WCAG22/Understanding/target-size-minimum.html\">W3C: Target Size Minimum</a></p>"
+      }
+    },
+    {
+      "id": "D44-L15",
+      "label": "필수 과제",
+      "role": "task",
+      "className": "",
+      "titleHtml": "내 카드 목록에<br>좁은 폭의 규칙을 더합니다.",
+      "blocks": [
+        {
+          "type": "steps",
+          "items": [
+            {
+              "labelHtml": "배치",
+              "bodyHtml": "같은 HTML에 반응형 조건 추가"
+            },
+            {
+              "labelHtml": "변경",
+              "bodyHtml": "카드 방향과 간격 등 규칙 2개 기록"
+            },
+            {
+              "labelHtml": "점검",
+              "bodyHtml": "키보드·초점·잘림·대비 확인"
+            }
+          ]
+        }
+      ],
+      "actionLabel": "오늘의 과제",
+      "actionHtml": "43일차 파일을 수정하고 넓은 폭과 좁은 폭의 결과를 남기세요.",
+      "notes": {
+        "briefHtml": "<h3>필수 과제</h3><p>43일차 파일을 수정하고 넓은 폭과 좁은 폭의 결과를 남기세요.</p>",
+        "summary": "예시·직접 해보기·완료 기준 펼치기",
+        "bodyHtml": "<p>제출: index.html과 style.css, 두 폭의 결과 캡처, 변경 규칙 2행, 확인 기록. 캡처마다 테스트한 CSS 화면 폭을 적습니다. 외부 이미지가 있다면 실행에 필요한 파일도 함께 제공합니다. 압축파일 제작은 필수가 아닙니다.</p>"
+      }
+    },
+    {
+      "id": "D44-L16",
+      "label": "변경 규칙 예시",
+      "role": "task",
+      "className": "",
+      "titleHtml": "언제, 무엇을, 왜<br>바꿨는지 적습니다.",
+      "blocks": [
+        {
+          "type": "steps",
+          "items": [
+            {
+              "labelHtml": "조건",
+              "bodyHtml": "화면 폭 600px 이하"
+            },
+            {
+              "labelHtml": "변경",
+              "bodyHtml": ".cards의 row→column, gap 24→16px"
+            },
+            {
+              "labelHtml": "이유",
+              "bodyHtml": "카드 내용이 너무 좁게 줄바꿈되는 문제 줄이기"
+            }
+          ]
+        }
+      ],
+      "actionLabel": "오늘의 과제",
+      "actionHtml": "내 화면에서 확인한 문제를 이유 칸에 적으세요.",
+      "notes": {
+        "briefHtml": "<h3>변경 규칙 예시</h3><p>내 화면에서 확인한 문제를 이유 칸에 적으세요.</p>",
+        "summary": "예시·직접 해보기·완료 기준 펼치기",
+        "bodyHtml": "<p>기록 열: 대상 / 화면 폭 조건 / 변경 속성과 값 / 이유 / 확인한 폭. 예시 숫자를 그대로 써도 되지만 자신의 콘텐츠에서 동작을 확인해야 합니다. 두 규칙은 방향과 간격처럼 서로 다른 속성을 기록합니다.</p>"
+      }
+    },
+    {
+      "id": "D44-L17",
+      "label": "확인 기록 예시",
+      "role": "task",
+      "className": "",
+      "titleHtml": "수정과 확인을<br>별도로 기록합니다.",
+      "blocks": [
+        {
+          "type": "steps",
+          "items": [
+            {
+              "labelHtml": "확인 완료",
+              "bodyHtml": "390·960px에서 가로 넘침 없음"
+            },
+            {
+              "labelHtml": "수정 후 재확인",
+              "bodyHtml": "Tab 이동 시 링크 초점 표시 확인"
+            },
+            {
+              "labelHtml": "미확인",
+              "bodyHtml": "스크린 리더 사용 점검은 아직 하지 않음"
+            }
+          ]
+        }
+      ],
+      "actionLabel": "오늘의 과제",
+      "actionHtml": "실제로 확인한 내용만 기록하고 미확인은 남겨두세요.",
+      "notes": {
+        "briefHtml": "<h3>확인 기록 예시</h3><p>실제로 확인한 내용만 기록하고 미확인은 남겨두세요.</p>",
+        "summary": "예시·직접 해보기·완료 기준 펼치기",
+        "bodyHtml": "<p>권장 열: 항목 / 테스트 방법·환경 / 관찰 결과 / 수정 / 재확인 여부. “접근성 완료”처럼 범위를 넓혀 쓰지 않습니다. 대비 기록에는 글자색·배경색과 측정 비율을 적습니다.</p>"
+      }
+    },
+    {
+      "id": "D44-L18",
+      "label": "완료 기준",
+      "role": "task",
+      "className": "",
+      "titleHtml": "화면 변화와 사용 흐름을<br>직접 설명할 수 있습니다.",
+      "blocks": [
+        {
+          "type": "steps",
+          "items": [
+            {
+              "labelHtml": "배치",
+              "bodyHtml": "조건 전후에서 기대한 방향으로 전환"
+            },
+            {
+              "labelHtml": "내용",
+              "bodyHtml": "긴 문장과 확대에서도 필요한 내용 유지"
+            },
+            {
+              "labelHtml": "조작",
+              "bodyHtml": "키보드로 링크를 찾아 이동 가능"
+            }
+          ]
+        }
+      ],
+      "actionLabel": "오늘의 과제",
+      "actionHtml": "짝에게 좁은 화면과 키보드 이동을 보여 주세요.",
+      "notes": {
+        "briefHtml": "<h3>완료 기준</h3><p>짝에게 좁은 화면과 키보드 이동을 보여 주세요.</p>",
+        "summary": "예시·직접 해보기·완료 기준 펼치기",
+        "bodyHtml": "<p>600px를 썼다면 599·600·601px도 확인합니다. 내용이 잘렸는데 스크롤만 숨긴 것은 해결로 보지 않습니다. 시연 코드 복사 후 자신의 파일을 새로 열어 같은 결과가 나오는지도 확인합니다.</p>"
+      }
+    },
+    {
+      "id": "D44-L19",
+      "label": "선택 확장",
+      "role": "task",
+      "className": "",
+      "titleHtml": "한 가지 조건을 더해<br>검증 범위를 넓힙니다.",
+      "blocks": [
+        {
+          "type": "steps",
+          "items": [
+            {
+              "labelHtml": "폭",
+              "bodyHtml": "320px와 중간 폭에서 다시 확인"
+            },
+            {
+              "labelHtml": "콘텐츠",
+              "bodyHtml": "제목 길이·메뉴 수를 늘려 확인"
+            },
+            {
+              "labelHtml": "고급 예제",
+              "bodyHtml": "영상 재생 정지와 모션 감소 동작 관찰"
+            }
+          ]
+        }
+      ],
+      "actionLabel": "오늘의 과제",
+      "actionHtml": "확장 한 가지의 발견과 수정 이유를 남기세요.",
+      "notes": {
+        "briefHtml": "<h3>선택 확장</h3><p>확장 한 가지의 발견과 수정 이유를 남기세요.</p>",
+        "summary": "예시·직접 해보기·완료 기준 펼치기",
+        "bodyHtml": "<p>스크린 리더·자동 검사 도구 사용은 선택 확장으로 두고 도구 이름과 확인 범위를 기록합니다. 자동 검사에서 나오지 않은 문제도 남아 있을 수 있습니다. 새 프레임워크나 JavaScript 기능을 필수로 추가하지 않습니다.</p>"
+      }
+    },
+    {
+      "id": "D44-L20",
+      "label": "다음 시간으로",
+      "role": "core",
+      "className": "",
+      "titleHtml": "구현할 수 있는 범위를 알고<br>서비스를 기획합니다.",
+      "blocks": [
+        {
+          "type": "steps",
+          "items": [
+            {
+              "labelHtml": "지금 가진 것",
+              "bodyHtml": "브랜드 HTML/CSS와 화면 변화 규칙"
+            },
+            {
+              "labelHtml": "다음 질문",
+              "bodyHtml": "누가 어떤 일을 끝내는 서비스인가?"
+            },
+            {
+              "labelHtml": "Day 45",
+              "bodyHtml": "목표·사용자·기능·IA·핵심 흐름 정의"
+            }
+          ]
+        }
+      ],
+      "actionLabel": "직접 확인",
+      "actionHtml": "내 페이지에서 사용자가 끝내길 바라는 일 하나를 적으세요.",
+      "notes": {
+        "briefHtml": "<h3>다음 시간으로</h3><p>내 페이지에서 사용자가 끝내길 바라는 일 하나를 적으세요.</p>",
+        "summary": "예시·직접 해보기·완료 기준 펼치기",
+        "bodyHtml": "<p>IA는 정보 구조를 뜻하며 정보와 화면을 어떻게 나눌지 정리합니다. 다음 시간에는 AI에게 전체 개발을 요청하기 전에 목적과 핵심 흐름부터 구체화합니다.</p><p>42~44일차 결과물은 브랜드 소개 페이지입니다. 45일차에는 같은 브랜드를 바탕으로 조건 선택·후보 저장이라는 새 과업을 기획합니다. 기존 HTML/CSS만으로 저장 기능이 자동으로 생기는 것은 아닙니다.</p>"
+      }
+    }
+  ]
+}
