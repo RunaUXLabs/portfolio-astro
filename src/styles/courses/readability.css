@@ -1,10 +1,13 @@
 /* Body content only: navigation and footer retain their existing hierarchy. */
-deck-stage .slide{font-size:32px;overflow-y:auto;overflow-x:hidden;scrollbar-width:thin;--pad-top:110px;--pad-bottom:56px;--pad-x:96px}
+/* Override the legacy .content padding as well as its variables. Keep the
+   1920 × 1080 teaching canvas readable without a second scroll container. */
+deck-stage .slide{font-size:32px;overflow:clip;--pad-top:130px;--pad-bottom:56px;--pad-x:96px;padding:var(--pad-top) var(--pad-x) var(--pad-bottom)}
 deck-stage .slide>*{flex-shrink:0}
 deck-stage .slide .page-foot{position:static;text-align:right;margin-top:auto;padding-top:24px;flex-shrink:0}
 deck-stage .slide :is(pre,code,.prompt-text,.learning-table){font-size:32px;line-height:1.6}
 deck-stage .slide .lecture-grid{gap:48px}
-deck-stage .slide .lesson-media img{height:440px}
+/* Full-resolution detail remains available through image enlargement. */
+deck-stage .slide .lesson-media img{height:300px}
 deck-stage .slide .lesson-media figcaption{font-size:32px}
 deck-stage .slide .eyebrow { font-size: 32px; }
 deck-stage .slide .previous-lesson > p:not(.eyebrow) { font-size: 32px; }
@@ -112,6 +115,17 @@ body .mobile-reading .deliverable-list p { font-size: 16px; }
 body .mobile-reading .assignment-target small, body .mobile-reading .explain-cell small { font-size: 16px; }
 
 .study-notes :is(.prompt-text,.learning-table,.learning-table caption,.practice-block .activity-label,.example-pair dt,.self-check>span){font-size:16px}
+.mobile-cell-label{display:none}
+@media(max-width:760px){
+  .mobile-reading .learning-table-wrap:has(.learning-table-stacked){overflow:visible}
+  .mobile-reading .learning-table-stacked{display:block}
+  .mobile-reading .learning-table-stacked thead{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+  .mobile-reading .learning-table-stacked tbody{display:block}
+  .mobile-reading .learning-table-stacked tr{display:block;margin-bottom:24px}
+  .mobile-reading .learning-table-stacked td{display:block;min-width:0;border-bottom:0;padding:12px 16px}
+  .mobile-reading .learning-table-stacked td:last-child{border-bottom:1px solid var(--color-divider)}
+  .mobile-reading .learning-table-stacked .mobile-cell-label{display:block;margin-bottom:6px;color:var(--color-accent-200);font-weight:500}
+}
 .slide img{cursor:zoom-in}
 .slide img:focus-visible{outline:4px solid var(--color-accent-300);outline-offset:6px}
 .lesson-image-dialog{width:96vw;max-width:1600px;max-height:94dvh;padding:20px;background:var(--color-bg,#16191f);color:var(--color-text,#fff);border:1px solid var(--color-divider);border-radius:var(--radius-md)}

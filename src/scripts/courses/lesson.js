@@ -51,6 +51,21 @@
     if (location.hash !== hash) history.replaceState(null, '', hash);
     try { localStorage.setItem(`course-position:${location.pathname}`, hash); } catch {}
   };
+  // Wide exercise tables become labelled rows in the mobile reading copy.
+  notes.querySelectorAll('.learning-table').forEach((table) => {
+    const headers = [...table.querySelectorAll('thead th')];
+    if (headers.length < 5) return;
+    table.classList.add('learning-table-stacked');
+    table.querySelectorAll('tbody tr').forEach((row) => {
+      [...row.children].forEach((cell, index) => {
+        const label = document.createElement('span');
+        label.className = 'mobile-cell-label';
+        label.setAttribute('aria-hidden', 'true');
+        label.textContent = headers[index]?.textContent || '';
+        cell.prepend(label);
+      });
+    });
+  });
   slides.forEach((slide, index) => {
     const clone = slide.cloneNode(true);
     clone.id = `reading-${slide.id}`;
