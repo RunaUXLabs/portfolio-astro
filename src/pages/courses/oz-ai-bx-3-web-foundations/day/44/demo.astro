@@ -1,4 +1,5 @@
 ---
+import CourseFavicon from '../../../../../components/courses/CourseFavicon.astro';
 import DemoHeader from "../../../../../components/courses/DemoHeader.astro";
 import { Code } from 'astro:components';
 import { documentSource, baseCSS, responsiveCSS, contrastRatio } from '../../../../../data/courses/oz-ai-bx-3-web-foundations/day44-responsive';
@@ -7,7 +8,7 @@ const base = `${import.meta.env.BASE_URL}courses/oz-ai-bx-3-web-foundations/`;
 const bad = contrastRatio('#9aa2ac','#ffffff');
 const good = contrastRatio('#334155','#ffffff');
 ---
-<!doctype html><html lang="ko"><head><meta charset="utf-8"/><meta name="viewport" content="width=device-width,initial-scale=1"/><title>DAY 44 · 반응형과 접근성 시연</title><meta name="description" content="폭에 따른 CSS 전환과 키보드 초점, 글자 명도 대비를 비교하는 강의용 시연"/></head>
+<!doctype html><html lang="ko"><head><CourseFavicon /><meta charset="utf-8"/><meta name="viewport" content="width=device-width,initial-scale=1"/><title>DAY 44 · 반응형과 접근성 시연</title><meta name="description" content="폭에 따른 CSS 전환과 키보드 초점, 글자 명도 대비를 비교하는 강의용 시연"/></head>
 <body class="demo-lab">
   <DemoHeader day={44} title="반응형과 접근성 시연" description="같은 화면을 다른 폭에서 비교하고, 키보드 초점과 글자 대비를 점검합니다."/>
   <main>

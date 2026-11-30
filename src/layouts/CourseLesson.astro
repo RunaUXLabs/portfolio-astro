@@ -1,4 +1,5 @@
 ---
+import CourseFavicon from '../components/courses/CourseFavicon.astro';
 import '../styles/courses/lesson.css';
 import '../styles/courses/navigation.css';
 import '../styles/courses/readability.css';
@@ -14,7 +15,7 @@ const firstPart = lesson.parts[0];
 ---
 <!doctype html>
 <html lang="ko">
-  <head>
+  <head><CourseFavicon />
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="description" content={chapter.description} />

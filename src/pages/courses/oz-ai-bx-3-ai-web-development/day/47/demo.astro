@@ -1,0 +1,47 @@
+---
+import CourseFavicon from '../../../../../components/courses/CourseFavicon.astro';
+import DemoHeader from '../../../../../components/courses/DemoHeader.astro';
+import { stages, starter, sampleHtml, buildPrompt } from '../../../../../data/courses/oz-ai-bx-3-ai-web-development/day47-demo';
+const fields = [['goal','목적과 사용자'],['screen','이번 구현 범위'],['materials','제공 자료'],['rules','규칙과 제외 범위'],['environment','작업 환경'],['checks','확인 기준']];
+---
+<!doctype html><html lang="ko"><head><CourseFavicon /><meta charset="utf-8"/><meta name="viewport" content="width=device-width,initial-scale=1"/><title>DAY 47 · 첫 요청과 결과 비교 시연</title></head>
+<body class="demo-lab">
+<DemoHeader day={47} chapterSlug="oz-ai-bx-3-ai-web-development" title="첫 요청과 결과 비교 시연" description="명세를 전달하고 결과를 비교하는 연습입니다. 강사 예제로 함께 진행하거나 자신의 기획·연습 결과에 적용하세요."/>
+<main>
+<p class="tip">아래 결과는 비교 학습을 위해 미리 만든 예시입니다. 이 화면은 AI를 호출하지 않습니다. 작성한 요청은 사용하는 AI 개발 도구에 전달하고, 자신의 프로젝트에서 실행 결과를 확인하세요.</p>
+<div class="controls"><label for="stage">비교할 결과</label><select id="stage">{stages.map(s=><option value={s.id}>{s.label}</option>)}</select><label for="width">미리보기 폭</label><select id="width">{[390,599,600,601,800].map(w=><option value={w}>{w}px</option>)}</select><button id="reset-preview">첫 비교 상태로</button></div>
+<div class="workspace">
+<section aria-labelledby="preview-title"><h2 id="preview-title">실행 화면 · S01 메뉴 목록</h2><p id="width-note">선택 폭 390px · 실제 보이는 폭을 아래에서 확인하세요.</p><div class="preview-canvas"><iframe id="preview" title="맛길 메뉴 목록 구조 예시" sandbox="allow-same-origin" srcdoc={sampleHtml()}></iframe></div><p class="preview-caption">필터·상세·저장은 미구현입니다. 구조와 내용을 먼저 확인합니다.</p></section>
+<section aria-labelledby="compare-title"><h2 id="compare-title">명세와 비교</h2><ul><li>전체 메뉴 3개: 채소 20분·두부 15분·수프 30분</li><li>600px 이하 한 열, 초과 두 열</li><li>제공한 문구와 데이터 유지</li></ul><h3>지금 관찰할 것</h3><p id="observation">{stages[0].observation}</p><h3>결과 확인 뒤 보낼 요청</h3><pre id="followup">{stages[0].request}</pre><button id="copy-followup">후속 요청 복사</button><h3>다시 확인할 것</h3><p id="check">{stages[0].check}</p><p id="preview-status" role="status" aria-live="polite"></p></section>
+</div>
+<details><summary>현재 예시의 HTML 소스와 실행 파일</summary><p>미리보기와 같은 소스입니다. 복사해 index.html로 저장하거나 파일을 내려받아 브라우저에서 열어 보세요. 이것만 제출하는 대신 AI 요청과 본인의 확인 기록을 남깁니다.</p><div class="actions"><button id="copy-source">현재 HTML 복사</button><button id="download-source">예시 HTML 내려받기</button></div><pre id="source">{sampleHtml()}</pre></details>
+<section class="request-section" aria-labelledby="request-title"><h2 id="request-title">내 프로젝트의 첫 요청 작성</h2><p>기존 코드가 있다면 작업 환경과 범위를 바꾸세요. 입력 내용은 이 화면에서만 사용되며 새로고침하면 초기화됩니다. 필요한 내용은 복사해 보관하세요.</p><div class="actions"><button id="load-example">맛길 예시로 채우기</button><button id="clear-fields">내 프로젝트로 작성하기</button></div>
+<div class="request-grid"><div class="fields">{fields.map(([key,label])=><label for={`field-${key}`}>{label}<textarea id={`field-${key}`} data-field={key} rows={key==='materials'?6:3}>{starter[key as keyof typeof starter]}</textarea></label>)}</div><div><h3>AI 개발 도구에 전달할 요청</h3><pre id="prompt-output">{buildPrompt(starter)}</pre><button id="copy-prompt">첫 요청 복사</button><p id="prompt-status" role="status" aria-live="polite"></p><p>계획을 먼저 읽으세요. 범위·파일·실행 방법이 맞으면 구현을 요청하고, 다르면 계획부터 수정합니다.</p></div></div></section>
+<section class="questions"><h2>실행 후 남길 기록</h2><p>화면·명세 항목 / 보낸 요청 / 실제 결과 / 수정 이유 / 재확인 / 남은 작업</p><p>예: S01 카드 배치 / 600px 이하 한 열 요청 / 390px 한 열 확인 / 명세와 달랐음 / 800px 두 열 확인 / 실제 휴대폰 미확인</p><p>본인 프로젝트에서 확인한 결과만 적으세요. 강사 예제를 선택해도 동일한 기준을 적용합니다.</p></section>
+</main>
+<script>
+import { stages, starter, sampleHtml, buildPrompt } from '../../../../../data/courses/oz-ai-bx-3-ai-web-development/day47-demo';
+const el=(id:string)=>document.getElementById(id)!;
+const stage=el('stage') as HTMLSelectElement;
+const width=el('width') as HTMLSelectElement;
+const frame=el('preview') as HTMLIFrameElement;
+function measure(){el('width-note').textContent=`선택 폭 ${width.value}px · 현재 미리보기 폭 ${Math.round(frame.getBoundingClientRect().width)}px. 공간이 좁으면 창을 넓혀 선택한 폭을 확인하세요.`;}
+function render(){const current=stages.find(s=>s.id===stage.value)!;frame.srcdoc=sampleHtml(current.id);frame.style.width=`${width.value}px`;el('source').textContent=sampleHtml(current.id);el('observation').textContent=current.observation;el('followup').textContent=current.request;el('check').textContent=current.check;el('preview-status').textContent='';measure();}
+stage.addEventListener('change',render);width.addEventListener('change',render);
+el('reset-preview').addEventListener('click',()=>{stage.value='first';width.value='390';render();});
+new ResizeObserver(measure).observe(frame);
+async function copy(text:string,status:string){try{await navigator.clipboard.writeText(text);el(status).textContent='복사했습니다.';}catch{el(status).textContent='복사가 차단됐습니다. 표시된 내용을 직접 선택해 복사하세요.';}}
+el('copy-followup').addEventListener('click',()=>copy(el('followup').textContent!,'preview-status'));
+el('copy-source').addEventListener('click',()=>copy(sampleHtml(stage.value),'preview-status'));
+el('download-source').addEventListener('click',()=>{const url=URL.createObjectURL(new Blob([sampleHtml(stage.value)],{type:'text/html;charset=utf-8'}));const a=document.createElement('a');a.href=url;a.download=`matgil-${stage.value}.html`;a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);el('preview-status').textContent='현재 예시의 HTML 다운로드를 요청했습니다.';});
+const inputs=Array.from(document.querySelectorAll<HTMLTextAreaElement>('[data-field]'));
+function values(){return Object.fromEntries(inputs.map(i=>[i.dataset.field!,i.value.trim()||'[이 항목을 작성하세요]'])) as typeof starter;}
+function update(){el('prompt-output').textContent=buildPrompt(values());el('prompt-status').textContent='';}
+inputs.forEach(i=>i.addEventListener('input',update));
+el('load-example').addEventListener('click',()=>{inputs.forEach(i=>i.value=starter[i.dataset.field as keyof typeof starter]);update();el('prompt-status').textContent='맛길 예시로 채웠습니다.';});
+el('clear-fields').addEventListener('click',()=>{inputs.forEach(i=>i.value='');update();inputs[0].focus();el('prompt-status').textContent='자신의 프로젝트 내용을 입력하세요.';});
+el('copy-prompt').addEventListener('click',()=>{if(inputs.some(i=>!i.value.trim())){el('prompt-status').textContent='비어 있는 항목을 먼저 작성하세요. 없는 자료나 제외할 기능도 명시하세요.';return;}copy(buildPrompt(values()),'prompt-status');});render();
+</script>
+<style>
+.tip{padding:16px 20px;margin:0 0 24px;line-height:1.8}.controls{margin-bottom:24px!important}.preview-canvas{background:#111821;padding:12px;min-width:0;display:flex;justify-content:center}.preview-canvas iframe{height:780px;max-width:100%;flex:none}.preview-caption,#width-note{font-size:14px!important}.workspace li,.workspace #observation,.workspace #check{font-size:16px!important;line-height:1.8}.workspace h3{font-size:17px;margin-top:28px}.workspace pre,#prompt-output,#source{white-space:pre-wrap;overflow-wrap:anywhere;font-size:14px;max-height:none}#preview-status,#prompt-status{min-height:28px;color:#a6ceff!important}.actions{display:flex;flex-wrap:wrap;gap:12px;margin:16px 0}.request-section>p,details>p,.questions p{font-size:16px;max-width:90ch}.request-grid{display:grid;grid-template-columns:1fr 1fr;gap:32px;margin-top:24px}.fields{display:grid;gap:20px}.fields label{font-size:16px;color:#c4d5eb}.fields textarea{display:block;width:100%;margin-top:8px;padding:14px;background:#181c22;border:1px solid #465366;border-radius:6px;color:#e7edf5;font:16px/1.7 system-ui,sans-serif;resize:vertical}.request-grid>div{min-width:0}.request-grid pre{margin-top:0}.request-grid h3{font-size:18px}@media(max-width:1000px){.request-grid{grid-template-columns:1fr}}@media(max-width:600px){.preview-canvas{padding:0}.preview-canvas iframe{height:900px}.controls select{max-width:100%}}
+</style></body></html>

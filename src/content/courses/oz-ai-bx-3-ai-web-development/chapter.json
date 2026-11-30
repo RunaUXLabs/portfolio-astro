@@ -1,0 +1,15 @@
+{
+  "slug": "oz-ai-bx-3-ai-web-development",
+  "id": "ai-web-development",
+  "courseId": "ai-bx",
+  "cohort": "3",
+  "program": "AI BX",
+  "organization": "오즈코딩스쿨",
+  "title": "AI 기반 웹 서비스 개발",
+  "description": "선택한 기획과 연습 결과를 AI로 구현하고 직접 확인하며 웹서비스로 발전시킵니다.",
+  "assetPath": "courses/oz-ai-bx-3-ai-web-development/",
+  "days": [
+    47,
+    48
+  ]
+}

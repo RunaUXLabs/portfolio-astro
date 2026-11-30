@@ -1,0 +1,86 @@
+---
+import CourseFavicon from '../../../../../components/courses/CourseFavicon.astro';
+import DemoHeader from '../../../../../components/courses/DemoHeader.astro';
+---
+<!doctype html>
+<html lang="ko"><head><CourseFavicon /><meta charset="utf-8"/><meta name="viewport" content="width=device-width,initial-scale=1"/><title>DAY 48 · 행동·상태·화면 연결 시연</title></head>
+<body class="demo-lab day48">
+<DemoHeader day={48} chapterSlug="oz-ai-bx-3-ai-web-development" title="행동·상태·화면 연결 시연" description="강사 예제의 실제 동작을 살펴보고, 같은 확인 방법을 본인이 선택한 프로젝트에 적용하세요."/>
+<main>
+<p class="tip">수업용으로 준비한 기능 예시입니다. AI를 호출하지 않습니다. 후보는 이 탭의 시연 안에서만 유지되며 새로고침하거나 다른 페이지로 이동하면 사라집니다. 실제 예약·주문·서버 저장은 하지 않습니다.</p>
+<div class="controls"><button id="reset-demo">시연 처음부터 · 조건과 후보 초기화</button><span>초기화는 수업용 확인 도구입니다. 학생 서비스의 필수 기능이 아닙니다.</span></div>
+<div class="workspace">
+<section aria-labelledby="service-title"><h2 id="service-title">직접 실행 · 맛길</h2>
+<div class="service">
+<header><strong>맛길</strong><span>수업용 가상 메뉴</span></header>
+<nav aria-label="맛길 화면 선택"><button id="nav-list" aria-current="page">메뉴 찾기</button><button id="nav-saved">저장한 메뉴 (0)</button></nav>
+<p class="storage-note">후보는 이 시연을 새로고침하면 사라집니다.</p>
+<section id="list-view" aria-labelledby="list-title"><h3 id="list-title" tabindex="-1">오늘은 어떤 메뉴가 좋을까요?</h3>
+<label for="time-limit">조리 시간</label><select id="time-limit"><option value="all">전체</option><option value="20">20분 이내</option><option value="5">5분 이내</option></select>
+<p id="result-count" role="status" aria-live="polite"></p><div id="menu-cards" class="cards"></div>
+<div id="empty-results" hidden><p>이 조건에 맞는 메뉴가 없어요.</p><p>시간 조건을 바꾸거나 전체 메뉴를 확인하세요.</p><button id="all-menus">전체 메뉴 보기</button></div></section>
+<section id="detail-view" aria-labelledby="detail-title" hidden><button id="back-detail">목록으로 돌아가기</button><h3 id="detail-title" tabindex="-1"></h3><p id="detail-time"></p><p id="detail-ingredients"></p><p id="detail-method"></p><button id="save-menu">후보에 저장</button><p id="save-hint"></p></section>
+<section id="saved-view" aria-labelledby="saved-title" hidden><h3 id="saved-title" tabindex="-1">저장한 메뉴 0개</h3><div id="saved-cards" class="cards"></div><div id="empty-saved"><p>아직 저장한 메뉴가 없어요.</p><p>메뉴를 살펴보고 후보로 저장해 보세요.</p><button id="find-menus">메뉴 찾으러 가기</button></div></section>
+<p id="service-status" class="service-status" role="status" aria-live="polite"></p>
+<footer>고정 가상 데이터입니다. 실제 조리 시간이나 영양 정보를 검증한 자료가 아닙니다.</footer>
+</div></section>
+<section class="inspector" aria-labelledby="inspect-title"><h2 id="inspect-title">행동 → 상태 → 화면</h2><p>아래는 수업용 관찰 도구입니다. 실제 서비스에 넣을 필수 UI가 아닙니다.</p><h3>방금 한 행동</h3><p id="last-action">시연 시작</p><h3>화면이 기억하는 값</h3><dl><dt>현재 화면</dt><dd id="state-screen">S01 메뉴 찾기</dd><dt>시간 조건</dt><dd id="state-filter">전체</dd><dt>후보 수</dt><dd id="state-count">0개</dd><dt>후보 ID</dt><dd id="state-ids">없음</dd></dl><h3>지금 비교할 것</h3><p id="observe"></p><h3>동작 확인 순서</h3><ol><li>20분 이내 → 두부 상세 → 저장 → 후보 목록</li><li>같은 상세 재진입 → 저장 버튼 비활성·후보 1개</li><li>후보 삭제 → 0개·메뉴 찾기 안내</li><li>5분 이내 → 빈 결과 → 전체 메뉴 보기</li><li>Tab·Enter로 상세 진입과 복귀</li></ol><p>선택한 프로젝트에 없는 기능은 추가하지 않아도 됩니다. 해당 서비스의 행동과 결과로 바꿔 확인하세요.</p></section>
+</div>
+<section class="request-section"><h2>내 프로젝트의 동작 요청으로 바꾸기</h2><p>강사 예시를 참고해 화면·조건·행동·결과를 바꾸세요. 입력은 이 화면에서만 사용되며 새로고침하면 초기화됩니다.</p><label for="request-kind">강사 요청 예시</label><select id="request-kind"><option value="filter">조건 선택과 빈 결과</option><option value="save">저장과 중복 방지</option><option value="back">상세에서 목록 복귀</option></select><button id="load-request">선택 예시 불러오기</button><label class="request-label" for="request-text">AI 개발 도구에 전달할 요청</label><textarea id="request-text" rows="9"></textarea><button id="copy-request">작성한 요청 복사</button><p id="copy-status" role="status" aria-live="polite"></p></section>
+<section class="questions"><h2>직접 실행한 결과 기록하기</h2><p>시작 화면·상태 / 행동 순서 / 기대 결과 / 실제 결과 / 판정 / 수정·재확인</p><p>시연을 관찰한 기록과 본인 프로젝트에서 확인한 기록을 구분하세요. AI의 완료 답변만으로 통과라고 적지 않습니다.</p></section>
+</main>
+<script>
+import { menus as sourceMenus } from '../../../../../data/courses/oz-ai-bx-3-ai-web-development/day47-demo';
+const ids=['vegetable','tofu','soup'];
+const menus=sourceMenus.map((m,i)=>({...m,id:ids[i]}));
+type Screen='list'|'detail'|'saved';
+let screen:Screen='list',origin:'list'|'saved'='list',selected=menus[0].id,limit='all';
+const saved=new Set<string>();
+const el=(id:string)=>document.getElementById(id)!;
+const time=el('time-limit') as HTMLSelectElement;
+const button=(label:string,action:()=>void)=>{const b=document.createElement('button');b.type='button';b.textContent=label;b.onclick=action;return b;};
+function inspect(action:string){
+ el('last-action').textContent=action;
+ el('state-screen').textContent=({list:'S01 메뉴 찾기',detail:'S02 메뉴 상세',saved:'S03 저장한 메뉴'})[screen];
+ el('state-filter').textContent=limit==='all'?'전체':`${limit}분 이내`;
+ el('state-count').textContent=`${saved.size}개`;
+ el('state-ids').textContent=[...saved].join(', ')||'없음';
+ el('observe').textContent=screen==='list'?(limit==='5'?'0개는 통신 오류가 아닙니다. 전체 메뉴 보기로 다시 탐색할 수 있는지 확인하세요.':'선택 조건·결과 수·실제 항목을 비교하세요. 20분 이내에는 채소와 두부가 보입니다.'):screen==='detail'?'메뉴 정보가 선택한 항목과 같은지, 저장 뒤 버튼과 후보 수가 함께 바뀌는지 확인하세요.':'후보 목록의 실제 항목과 후보 수를 비교하세요. 마지막 삭제 후에도 메뉴 찾기로 돌아갈 수 있어야 합니다.';
+}
+function cards(container:string,items:typeof menus,from:'list'|'saved'){
+ el(container).replaceChildren(...items.map(m=>{const card=document.createElement('article');const h=document.createElement('h4');h.textContent=m.name;const p=document.createElement('p');p.textContent=`${m.time}분 · ${m.detail}`;const open=button(`${m.name} 상세 보기`,()=>{origin=from;selected=m.id;show('detail',`${m.name} 상세 열기`);});open.id=`${from}-${m.id}`;card.append(h,p,open);if(from==='saved')card.append(button(`${m.name} 후보에서 삭제`,()=>{saved.delete(m.id);renderSaved();updateSaved();el('saved-title').focus();el('service-status').textContent=`${m.name} 후보에서 삭제했습니다. 남은 후보 ${saved.size}개입니다.`;inspect(`${m.name} 후보 삭제`);}));return card;}));
+}
+function renderList(){const visible=menus.filter(m=>limit==='all'||m.time<=Number(limit));time.value=limit;cards('menu-cards',visible,'list');el('result-count').textContent=`조건에 맞는 메뉴 ${visible.length}개`;el('empty-results').hidden=visible.length!==0;}
+function renderSaved(){cards('saved-cards',menus.filter(m=>saved.has(m.id)),'saved');el('saved-title').textContent=`저장한 메뉴 ${saved.size}개`;el('empty-saved').hidden=saved.size!==0;}
+function updateSaved(){el('nav-saved').textContent=`저장한 메뉴 (${saved.size})`;const b=el('save-menu') as HTMLButtonElement;b.disabled=saved.has(selected);b.textContent=b.disabled?'이미 저장한 메뉴':'후보에 저장';el('save-hint').textContent=b.disabled?'저장한 메뉴에서 확인할 수 있어요.':'후보에 저장하면 저장한 메뉴에서 다시 볼 수 있어요.';}
+function show(next:Screen,action:string,focusId?:string){screen=next;for(const id of ['list','detail','saved'])el(`${id}-view`).hidden=id!==next;
+ el('nav-list').setAttribute('aria-current',next==='list'?'page':'false');el('nav-saved').setAttribute('aria-current',next==='saved'?'page':'false');
+ if(next==='list')renderList();if(next==='saved')renderSaved();if(next==='detail'){const m=menus.find(m=>m.id===selected)!;el('detail-title').textContent=m.name;el('detail-time').textContent=`조리 시간 ${m.time}분`;el('detail-ingredients').textContent=`구성: ${m.detail}`;el('detail-method').textContent=`방법: ${m.description}`;el('back-detail').textContent=origin==='saved'?'저장한 메뉴로 돌아가기':'메뉴 목록으로 돌아가기';}
+ updateSaved();el('service-status').textContent='';inspect(action);(document.getElementById(focusId||`${next}-title`)||el(`${next}-title`)).focus();
+}
+time.onchange=()=>{limit=time.value;renderList();el('service-status').textContent='';inspect(`시간 조건을 ${limit==='all'?'전체':limit+'분 이내'}로 변경`);};
+el('nav-list').onclick=()=>show('list','메뉴 찾기로 이동');el('nav-saved').onclick=()=>show('saved','저장한 메뉴로 이동');el('find-menus').onclick=()=>show('list','메뉴 찾기로 복귀');
+el('all-menus').onclick=()=>{limit='all';renderList();time.focus();inspect('전체 메뉴 보기');};
+el('back-detail').onclick=()=>show(origin,'진입한 목록으로 복귀',`${origin}-${selected}`);
+el('save-menu').onclick=()=>{if(saved.has(selected))return;saved.add(selected);updateSaved();el('service-status').textContent=`${menus.find(m=>m.id===selected)!.name} 저장했습니다. 후보 ${saved.size}개입니다.`;el('nav-saved').focus();inspect('선택한 메뉴를 후보에 저장');};
+el('reset-demo').onclick=()=>{limit='all';saved.clear();selected=menus[0].id;origin='list';show('list','조건과 후보 초기화');el('service-status').textContent='전체 메뉴와 후보 0개로 초기화했습니다.';};
+const requests={filter:'현재 S01 구조와 제공 데이터를 유지하세요. 시간 조건은 전체·20분 이내·5분 이내입니다. 선택 즉시 조건 이하의 메뉴와 결과 수를 표시하세요. 5분 이내는 0개 안내와 전체 메뉴 보기 버튼을 보여 주세요. 전체는 3개, 20분은 2개, 5분은 0개가 보여야 합니다. 먼저 변경할 파일과 계획을 알려 주세요.',save:'S02의 후보에 저장 버튼으로 선택한 메뉴 ID를 후보에 추가하세요. S02 버튼은 이미 저장한 메뉴로 바뀌고 비활성화되며, 후보 수와 S03 목록이 함께 바뀌어야 합니다. 같은 ID는 한 번만 저장하세요. 현재 페이지 안에서만 상태를 유지하고 새로고침하면 초기화합니다. 서버 저장은 이번 범위에서 제외합니다. 기존 목록·상세 데이터는 유지하세요.',back:'20분 조건에서 두부 상세를 열고 목록으로 돌아오는 흐름을 확인하세요. 복귀 시 20분 조건과 두부 상세 버튼의 키보드 초점을 유지해야 합니다. 후보 목록에서 진입했다면 후보 목록으로 돌아오세요. 저장 후보와 메뉴 데이터는 바꾸지 마세요. 수정 전 원인을 설명하고 수정 뒤 같은 순서로 확인한 결과를 알려 주세요.'};
+const request=el('request-text') as HTMLTextAreaElement;
+request.value=requests.filter;
+el('load-request').onclick=()=>{request.value=requests[(el('request-kind') as HTMLSelectElement).value as keyof typeof requests];el('copy-status').textContent='예시를 불러왔습니다. 자신의 화면과 동작으로 바꿔 사용하세요.';};
+request.oninput=()=>el('copy-status').textContent='';
+el('copy-request').onclick=async()=>{if(!request.value.trim()){el('copy-status').textContent='요청 내용을 먼저 작성하세요.';return;}try{await navigator.clipboard.writeText(request.value);el('copy-status').textContent='작성한 요청을 복사했습니다.';}catch{el('copy-status').textContent='복사가 차단됐습니다. 입력 칸의 내용을 직접 선택해 복사하세요.';}};
+renderList();renderSaved();updateSaved();inspect('시연 시작 · 전체 메뉴와 후보 0개');
+</script>
+<style is:global>
+body.demo-lab.day48 .tip{padding:16px 20px;line-height:1.8}body.demo-lab.day48 .controls{margin-bottom:24px}body.demo-lab.day48 .controls span{font-size:14px;color:#b4bfce}
+body.demo-lab.day48 .service{background:#f4f7fc;color:#18283f;border:1px solid #cbd5e1;border-radius:8px;padding:24px}
+body.demo-lab.day48 .service [hidden]{display:none!important}body.demo-lab.day48 .service header{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;border-bottom:1px solid #cbd5e1;padding-bottom:16px}body.demo-lab.day48 .service header strong{font-size:24px}
+body.demo-lab.day48 .service nav{display:flex;gap:12px;flex-wrap:wrap;margin:20px 0}body.demo-lab.day48 .service button,body.demo-lab.day48 .service select{background:white;color:#184db0;border-color:#9aadc9;font-size:16px;white-space:normal;text-align:left;line-height:1.5}body.demo-lab.day48 .service button:hover,body.demo-lab.day48 .service button[aria-current=page]{background:#e1ebff}body.demo-lab.day48 .service button:disabled{background:#e8edf4;color:#526172;cursor:default}body.demo-lab.day48 .service label{color:#18283f;font-size:16px;margin-right:12px}body.demo-lab.day48 .service :focus-visible{outline:3px solid #2563eb;outline-offset:4px}
+body.demo-lab.day48 .service p{font-size:16px!important;color:#18283f!important;line-height:1.8}body.demo-lab.day48 .service .storage-note{font-size:14px!important;color:#526172!important}body.demo-lab.day48 .service h3{font-size:26px;line-height:1.4;margin:24px 0}body.demo-lab.day48 .service h4{font-size:20px;line-height:1.5;margin:0}body.demo-lab.day48 .service .cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin-top:20px}body.demo-lab.day48 .service article{padding:20px;background:white;border:1px solid #cbd5e1;border-radius:8px;min-width:0;overflow-wrap:anywhere}body.demo-lab.day48 .service article button{display:block;margin-top:12px;width:100%}body.demo-lab.day48 .service footer{background:transparent;color:#526172;font-size:13px;border-top:1px solid #cbd5e1;padding:16px 0 0}body.demo-lab.day48 .service-status{min-height:30px}
+body.demo-lab.day48 .inspector p,body.demo-lab.day48 .inspector li,body.demo-lab.day48 .inspector dd{font-size:16px!important;line-height:1.8;overflow-wrap:anywhere}body.demo-lab.day48 .inspector h3{font-size:18px;margin-top:28px}body.demo-lab.day48 .inspector dt{color:#a6ceff;margin-top:12px}body.demo-lab.day48 .inspector dd{margin-left:0}body.demo-lab.day48 .request-section{margin-top:24px}body.demo-lab.day48 .request-section p{font-size:16px}body.demo-lab.day48 .request-label{display:block;margin:24px 0 8px;font-size:16px}body.demo-lab.day48 textarea{width:100%;padding:16px;background:#181c22;border:1px solid #465366;border-radius:6px;color:#e7edf5;font:16px/1.8 system-ui,sans-serif;resize:vertical;margin-bottom:16px}body.demo-lab.day48 #copy-status{min-height:28px;color:#a6ceff}
+@media(max-width:600px){body.demo-lab.day48 .service .cards{grid-template-columns:1fr}}
+@media(max-width:600px){body.demo-lab.day48 .service{padding:16px}body.demo-lab.day48 .service h3{font-size:22px}body.demo-lab.day48 .request-section select{max-width:100%;margin:12px 0}}
+</style>
+</body></html>
+

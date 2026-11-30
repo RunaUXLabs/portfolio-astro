@@ -1,4 +1,5 @@
 ---
+import CourseFavicon from '../../../../../components/courses/CourseFavicon.astro';
 import DemoHeader from "../../../../../components/courses/DemoHeader.astro";
 import { Code } from 'astro:components';
 import { sections, behavior, documentSource, stylesheet, reference } from '../../../../../data/courses/oz-ai-bx-3-web-foundations/day43-landing';
@@ -6,7 +7,7 @@ const base = `${import.meta.env.BASE_URL}courses/oz-ai-bx-3-web-foundations/`;
 ---
 <!doctype html>
 <html lang="ko">
-<head><meta charset="utf-8"/><meta name="viewport" content="width=device-width,initial-scale=1"/><title>DAY 43 · CSS 레이아웃 시연 · 고급</title><meta name="description" content="토스 첫 화면을 참고한 수업용 재구현에서 HTML 구조와 CSS의 역할을 살펴봅니다."/></head>
+<head><CourseFavicon /><meta charset="utf-8"/><meta name="viewport" content="width=device-width,initial-scale=1"/><title>DAY 43 · CSS 레이아웃 시연 · 고급</title><meta name="description" content="토스 첫 화면을 참고한 수업용 재구현에서 HTML 구조와 CSS의 역할을 살펴봅니다."/></head>
 <body class="demo-lab demo-advanced">
   <a class="skip" href="#workspace">시연 화면으로 이동</a>
   <DemoHeader day={43} title="CSS 레이아웃 시연 · 고급" description="토스 첫 랜딩 화면을 참고한 수업용 재구현입니다. 완성 화면·구조·코드를 순서대로 살펴보세요." advanced/>

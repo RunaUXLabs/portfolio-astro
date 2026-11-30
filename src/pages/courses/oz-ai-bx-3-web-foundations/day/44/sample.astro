@@ -1,9 +1,10 @@
 ---
+import CourseFavicon from '../../../../../components/courses/CourseFavicon.astro';
 import DemoReturnNav from "../../../../../components/courses/DemoReturnNav.astro";
 import { markup, baseCSS, responsiveCSS } from '../../../../../data/courses/oz-ai-bx-3-web-foundations/day44-responsive';
 const body = markup.split('<body>')[1].split('</body>')[0];
 ---
-<!doctype html><html lang="ko"><head><meta charset="utf-8"/><meta name="viewport" content="width=device-width,initial-scale=1"/><title>맛길 · 반응형 실습 결과</title><style is:inline set:html={baseCSS}></style><style is:inline id="responsive-rule" set:html={responsiveCSS}></style></head><body><DemoReturnNav day={44}/><Fragment set:html={body}/></body></html>
+<!doctype html><html lang="ko"><head><CourseFavicon /><meta charset="utf-8"/><meta name="viewport" content="width=device-width,initial-scale=1"/><title>맛길 · 반응형 실습 결과</title><style is:inline set:html={baseCSS}></style><style is:inline id="responsive-rule" set:html={responsiveCSS}></style></head><body><DemoReturnNav day={44}/><Fragment set:html={body}/></body></html>
 <script define:vars={{responsiveCSS}}>
   const rule = document.querySelector('#responsive-rule');
   function report() {

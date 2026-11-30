@@ -1,4 +1,5 @@
 ---
+import CourseFavicon from '../../../../../components/courses/CourseFavicon.astro';
 import DemoHeader from "../../../../../components/courses/DemoHeader.astro";
 import stages from '../../../../../data/courses/oz-ai-bx-3-web-foundations/day42-demo.json';
 const source = stages[3].source.replace('<ul>', '<ul class="cards">').replaceAll('<li>', '<li class="card">');
@@ -6,7 +7,7 @@ const base = `${import.meta.env.BASE_URL}courses/oz-ai-bx-3-web-foundations/`;
 ---
 <!doctype html>
 <html lang="ko">
-<head><meta charset="utf-8"/><meta name="viewport" content="width=device-width,initial-scale=1"/><title>DAY 43 · CSS 레이아웃 시연 · 기초</title></head>
+<head><CourseFavicon /><meta charset="utf-8"/><meta name="viewport" content="width=device-width,initial-scale=1"/><title>DAY 43 · CSS 레이아웃 시연 · 기초</title></head>
 <body class="demo-lab">
   <DemoHeader day={43} title="CSS 레이아웃 시연 · 기초" description="한 번에 하나의 값을 바꾸고 결과를 예상해 보세요. 42일차의 HTML 구조를 그대로 사용합니다."/>
   <main>

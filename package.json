@@ -5,7 +5,8 @@
   "scripts": {
     "dev": "astro dev",
     "build": "astro build",
-    "preview": "astro preview"
+    "preview": "astro preview",
+    "preview:course": "astro preview --host 127.0.0.1 --port 4397"
   },
   "dependencies": {
     "astro": "^4.16.18"

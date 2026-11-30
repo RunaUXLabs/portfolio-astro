@@ -1,8 +1,9 @@
 ---
+import CourseFavicon from '../../../../../components/courses/CourseFavicon.astro';
 import DemoHeader from '../../../../../components/courses/DemoHeader.astro';
 import states from '../../../../../data/courses/oz-ai-bx-3-web-foundations/day46-spec.json';
 ---
-<!doctype html><html lang="ko"><head><meta charset="utf-8"/><meta name="viewport" content="width=device-width,initial-scale=1"/><title>DAY 46 · 와이어프레임과 구현 명세 시연</title></head><body class="demo-lab">
+<!doctype html><html lang="ko"><head><CourseFavicon /><meta charset="utf-8"/><meta name="viewport" content="width=device-width,initial-scale=1"/><title>DAY 46 · 와이어프레임과 구현 명세 시연</title></head><body class="demo-lab">
 <DemoHeader day={46} title="와이어프레임과 구현 명세 시연" description="같은 메뉴 선택 서비스를 화면·상태·요소·확인 기준으로 구체화합니다. 왼쪽은 구조 검토용 와이어프레임, 오른쪽은 해당 요소의 명세입니다."/>
 <main>
 <div class="spec-controls"><label for="state">비교할 화면과 상태</label><select id="state">{states.map(s=><option value={s.id}>{s.screen} · {s.name}</option>)}</select><button id="reset">첫 비교 상태로</button><button id="copy-all">전체 구현 명세 복사</button></div>
