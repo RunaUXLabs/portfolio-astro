@@ -1,7 +1,7 @@
 (() => {
   const stage = document.querySelector('deck-stage');
   const select = document.getElementById('part-select');
-  const parts = [...select.options];
+  const parts = [...select.options].filter(option => !option.hasAttribute('data-cover'));
   let activeIndex = 0;
   const notes = document.getElementById('study-notes');
   let notesTrigger;
@@ -24,7 +24,7 @@
   });
   const indexFromHash = () => {
     const legacyPart = location.hash.match(/^#plan-part-(\d+)$/);
-    if (legacyPart) return ({ 1: 0, 2: 0, 3: 3, 4: 7, 5: 12, 6: 3, 7: 4 })[legacyPart[1]] ?? 0;
+    if (legacyPart) return ({ 1: 0, 2: 0, 3: 3, 4: 7, 5: 12, 6: 3, 7: 4 })[legacyPart[1]] + 1 || 0;
     return Number(location.hash.slice(1)) - 1;
   };
   const requestedInitial = indexFromHash();
@@ -34,7 +34,7 @@
     activeIndex = index;
     const currentPart = parts.filter((option) => Number(option.value) <= index).at(-1);
     select.value = currentPart?.value || '0';
-    const part = currentPart?.textContent || '01 조사 범위 정하기';
+    const part = currentPart?.textContent || '00 학습 주제와 목표';
     document.getElementById('part-number').textContent = part.slice(0, 2);
     document.getElementById('part-title').textContent = part.slice(3);
     document.getElementById('reading-location').textContent = `${lessonDay}일차 · ${part}`;
@@ -42,7 +42,7 @@
     document.querySelector('.lesson-footer').style.setProperty('--lesson-progress', `${((index + 1) / slides.length) * 100}%`);
     const next = routeIndexes.find((value) => value > index);
     nextCore.disabled = next === undefined;
-    nextCore.textContent = next === undefined ? '마지막 장표' : slides[next].dataset.learningRole === 'task' ? '다음 과제 안내' : '다음 핵심';
+    nextCore.textContent = slides[index].hasAttribute('data-cover') ? '학습 시작' : next === undefined ? '마지막 장표' : slides[next].dataset.learningRole === 'task' ? '다음 과제 안내' : '다음 핵심';
     articles.forEach((article) => { article.hidden = article.dataset.noteFor !== slides[index]?.id; });
     const hash = `#${index + 1}`;
     if (location.hash !== hash) history.replaceState(null, '', hash);

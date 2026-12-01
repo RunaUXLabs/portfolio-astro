@@ -1,0 +1,41 @@
+---
+const { lesson, chapter } = Astro.props;
+const objectives = {
+  38: '경쟁 브랜드를 같은 기준으로 비교하고, 근거를 바탕으로 브랜드의 기회 가설을 세웁니다.',
+  39: '고객의 말을 분류해 어려움을 찾고, 근거에 따라 문제와 기회 가설을 보완합니다.',
+  40: '고객의 문제를 브랜드 컨셉으로 구체화하고, 같은 약속을 전하는 이름과 언어를 만듭니다.',
+  41: '조사부터 표현까지의 근거를 점검하고, 브랜드 제안을 한 장으로 정리해 설명합니다.',
+  42: '브랜드의 내용을 HTML로 구조화하고, 브라우저에서 각 요소의 역할을 확인합니다.',
+  43: 'CSS의 선택자·박스 모델·Flexbox를 이해하고, 의도한 배치를 코드로 구현합니다.',
+  44: '화면 너비에 따른 배치 규칙을 구현하고, 반응형 동작과 기본 접근성을 검증합니다.',
+  45: '사용자의 목표와 서비스 범위를 정하고, 화면·흐름·예외를 AI에 전달할 기획으로 정리합니다.',
+  46: '화면 요소와 상태별 동작을 명세하고, AI가 구현하고 검증할 수 있는 설계 문서를 완성합니다.',
+  47: '기획과 구현 범위를 AI에 전달해 웹을 실행하고, 명세와 화면을 비교하며 수정합니다.',
+  48: '사용자 행동과 데이터·화면을 연결하고, 정상 흐름과 예외 상황에서 서비스 동작을 검증합니다.',
+  49: '기존 웹에 브랜드의 스타일·문구·자산을 적용하고, 화면의 일관성과 핵심 동작을 확인합니다.',
+};
+const objective = objectives[lesson.day] || lesson.parts.map(part => part.summary).slice(0, 2).join(' ');
+---
+<section class="slide content lesson-cover" id={`D${lesson.day}-COVER`} data-label="학습 주제와 목표" data-slide-id={`D${lesson.day}-COVER`} data-lesson-day={lesson.day} data-learning-role="core" data-cover>
+  <div class="kicker"><span>DAY {lesson.day} · {chapter.title}</span></div>
+  <div class="cover-heading">
+    <p class="cover-day">{lesson.day}일차</p>
+    <h2 class="slide-title">{lesson.title}</h2>
+    <p class="cover-objective"><span>학습 목표</span>{objective}</p>
+  </div>
+  <div class="page-foot" aria-hidden="true"></div>
+</section>
+<style is:global>
+  deck-stage .lesson-cover .cover-heading{margin-block:auto;max-width:1560px}
+  .lesson-cover .cover-day{color:var(--color-accent-300);font-size:32px;margin:0 0 28px}
+  deck-stage .lesson-cover .slide-title{font-size:88px;line-height:1.25;word-break:keep-all;overflow-wrap:anywhere;margin:0}
+  .lesson-cover .cover-objective{max-width:1400px;margin:52px 0 0;font-size:36px;line-height:1.65;word-break:keep-all;color:var(--color-neutral-300)}
+  .lesson-cover .cover-objective>span{display:block;margin-bottom:16px;font-size:24px;color:var(--color-accent-300)}
+  deck-stage .lesson-cover .page-foot{margin-top:0}
+  .mobile-reading .lesson-cover{min-height:65dvh;display:flex;flex-direction:column;justify-content:center}
+  .mobile-reading .lesson-cover .mobile-role{display:none}
+  .mobile-reading .lesson-cover .cover-day{font-size:18px;margin-bottom:20px}
+  .mobile-reading .lesson-cover .slide-title{font-size:34px;word-break:keep-all;overflow-wrap:anywhere}
+  .mobile-reading .lesson-cover .cover-objective{font-size:20px;margin-top:32px}
+  .mobile-reading .lesson-cover .cover-objective>span{font-size:16px;margin-bottom:12px}
+</style>
