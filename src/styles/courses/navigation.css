@@ -22,8 +22,6 @@
   main#lesson > deck-stage { flex: 1 1 0; height: 0; min-height: 0; }
   .mobile-reading { position: relative; flex: 1 1 0; min-height: 0; overflow-y: auto; overscroll-behavior: contain; overflow-anchor: none; scroll-behavior: auto; }
   .lesson-footer { flex: 0 0 auto; order: 3; border-top: 1px solid var(--color-divider); background: var(--color-bg); }
-  main#lesson > .study-notes { flex: 1 1 0; min-height: 0; overflow-y: auto; overscroll-behavior: contain; margin: 0 auto; }
-  body.notes-open main#lesson > deck-stage { display: none; }
 }
 .day-navigation select:focus-visible { outline: 2px solid var(--color-accent-300); outline-offset: 3px; }
 @media(max-width:760px) {

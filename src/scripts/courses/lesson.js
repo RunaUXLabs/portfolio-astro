@@ -4,7 +4,7 @@
   const parts = [...select.options];
   let activeIndex = 0;
   const notes = document.getElementById('study-notes');
-  const toggle = document.getElementById('notes-toggle');
+  let notesTrigger;
   const articles = [...notes.querySelectorAll('.lesson-note')];
   const mobile = document.getElementById('mobile-reading');
   const slides = [...stage.children];
@@ -40,9 +40,6 @@
     document.getElementById('reading-location').textContent = `${lessonDay}일차 · ${part}`;
     document.getElementById('reading-position').textContent = `전체 내용 ${index + 1} / ${slides.length}`;
     document.querySelector('.lesson-footer').style.setProperty('--lesson-progress', `${((index + 1) / slides.length) * 100}%`);
-    const readingDetails = document.getElementById(`reading-details-${slides[index].id}`);
-    toggle.setAttribute('aria-controls', isMobile() ? readingDetails?.id || 'study-notes' : 'study-notes');
-    toggle.setAttribute('aria-expanded', String(isMobile() ? !!readingDetails?.open : !notes.hidden));
     const next = routeIndexes.find((value) => value > index);
     nextCore.disabled = next === undefined;
     nextCore.textContent = next === undefined ? '마지막 장표' : slides[next].dataset.learningRole === 'task' ? '다음 과제 안내' : '다음 핵심';
@@ -96,9 +93,6 @@
       article.removeAttribute('data-note-for');
       const details = article.querySelector('.reference-details');
       details.id = `reading-details-${slide.id}`;
-      details.addEventListener('toggle', () => {
-        if (isMobile() && slides[activeIndex] === slide) toggle.setAttribute('aria-expanded', String(details.open));
-      });
       clone.appendChild(article);
     }
     mobile.appendChild(clone);
@@ -121,23 +115,19 @@
     stage.goTo(next);
     jumpMobile(next);
   });
-  const openNotes = (open) => {
-    notes.hidden = !open;
-    document.body.classList.toggle('notes-open', open);
-    toggle.setAttribute('aria-expanded', String(open));
-    if (open) notes.scrollTop = 0;
-    else toggle.focus();
-    window.dispatchEvent(new Event('resize'));
-  };
-  toggle.addEventListener('click', () => {
-    if (isMobile()) {
-      const article = document.querySelector(`#reading-${slides[activeIndex].id} .lesson-note`);
-      article.querySelector('.reference-details').open = true;
-      const top = mobile.scrollTop + article.getBoundingClientRect().top - mobile.getBoundingClientRect().top;
-      mobile.scrollTo({ top, behavior: 'instant' });
-    } else openNotes(notes.hidden);
+  document.addEventListener('click', (event) => {
+    const trigger = event.target.closest('[data-notes-for]');
+    if (!trigger) return;
+    notesTrigger = trigger;
+    articles.forEach((article) => {
+      article.hidden = article.dataset.noteFor !== trigger.dataset.notesFor;
+      if (!article.hidden) article.querySelector('.reference-details').open = true;
+    });
+    notes.showModal();
+    notes.scrollTop = 0;
   });
-  document.getElementById('notes-close').addEventListener('click', () => openNotes(false));
+  document.getElementById('notes-close').addEventListener('click', () => notes.close());
+  notes.addEventListener('close', () => notesTrigger?.focus());
   select.addEventListener('change', () => {
     const index = Number(select.value);
     stage.goTo(index);
@@ -169,6 +159,10 @@
   });
   // Keep normal reading keys on narrow screens instead of navigating the hidden deck.
   document.addEventListener('keydown', (event) => {
+    if (document.querySelector('dialog[open]')) {
+      if (['ArrowLeft', 'ArrowRight', 'ArrowUp', 'ArrowDown', 'Home', 'End', 'PageUp', 'PageDown', ' '].includes(event.key)) event.stopImmediatePropagation();
+      return;
+    }
     if ((isMobile() || event.target.closest?.('.lesson-note')) && ['ArrowLeft', 'ArrowRight', 'ArrowUp', 'ArrowDown', 'Home', 'End', 'PageUp', 'PageDown', ' '].includes(event.key)) {
       const interactive = event.target.closest?.('input, textarea, select, button, summary, a, [contenteditable="true"]');
       if (isMobile() && !interactive && !['ArrowLeft', 'ArrowRight'].includes(event.key)) {

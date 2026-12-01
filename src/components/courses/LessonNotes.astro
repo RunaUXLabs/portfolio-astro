@@ -2,10 +2,10 @@
 import { richHtml } from '../../lib/course-model.mjs';
 const { slides, assetBase } = Astro.props;
 ---
-<aside id="study-notes" class="study-notes" aria-label="장표별 예시와 연습" hidden>
-  <div class="notes-heading"><h2>예시와 연습 <span>· 과제할 때 참고</span></h2><button id="notes-close" class="btn btn-ghost" type="button">닫기</button></div>
+<dialog id="study-notes" class="study-notes" aria-labelledby="notes-title">
+  <div class="notes-heading"><h2 id="notes-title">예시와 연습 <span>· 과제할 때 참고</span></h2><button id="notes-close" class="btn btn-secondary btn-icon" type="button" aria-label="예시와 연습 닫기" title="닫기 (Esc)"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18" /></svg></button></div>
   {slides.map((slide) => <article class="lesson-note" data-note-for={slide.id} hidden>
     <div class="learning-brief" set:html={richHtml(slide.notes.briefHtml, assetBase)} />
     <details class="reference-details"><summary>{slide.notes.summary}</summary><div class="reference-content" set:html={richHtml(slide.notes.bodyHtml, assetBase)} /></details>
   </article>)}
-</aside>
+</dialog>

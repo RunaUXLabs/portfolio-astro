@@ -12,6 +12,7 @@ const { slide, day, assetBase } = Astro.props;
   data-learning-role={slide.role}
   data-task-id={slide.role === 'task' ? slide.id : undefined}
 >
+  <button class="btn btn-secondary slide-notes-toggle" type="button" data-notes-for={slide.id} aria-haspopup="dialog" aria-controls="study-notes">예시와 연습 <span aria-hidden="true">↗</span></button>
   <div class="kicker"><span>DAY {day} · {slide.label}</span></div>
   <h2 class="slide-title" set:html={richHtml(slide.titleHtml, assetBase)} />
   <LessonBlocks blocks={slide.blocks} assetBase={assetBase} />
