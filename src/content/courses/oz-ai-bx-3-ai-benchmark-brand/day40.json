@@ -76,7 +76,7 @@
       "blocks": [
         {
           "type": "html",
-          "html": "<div class=\"lecture-grid\"><div class=\"hypothesis-steps\"><div><span>컨셉</span><p>어떤 고객에게 어떤 가치를 어떤 경험으로 줄까?</p></div><div><span>이름</span><p>그 방향을 어떤 말로 부를까?</p></div><div><span>시각 표현</span><p>그 방향을 색·사진·배치로 어떻게 보여줄까?</p></div></div><div class=\"day39-image-space\"><p class=\"slot-label\">이미지 자리</p><h3>문제 → 약속 → 이름과 표현의 연결</h3><p>구조를 설명하는 그림을 넣을 자리입니다.</p></div></div>"
+          "html": "<div class=\"lecture-grid\"><div class=\"hypothesis-steps\"><div><span>컨셉</span><p>어떤 고객에게 어떤 가치를 어떤 경험으로 줄까?</p></div><div><span>이름</span><p>그 방향을 어떤 말로 부를까?</p></div><div><span>시각 표현</span><p>그 방향을 색·사진·배치로 어떻게 보여줄까?</p></div></div><aside class=\"lesson-example-card\"><h3>맛길 · 컨셉 연결 예시</h3><dl><div><dt>문제</dt><dd>맛 표현만으로는 어떤 맛인지 예상하기 어렵다.</dd></div><div><dt>약속</dt><dd>익숙한 기준으로 맛을 비교하도록 돕는다.</dd></div><div><dt>이름</dt><dd>맛길: 맛을 고르는 길잡이</dd></div><div><dt>표현</dt><dd>같은 항목의 비교표 + 이해하기 쉬운 설명</dd></div></dl><p class=\"example-caveat\">수업용 가칭·컨셉 초안 / 실제 고객 이해는 확인 전</p></aside></div>"
         }
       ],
       "actionLabel": "함께 확인",
@@ -236,7 +236,7 @@
       "blocks": [
         {
           "type": "html",
-          "html": "<div class=\"lecture-grid\"><div class=\"hypothesis-steps\"><div><span>원칙 1</span><p>판단을 재촉하기보다 비교 기준을 먼저 말하기</p></div><div><span>원칙 2</span><p>낯선 말은 익숙한 말로 풀어 설명하기</p></div><div><span>원칙 3</span><p>정답을 단정하지 않고 고객의 선택을 돕기</p></div></div><div class=\"day39-image-space\"><p class=\"slot-label\">이미지 자리</p><h3>같은 약속 → 상품 설명·선택 안내·문의 답변</h3><p>구조를 설명하는 그림을 넣을 자리입니다.</p></div></div>"
+          "html": "<div class=\"lecture-grid\"><div class=\"hypothesis-steps\"><div><span>원칙 1</span><p>판단을 재촉하기보다 비교 기준을 먼저 말하기</p></div><div><span>원칙 2</span><p>낯선 말은 익숙한 말로 풀어 설명하기</p></div><div><span>원칙 3</span><p>정답을 단정하지 않고 고객의 선택을 돕기</p></div></div><aside class=\"lesson-example-card\"><h3>같은 약속을 전하는 문장</h3><dl><div><dt>상품 설명</dt><dd>진한 맛을 좋아한다면 맛 설명을 먼저 비교해 보세요.</dd></div><div><dt>선택 안내</dt><dd>단맛·쓴맛·산미 중 무엇을 먼저 보고 싶은가요?</dd></div><div><dt>문의 답변</dt><dd>평소 좋아하는 맛을 알려주시면 비교 기준을 안내해 드릴게요.</dd></div></dl><p class=\"example-caveat\">표현 초안 / 문의 안내는 실제 제공할 수 있을 때 사용</p></aside></div>"
         }
       ],
       "actionLabel": "함께 확인",

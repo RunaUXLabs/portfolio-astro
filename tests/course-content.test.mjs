@@ -47,3 +47,16 @@ test('nested day routes resolve chapter media without changing external sources'
   const base = chapterAssetBase('/portfolio-astro/', chapter);
   assert.equal(richHtml('<img src="assets/day38/test.png"><a href="https://example.com">元</a>', base), '<img src="/portfolio-astro/courses/oz-ai-bx-3-ai-benchmark-brand/assets/day38/test.png"><a href="https://example.com">元</a>');
 });
+
+
+test('completed Part 3-3 and Part 4-1 lessons contain no production image placeholders', () => {
+  for (const { chapter, lessons } of chapters) {
+    if (!['ai-benchmark-brand', 'web-foundations'].includes(chapter.id)) continue;
+    for (const lesson of lessons) {
+      for (const slide of lesson.slides) {
+        const content = JSON.stringify(slide);
+        assert.doesNotMatch(content, /이미지 자리|그림을 넣을 자리|그림을 넣을|day39-image-space|lesson-image-space|"type":"placeholder"/, slide.id);
+      }
+    }
+  }
+});

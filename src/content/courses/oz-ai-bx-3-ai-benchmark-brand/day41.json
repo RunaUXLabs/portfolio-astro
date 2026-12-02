@@ -166,9 +166,8 @@
             ],
             [
               {
-                "type": "placeholder",
-                "title": "한 장 요약의 배치 예시",
-                "description": "내용의 연결을 설명하는 그림을 넣을 자리입니다."
+                "type": "html",
+                "html": "<aside class=\"lesson-example-card\"><h3>맛길 · 한 장 요약 예시</h3><dl><div><dt>고객·약속</dt><dd>처음 고르는 사람의 맛 비교 돕기</dd></div><div><dt>근거</dt><dd>V05: 단맛 기대 ↔ 쓴맛 경험</dd></div><div><dt>컨셉·언어</dt><dd>맛의 길잡이 / “맛 설명 비교하기”</dd></div><div><dt>다음 확인</dt><dd>이해되는지 묻고 V05 원문과 대조</dd></div></dl><p class=\"example-caveat\">가상 자료 기반 / 효과는 확인 전</p></aside>"
               }
             ]
           ]
@@ -567,9 +566,8 @@
             ],
             [
               {
-                "type": "placeholder",
-                "title": "브랜드 제안에서 웹페이지 내용으로 이어지는 구조",
-                "description": "내용의 연결을 설명하는 그림을 넣을 자리입니다."
+                "type": "html",
+                "html": "<aside class=\"lesson-example-card\"><h3>제안 → 웹 내용 연결 예시</h3><dl><div><dt>첫 화면</dt><dd>“나에게 맞는 맛, 비교하며 찾아보세요.”</dd></div><div><dt>비교 구역</dt><dd>맛 설명·구성·기준을 같은 순서로</dd></div><div><dt>행동 문구</dt><dd>“맛 설명 비교하기” → 비교 구역으로 이동</dd></div></dl><p class=\"example-caveat\">내용 설계 예시 / 오늘은 문구·구역 정리</p></aside>"
               }
             ]
           ]

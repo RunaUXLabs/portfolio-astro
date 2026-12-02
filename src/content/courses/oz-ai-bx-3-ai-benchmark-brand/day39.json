@@ -96,7 +96,7 @@
       "blocks": [
         {
           "type": "html",
-          "html": "<div class=\"lecture-grid\"><div class=\"hypothesis-steps\"><div><span>가상 V05</span><p>초콜릿 풍미를 단맛으로 기대했다는 말</p></div><div><span>원문에서 모르는 것</span><p>고객의 나이 · 숙련도 · 구매 의도</p></div><div><span>기록할 정보</span><p>원문 번호 · 출처 · 날짜 · 상황</p></div></div><div class=\"day39-image-space\"><p class=\"slot-label\">이미지 자리</p><h3>38일차 가설 → 고객 원문 카드</h3><p>구조 그림을 넣을 자리입니다.</p></div></div>"
+          "html": "<div class=\"lecture-grid\"><div class=\"hypothesis-steps\"><div><span>가상 V05</span><p>초콜릿 풍미를 단맛으로 기대했다는 말</p></div><div><span>원문에서 모르는 것</span><p>고객의 나이 · 숙련도 · 구매 의도</p></div><div><span>기록할 정보</span><p>원문 번호 · 출처 · 날짜 · 상황</p></div></div><aside class=\"lesson-example-card\"><h3>V05 · 고객 원문 카드</h3><blockquote>“초콜릿 풍미라고 해서 단맛을 기대했는데 제가 마셨을 때는 쓴맛이 더 느껴졌어요.”</blockquote><dl><div><dt>출처·날짜</dt><dd>수업용 가상 자료 / 작성일 없음</dd></div><div><dt>모르는 정보</dt><dd>나이·숙련도·구매 의도</dd></div><div><dt>가설 1 연결</dt><dd>맛 표현의 이해 방식 확인</dd></div></dl></aside></div>"
         }
       ],
       "actionLabel": "함께 확인",
@@ -296,7 +296,7 @@
       "blocks": [
         {
           "type": "html",
-          "html": "<div class=\"lecture-grid\"><div class=\"hypothesis-steps\"><div><span>질문 정하기</span><p>가설 1에서 오늘 확인할 질문을 씁니다.</p></div><div><span>수집 범위 정하기</span><p>브랜드 · 상품 · 출처 · 기간을 씁니다.</p></div><div><span>원문 보존하기</span><p>V01부터 번호를 붙이고 앞뒤 상황을 남깁니다.</p></div></div><div class=\"day39-image-space\"><p class=\"slot-label\">이미지 자리</p><h3>고객 원문 카드와 출처 기록</h3><p>구조 그림을 넣을 자리입니다.</p></div></div>"
+          "html": "<div class=\"lecture-grid\"><div class=\"hypothesis-steps\"><div><span>질문 정하기</span><p>가설 1에서 오늘 확인할 질문을 씁니다.</p></div><div><span>수집 범위 정하기</span><p>브랜드 · 상품 · 출처 · 기간을 씁니다.</p></div><div><span>원문 보존하기</span><p>V01부터 번호를 붙이고 앞뒤 상황을 남깁니다.</p></div></div><aside class=\"lesson-example-card\"><h3>V05 · 출처를 남긴 기록 예시</h3><dl><div><dt>브랜드·상품</dt><dd>가상 브랜드 B / 드립백</dd></div><div><dt>원문 위치</dt><dd>가상 고객 반응 12개 · V05</dd></div><div><dt>작성·확인일</dt><dd>작성일 없음 / 확인일 2026-12-02</dd></div><div><dt>연결·질문</dt><dd>가설 1 / 단맛을 기대한 표현은?</dd></div></dl><p class=\"example-caveat\">실제 조사에서는 원문 주소와 작성일·확인일을 기록</p></aside></div>"
         }
       ],
       "actionLabel": "완료 기준",

@@ -162,3 +162,20 @@ body .mobile-reading .assignment-target small, body .mobile-reading .explain-cel
   #study-notes .notes-heading h2 span{display:block;margin-top:8px}
 }
 @media print{.slide-notes-toggle{display:none}}
+
+/* Authored examples replace production placeholders with readable content. */
+.lesson-example-card{min-width:0;padding:20px 28px;border:1px solid var(--color-divider);border-radius:var(--radius-md);background:var(--color-surface)}
+.lesson-example-card h3{font-size:34px;line-height:1.35;font-weight:500;margin:0 0 12px;color:var(--color-accent-200)}
+.lesson-example-card blockquote{margin:0 0 12px;padding-left:20px;border-left:2px solid var(--color-accent-300);font-size:32px;line-height:1.5}
+.lesson-example-card dl{margin:0}
+.lesson-example-card dl>div{display:grid;grid-template-columns:160px minmax(0,1fr);gap:16px;padding:8px 0;border-top:1px solid var(--color-divider)}
+.lesson-example-card dt,.lesson-example-card dd{font-size:32px;line-height:1.45;margin:0;overflow-wrap:anywhere}
+.lesson-example-card dt{color:var(--color-accent-300)}
+.lesson-example-card .example-caveat{font-size:32px;line-height:1.45;margin:12px 0 0;color:var(--color-neutral-400)}
+@media(max-width:760px){
+ .mobile-reading .lesson-example-card{padding:20px}
+ .mobile-reading .lesson-example-card h3{font-size:20px;margin-bottom:16px}
+ .mobile-reading .lesson-example-card blockquote{font-size:18px;padding-left:12px}
+ .mobile-reading .lesson-example-card dl>div{grid-template-columns:1fr;gap:6px}
+ .mobile-reading .lesson-example-card dt,.mobile-reading .lesson-example-card dd,.mobile-reading .lesson-example-card .example-caveat{font-size:16px;line-height:1.65}
+}
