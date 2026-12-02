@@ -6,10 +6,11 @@
   "program": "AI BX",
   "organization": "오즈코딩스쿨",
   "title": "AI 기반 웹 서비스 개발",
-  "description": "선택한 기획과 연습 결과를 AI로 구현하고 직접 확인하며 웹서비스로 발전시킵니다.",
+  "description": "기존 기획의 일부, 기능을 단순화한 실습, 강사 예제 중 선택해 AI에 요청하고 실행·확인·수정하는 웹 구현 방법을 익힙니다.",
   "assetPath": "courses/oz-ai-bx-3-ai-web-development/",
   "days": [
     47,
-    48
+    48,
+    49
   ]
 }

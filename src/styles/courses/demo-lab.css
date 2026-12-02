@@ -2,7 +2,6 @@
 body.demo-lab.demo-lab{margin:0;background:#15191f;color:#e7edf5;font-family:system-ui,'Malgun Gothic',sans-serif;line-height:1.7}
 body.demo-lab.demo-lab *{box-sizing:border-box}
 body.demo-lab.demo-lab .demo-header{max-width:none;display:flex;align-items:center;flex-wrap:wrap;gap:24px;margin:0;padding:22px 32px;border-bottom:1px solid #343c48;background:#181c22}
-body.demo-lab.demo-lab .demo-back{font-size:13px;white-space:nowrap;color:#c4d5eb;min-height:44px;display:inline-flex;align-items:center}
 body.demo-lab.demo-lab .demo-heading p{font-size:11px;letter-spacing:.08em;color:#94a0b2;margin:0 0 4px}
 body.demo-lab.demo-lab .demo-heading h1{font-size:22px;font-weight:600;line-height:1.4;margin:0;letter-spacing:-.03em}
 body.demo-lab.demo-lab .demo-header nav{margin:0 0 0 auto;display:flex;gap:4px;flex-wrap:wrap}
@@ -44,3 +43,10 @@ body.demo-lab.demo-lab .focus-good:focus-visible{outline:3px solid #8bbcff;outli
 body.demo-lab.demo-lab.demo-advanced>main{padding:0}
 @media(max-width:1000px){body.demo-lab.demo-lab:not(.demo-advanced) .workspace,body.demo-lab.demo-lab .comparison,body.demo-lab.demo-lab .panels{grid-template-columns:1fr}body.demo-lab.demo-lab .panels>section:last-child{grid-column:1;grid-row:1}body.demo-lab.demo-lab .panels>section:first-child{grid-column:1;grid-row:2}body.demo-lab.demo-lab .demo-header nav{margin-left:0;flex-basis:100%}}
 @media(max-width:600px){body.demo-lab.demo-lab .demo-header{padding:16px;gap:12px}body.demo-lab.demo-lab .demo-heading{flex:1;min-width:180px}body.demo-lab.demo-lab .demo-heading h1{font-size:18px}body.demo-lab.demo-lab .demo-intro{padding:12px 16px}body.demo-lab.demo-lab>main{padding:16px}body.demo-lab.demo-lab:not(.demo-advanced) .workspace>section,body.demo-lab.demo-lab .panels>section,body.demo-lab.demo-lab .preview-wrap,body.demo-lab.demo-lab .code-panel{padding:16px}body.demo-lab.demo-lab .demo-header nav a{padding:8px;font-size:11px}}
+
+/* Part navigation stays available on both chapters. */
+body.demo-lab.demo-lab .demo-header .demo-parts{order:-1;flex-basis:100%;margin:0;padding-bottom:12px;border-bottom:1px solid #343c48;gap:8px}
+body.demo-lab.demo-lab .demo-header .demo-parts a{font-size:14px;font-weight:600}
+body.demo-lab.demo-lab .demo-header .demo-parts a[aria-current=true]{background:#2a3545;color:#a6ceff}
+body.demo-lab.demo-lab .demo-header nav a:hover{background:#252d38;color:#e7edf5}
+@media(max-width:600px){body.demo-lab.demo-lab .demo-header .demo-parts a{font-size:12px}}
