@@ -1,0 +1,727 @@
+{
+  "day": 51,
+  "title": "Part 4-2 제출 — 기획부터 배포까지, 내가 만든 AI 웹서비스",
+  "legacyFile": "day51.html",
+  "lectureMinutes": 150,
+  "assignmentMinutes": 60,
+  "parts": [
+    {
+      "start": 0,
+      "title": "01 공유할 범위와 최종 점검",
+      "summary": "선택한 실습 범위와 공유 준비 상태를 확인합니다."
+    },
+    {
+      "start": 5,
+      "title": "02 배포와 실제 주소 확인",
+      "summary": "프로젝트에 맞게 배포하고 실제 주소에서 다시 사용합니다."
+    },
+    {
+      "start": 10,
+      "title": "03 실행 안내와 제출 정리",
+      "summary": "원본·명세·검증 근거와 배포 상태를 연결합니다."
+    },
+    {
+      "start": 14,
+      "title": "04 Part 4-2 제출과 회고",
+      "summary": "결과와 한계를 설명하고 이후 프로젝트의 질문을 남깁니다."
+    }
+  ],
+  "slides": [
+    {
+      "id": "D51-L01",
+      "label": "마지막 점검",
+      "role": "core",
+      "className": "",
+      "titleHtml": "선택한 실습 결과를<br>다른 사람이 확인하게 합니다.",
+      "blocks": [
+        {
+          "type": "steps",
+          "items": [
+            {
+              "labelHtml": "출발",
+              "bodyHtml": "50일차 원본·QA 기록·남은 문제"
+            },
+            {
+              "labelHtml": "정리",
+              "bodyHtml": "실행 방법·구현 범위·공유 주소"
+            },
+            {
+              "labelHtml": "목표",
+              "bodyHtml": "확인 가능한 결과와 한계 설명"
+            }
+          ]
+        }
+      ],
+      "actionLabel": "직접 확인",
+      "actionHtml": "이번에 공유할 핵심 흐름을 정하세요.",
+      "notes": {
+        "briefHtml": "<h3>마지막 점검</h3><p>이번에 공유할 핵심 흐름을 정하세요.</p>",
+        "summary": "예시·직접 해보기·완료 기준 펼치기",
+        "bodyHtml": "<p>서비스 전체 완성이 아니라 선택한 실습 범위를 정리합니다. 요청·실행·확인·수정 과정을 결과와 근거로 설명하는 것이 목표입니다.</p>"
+      }
+    },
+    {
+      "id": "D51-L02",
+      "label": "실습 범위",
+      "role": "core",
+      "className": "",
+      "titleHtml": "내 기획의 일부 또는<br>강사 예제로 마무리합니다.",
+      "blocks": [
+        {
+          "type": "steps",
+          "items": [
+            {
+              "labelHtml": "선택",
+              "bodyHtml": "기존 기획 일부·기능 단순화·강사 예제"
+            },
+            {
+              "labelHtml": "구분",
+              "bodyHtml": "실제 연결·예시 데이터·미구현"
+            },
+            {
+              "labelHtml": "이후",
+              "bodyHtml": "전체 서비스 설계는 프로젝트에서 구체화"
+            }
+          ]
+        }
+      ],
+      "actionLabel": "직접 확인",
+      "actionHtml": "어려운 기능을 새로 추가할 필요는 없습니다.",
+      "notes": {
+        "briefHtml": "<h3>실습 범위</h3><p>어려운 기능을 새로 추가할 필요는 없습니다.</p>",
+        "summary": "예시·직접 해보기·완료 기준 펼치기",
+        "bodyHtml": "<p>Part 3-3의 가상 브랜드 전체를 구현할 필요는 없습니다. 예시 데이터로 화면과 동작을 연습해도 됩니다. 강사와 같은 주제·화면 수·기능 수를 요구하지 않습니다.</p>"
+      }
+    },
+    {
+      "id": "D51-L03",
+      "label": "공유 판단",
+      "role": "core",
+      "className": "",
+      "titleHtml": "사용을 막는 문제와<br>남겨도 되는 한계를 구분합니다.",
+      "blocks": [
+        {
+          "type": "steps",
+          "items": [
+            {
+              "labelHtml": "우선 수정",
+              "bodyHtml": "핵심 흐름 실패·잘못된 완료 안내"
+            },
+            {
+              "labelHtml": "남길 한계",
+              "bodyHtml": "미확인 기기·이번 범위 밖 기능"
+            },
+            {
+              "labelHtml": "판단 근거",
+              "bodyHtml": "사용자 영향과 우회 방법"
+            }
+          ]
+        }
+      ],
+      "actionLabel": "직접 확인",
+      "actionHtml": "QA 기록에서 공유 전에 처리할 항목을 고르세요.",
+      "notes": {
+        "briefHtml": "<h3>공유 판단</h3><p>QA 기록에서 공유 전에 처리할 항목을 고르세요.</p>",
+        "summary": "예시·직접 해보기·완료 기준 펼치기",
+        "bodyHtml": "<p>실패를 미확인으로 바꾸어 숨기지 않습니다. 해결하지 못한 핵심 오류가 있다면 정상 서비스라고 소개하지 말고, 재현 방법과 현재 실행 가능한 부분을 설명합니다.</p>"
+      }
+    },
+    {
+      "id": "D51-L04",
+      "label": "원본 정리",
+      "role": "core",
+      "className": "",
+      "titleHtml": "배포할 버전과<br>돌아갈 원본을 남깁니다.",
+      "blocks": [
+        {
+          "type": "steps",
+          "items": [
+            {
+              "labelHtml": "원본",
+              "bodyHtml": "수정할 파일·저장소·버전"
+            },
+            {
+              "labelHtml": "복구",
+              "bodyHtml": "변경 전 백업 또는 커밋"
+            },
+            {
+              "labelHtml": "실행",
+              "bodyHtml": "필요한 환경·명령·시작 주소"
+            }
+          ]
+        }
+      ],
+      "actionLabel": "직접 확인",
+      "actionHtml": "현재 결과를 같은 방법으로 다시 여세요.",
+      "notes": {
+        "briefHtml": "<h3>원본 정리</h3><p>현재 결과를 같은 방법으로 다시 여세요.</p>",
+        "summary": "예시·직접 해보기·완료 기준 펼치기",
+        "bodyHtml": "<p>Git 사용이 필수는 아닙니다. 폴더 복사로도 복구 지점을 남길 수 있습니다. 기존 프로젝트의 실행 방식을 유지하고 무관한 프레임워크로 옮기는 과제를 추가하지 않습니다.</p>"
+      }
+    },
+    {
+      "id": "D51-L05",
+      "label": "공개 범위",
+      "role": "core",
+      "className": "",
+      "titleHtml": "공유할 파일과 내용을<br>먼저 확인합니다.",
+      "blocks": [
+        {
+          "type": "steps",
+          "items": [
+            {
+              "labelHtml": "파일",
+              "bodyHtml": "웹에 필요한 결과물만 선택"
+            },
+            {
+              "labelHtml": "내용",
+              "bodyHtml": "개인정보·비밀키·불필요한 원본 점검"
+            },
+            {
+              "labelHtml": "표시",
+              "bodyHtml": "가상 서비스·예시 기능·저장 범위"
+            }
+          ]
+        }
+      ],
+      "actionLabel": "직접 확인",
+      "actionHtml": "공개해도 되는 자료인지 직접 확인하세요.",
+      "notes": {
+        "briefHtml": "<h3>공개 범위</h3><p>공개해도 되는 자료인지 직접 확인하세요.</p>",
+        "summary": "예시·직접 해보기·완료 기준 펼치기",
+        "bodyHtml": "<p>브라우저로 보내는 코드에 비밀 API 키를 넣지 않습니다. 실제 연동이 없다면 키를 새로 발급받을 필요도 없습니다. 이미지와 문구의 사용 조건을 확인하고 수업용 자료를 실제 서비스 증거처럼 소개하지 않습니다.</p>"
+      },
+      "demoLinks": [
+        {
+          "label": "공개 전 점검하기",
+          "path": "day/51/demo/?step=prepare"
+        }
+      ]
+    },
+    {
+      "id": "D51-L06",
+      "label": "배포 이해",
+      "role": "core",
+      "className": "",
+      "titleHtml": "내 컴퓨터에서 열리는 것과<br>공유 주소는 다릅니다.",
+      "blocks": [
+        {
+          "type": "steps",
+          "items": [
+            {
+              "labelHtml": "로컬",
+              "bodyHtml": "내 컴퓨터의 파일·개발 서버"
+            },
+            {
+              "labelHtml": "배포",
+              "bodyHtml": "호스팅에 결과물을 올려 주소 제공"
+            },
+            {
+              "labelHtml": "확인",
+              "bodyHtml": "다른 환경에서 주소와 동작 검사"
+            }
+          ]
+        }
+      ],
+      "actionLabel": "직접 확인",
+      "actionHtml": "localhost 주소를 제출용 공개 주소로 쓰지 마세요.",
+      "notes": {
+        "briefHtml": "<h3>배포 이해</h3><p>localhost 주소를 제출용 공개 주소로 쓰지 마세요.</p>",
+        "summary": "예시·직접 해보기·완료 기준 펼치기",
+        "bodyHtml": "<p>배포는 화면을 공유할 수 있도록 제공하는 과정입니다. 서버 저장·결제·AI 연결을 자동으로 추가하지 않습니다. 시연 도구에서 주소를 입력하는 것만으로 배포되는 것도 아닙니다.</p>"
+      }
+    },
+    {
+      "id": "D51-L07",
+      "label": "배포 경로",
+      "role": "core",
+      "className": "",
+      "titleHtml": "현재 프로젝트에 맞는<br>배포 방법을 선택합니다.",
+      "blocks": [
+        {
+          "type": "steps",
+          "items": [
+            {
+              "labelHtml": "정적 파일",
+              "bodyHtml": "HTML·CSS·JS 결과 폴더"
+            },
+            {
+              "labelHtml": "빌드 필요",
+              "bodyHtml": "프로젝트의 빌드 명령·출력 폴더"
+            },
+            {
+              "labelHtml": "서버 필요",
+              "bodyHtml": "지원 환경과 별도 설정 확인"
+            }
+          ]
+        }
+      ],
+      "actionLabel": "직접 확인",
+      "actionHtml": "원본 폴더와 배포할 결과 폴더를 구분하세요.",
+      "notes": {
+        "briefHtml": "<h3>배포 경로</h3><p>원본 폴더와 배포할 결과 폴더를 구분하세요.</p>",
+        "summary": "예시·직접 해보기·완료 기준 펼치기",
+        "bodyHtml": "<p>강사 기본 경로는 정적 결과 폴더를 수동 배포하는 방식입니다. 서버 기능이 있는 학생은 기존 도구가 제공하는 배포 방식을 사용합니다. 서버 코드를 정적 파일로 올린다고 서버가 실행되지는 않습니다.</p>"
+      }
+    },
+    {
+      "id": "D51-L08",
+      "label": "정적 배포 시연",
+      "role": "core",
+      "className": "",
+      "titleHtml": "준비한 결과 폴더로<br>배포 과정을 따라갑니다.",
+      "blocks": [
+        {
+          "type": "steps",
+          "items": [
+            {
+              "labelHtml": "준비",
+              "bodyHtml": "시작 HTML과 참조 파일 확인"
+            },
+            {
+              "labelHtml": "업로드",
+              "bodyHtml": "호스팅의 수동 배포 메뉴 사용"
+            },
+            {
+              "labelHtml": "주소",
+              "bodyHtml": "완료 상태와 발급 URL 기록"
+            }
+          ]
+        }
+      ],
+      "actionLabel": "직접 확인",
+      "actionHtml": "배포 화면의 완료 안내 다음에 실제 주소를 여세요.",
+      "notes": {
+        "briefHtml": "<h3>정적 배포 시연</h3><p>배포 화면의 완료 안내 다음에 실제 주소를 여세요.</p>",
+        "summary": "예시·직접 해보기·완료 기준 펼치기",
+        "bodyHtml": "<p>강사 예: Netlify의 수동 배포에 준비된 정적 결과 폴더를 올리고 발급 주소를 확인합니다. 빌드가 필요한 프로젝트는 자신의 빌드 명령과 출력 폴더를 먼저 확인합니다. 계정·서비스 UI는 수업 시점에 다시 확인하세요.</p><p>공식 안내: <a href=\"https://docs.netlify.com/deploy/create-deploys/\" target=\"_blank\" rel=\"noopener\">Netlify 배포 생성 안내</a>. 2026-12-03 확인. 수업에서는 준비된 정적 출력 폴더를 사용하는 경로로 설명합니다.</p>"
+      },
+      "demoLinks": [
+        {
+          "label": "배포 순서 확인하기",
+          "path": "day/51/demo/?step=deploy"
+        }
+      ]
+    },
+    {
+      "id": "D51-L09",
+      "label": "배포 실패",
+      "role": "core",
+      "className": "",
+      "titleHtml": "오류가 난 단계를<br>먼저 구분합니다.",
+      "blocks": [
+        {
+          "type": "steps",
+          "items": [
+            {
+              "labelHtml": "빌드",
+              "bodyHtml": "오류 문구·명령·환경 확인"
+            },
+            {
+              "labelHtml": "업로드",
+              "bodyHtml": "결과 폴더·계정·배포 상태 확인"
+            },
+            {
+              "labelHtml": "화면",
+              "bodyHtml": "경로·리소스·실제 주소 확인"
+            }
+          ]
+        }
+      ],
+      "actionLabel": "직접 확인",
+      "actionHtml": "관찰한 오류와 실행 순서로 수정 요청을 작성하세요.",
+      "notes": {
+        "briefHtml": "<h3>배포 실패</h3><p>관찰한 오류와 실행 순서로 수정 요청을 작성하세요.</p>",
+        "summary": "예시·직접 해보기·완료 기준 펼치기",
+        "bodyHtml": "<p>AI에게 전체를 다시 만들라고 요청하기 전에 오류가 발생한 단계를 알려 줍니다. 실제 키나 비밀번호를 요청문에 붙이지 않습니다. 수정 후 같은 단계부터 다시 실행합니다.</p>"
+      }
+    },
+    {
+      "id": "D51-L10",
+      "label": "배포 후 점검",
+      "role": "core",
+      "className": "",
+      "titleHtml": "발급된 주소에서도<br>같은 흐름을 실행합니다.",
+      "blocks": [
+        {
+          "type": "steps",
+          "items": [
+            {
+              "labelHtml": "첫 화면",
+              "bodyHtml": "문구·이미지·글꼴·링크"
+            },
+            {
+              "labelHtml": "사용 흐름",
+              "bodyHtml": "선택 → 이동 → 결과 → 복귀"
+            },
+            {
+              "labelHtml": "환경",
+              "bodyHtml": "좁은 폭·키보드·새로고침"
+            }
+          ]
+        }
+      ],
+      "actionLabel": "직접 확인",
+      "actionHtml": "로컬 통과 기록을 배포 주소의 통과로 복사하지 마세요.",
+      "notes": {
+        "briefHtml": "<h3>배포 후 점검</h3><p>로컬 통과 기록을 배포 주소의 통과로 복사하지 마세요.</p>",
+        "summary": "예시·직접 해보기·완료 기준 펼치기",
+        "bodyHtml": "<p>주소가 열리는 것과 핵심 기능이 동작하는 것은 별개입니다. 내부 경로가 있다면 직접 진입·새로고침도 확인합니다. 맛길은 탭 메모리 저장이므로 새로고침 후 후보 초기화가 명세에 맞습니다.</p>"
+      },
+      "demoLinks": [
+        {
+          "label": "배포 후 확인 기록하기",
+          "path": "day/51/demo/?step=verify"
+        }
+      ]
+    },
+    {
+      "id": "D51-L11",
+      "label": "버전 확인",
+      "role": "core",
+      "className": "",
+      "titleHtml": "수정한 결과가<br>공유 주소에 반영됐나요?",
+      "blocks": [
+        {
+          "type": "steps",
+          "items": [
+            {
+              "labelHtml": "수정",
+              "bodyHtml": "같은 원본에서 필요한 부분 변경"
+            },
+            {
+              "labelHtml": "반영",
+              "bodyHtml": "빌드가 필요하면 다시 생성·배포"
+            },
+            {
+              "labelHtml": "재확인",
+              "bodyHtml": "배포 버전·변경 내용·핵심 흐름"
+            }
+          ]
+        }
+      ],
+      "actionLabel": "직접 확인",
+      "actionHtml": "최종으로 확인한 주소와 버전을 함께 적으세요.",
+      "notes": {
+        "briefHtml": "<h3>버전 확인</h3><p>최종으로 확인한 주소와 버전을 함께 적으세요.</p>",
+        "summary": "예시·직접 해보기·완료 기준 펼치기",
+        "bodyHtml": "<p>수동 배포는 로컬 파일을 수정했다고 자동 반영되지 않습니다. 기존 사이트의 업데이트 경로를 사용하고, 새 사이트를 만들었다면 제출 주소도 갱신합니다. 이전 버전 복구는 호스팅 방식에 맞춰 준비합니다.</p>"
+      }
+    },
+    {
+      "id": "D51-L12",
+      "label": "실행 안내",
+      "role": "core",
+      "className": "",
+      "titleHtml": "처음 보는 사람도<br>확인할 수 있게 적습니다.",
+      "blocks": [
+        {
+          "type": "steps",
+          "items": [
+            {
+              "labelHtml": "시작",
+              "bodyHtml": "공유 주소 또는 로컬 실행 방법"
+            },
+            {
+              "labelHtml": "사용",
+              "bodyHtml": "핵심 흐름을 확인하는 순서"
+            },
+            {
+              "labelHtml": "범위",
+              "bodyHtml": "예시 데이터·저장 정책·미구현"
+            }
+          ]
+        }
+      ],
+      "actionLabel": "직접 확인",
+      "actionHtml": "원본을 모르는 사람의 입장에서 읽어 보세요.",
+      "notes": {
+        "briefHtml": "<h3>실행 안내</h3><p>원본을 모르는 사람의 입장에서 읽어 보세요.</p>",
+        "summary": "예시·직접 해보기·완료 기준 펼치기",
+        "bodyHtml": "<p>예: 전체 → 20분 → 두부 상세 → 후보 저장 → 저장 목록 확인. 후보는 현재 탭에서만 유지됩니다. 실제 주문과 AI 추천은 연결하지 않았습니다. 학생은 자신의 서비스 흐름으로 바꿉니다.</p>"
+      }
+    },
+    {
+      "id": "D51-L13",
+      "label": "제출 묶음",
+      "role": "core",
+      "className": "",
+      "titleHtml": "기획·원본·검증 결과를<br>찾기 쉽게 연결합니다.",
+      "blocks": [
+        {
+          "type": "steps",
+          "items": [
+            {
+              "labelHtml": "설계",
+              "bodyHtml": "현재 구현과 맞춘 기획·명세"
+            },
+            {
+              "labelHtml": "실행",
+              "bodyHtml": "원본·방법·배포 주소와 상태"
+            },
+            {
+              "labelHtml": "증거",
+              "bodyHtml": "QA·수정 이유·재확인·한계"
+            }
+          ]
+        }
+      ],
+      "actionLabel": "직접 확인",
+      "actionHtml": "기존 문서에 링크와 최종 상태를 정리하세요.",
+      "notes": {
+        "briefHtml": "<h3>제출 묶음</h3><p>기존 문서에 링크와 최종 상태를 정리하세요.</p>",
+        "summary": "예시·직접 해보기·완료 기준 펼치기",
+        "bodyHtml": "<p>새 보고서 디자인을 만드는 과제가 아닙니다. 앞선 기록을 모으고, 오래된 주소·접근 권한·누락된 파일을 확인합니다. 기관의 제출 위치와 형식이 있다면 그 안내를 따릅니다.</p>"
+      },
+      "demoLinks": [
+        {
+          "label": "제출 안내 작성하기",
+          "path": "day/51/demo/?step=submit"
+        }
+      ]
+    },
+    {
+      "id": "D51-L14",
+      "label": "배포 미완료",
+      "role": "core",
+      "className": "",
+      "titleHtml": "안 된 부분을 밝히고<br>재현 가능한 결과를 남깁니다.",
+      "blocks": [
+        {
+          "type": "steps",
+          "items": [
+            {
+              "labelHtml": "현재",
+              "bodyHtml": "배포 전·진행 중·실패 상태"
+            },
+            {
+              "labelHtml": "근거",
+              "bodyHtml": "실행 원본·오류·확인 기록"
+            },
+            {
+              "labelHtml": "다음",
+              "bodyHtml": "막힌 원인과 다음 확인 행동"
+            }
+          ]
+        }
+      ],
+      "actionLabel": "직접 확인",
+      "actionHtml": "미배포를 배포 완료로 표시하지 마세요.",
+      "notes": {
+        "briefHtml": "<h3>배포 미완료</h3><p>미배포를 배포 완료로 표시하지 마세요.</p>",
+        "summary": "예시·직접 해보기·완료 기준 펼치기",
+        "bodyHtml": "<p>환경이나 계정 문제로 배포가 막히면 로컬 실행 방법과 원본, 실패 단계와 사유를 정리합니다. 제출 인정 범위는 기관 안내를 따릅니다. 동작 영상을 원본과 실행 방법의 대체물로만 제출하지 않습니다.</p>"
+      }
+    },
+    {
+      "id": "D51-L15",
+      "label": "Part 4-2 제출",
+      "role": "task",
+      "className": "",
+      "titleHtml": "선택한 범위의 결과와<br>배운 구현 방법을 제출합니다.",
+      "blocks": [
+        {
+          "type": "steps",
+          "items": [
+            {
+              "labelHtml": "선택",
+              "bodyHtml": "내 기획 일부·단순화·강사 예제"
+            },
+            {
+              "labelHtml": "결과",
+              "bodyHtml": "실행 원본·명세·공유 상태"
+            },
+            {
+              "labelHtml": "근거",
+              "bodyHtml": "QA·수정·재확인·남은 한계"
+            }
+          ]
+        }
+      ],
+      "actionLabel": "직접 확인",
+      "actionHtml": "전체 서비스 완성은 필수가 아닙니다.",
+      "notes": {
+        "briefHtml": "<h3>Part 4-2 제출</h3><p>전체 서비스 완성은 필수가 아닙니다.</p>",
+        "summary": "예시·직접 해보기·완료 기준 펼치기",
+        "bodyHtml": "<p>기능의 크기나 강사 화면과의 유사성보다 요구사항을 전달하고 결과를 확인·수정한 과정을 설명합니다. 실제 연결·예시 데이터·미구현 구분을 반드시 포함하세요.</p>"
+      },
+      "demoLinks": [
+        {
+          "label": "제출 묶음 정리하기",
+          "path": "day/51/demo/?step=submit"
+        }
+      ]
+    },
+    {
+      "id": "D51-L16",
+      "label": "마무리 순서",
+      "role": "task",
+      "className": "",
+      "titleHtml": "최종 원본을 열고<br>제출 내용을 대조합니다.",
+      "blocks": [
+        {
+          "type": "steps",
+          "items": [
+            {
+              "labelHtml": "실행",
+              "bodyHtml": "선택한 핵심 흐름 다시 확인"
+            },
+            {
+              "labelHtml": "대조",
+              "bodyHtml": "주소·버전·명세·구현 범위 일치"
+            },
+            {
+              "labelHtml": "제출",
+              "bodyHtml": "접근 가능한 자료와 한계 정리"
+            }
+          ]
+        }
+      ],
+      "actionLabel": "직접 확인",
+      "actionHtml": "제출 직전 큰 기능 추가보다 확인에 집중하세요.",
+      "notes": {
+        "briefHtml": "<h3>마무리 순서</h3><p>제출 직전 큰 기능 추가보다 확인에 집중하세요.</p>",
+        "summary": "예시·직접 해보기·완료 기준 펼치기",
+        "bodyHtml": "<p>수정할 문제가 발견되면 영향에 따라 처리하고 확인 기록을 갱신합니다. 설명과 실제 결과가 다르면 어느 쪽이 기준인지 판단하고 맞춥니다.</p>"
+      }
+    },
+    {
+      "id": "D51-L17",
+      "label": "시연과 설명",
+      "role": "task",
+      "className": "",
+      "titleHtml": "사용자의 행동으로<br>결과를 보여 줍니다.",
+      "blocks": [
+        {
+          "type": "steps",
+          "items": [
+            {
+              "labelHtml": "목적",
+              "bodyHtml": "누가 무엇을 하려는가"
+            },
+            {
+              "labelHtml": "실행",
+              "bodyHtml": "핵심 흐름을 직접 보여 주기"
+            },
+            {
+              "labelHtml": "판단",
+              "bodyHtml": "수정한 이유와 남은 한계"
+            }
+          ]
+        }
+      ],
+      "actionLabel": "직접 확인",
+      "actionHtml": "코드 설명보다 화면에서 확인한 결과를 말해 보세요.",
+      "notes": {
+        "briefHtml": "<h3>시연과 설명</h3><p>코드 설명보다 화면에서 확인한 결과를 말해 보세요.</p>",
+        "summary": "예시·직접 해보기·완료 기준 펼치기",
+        "bodyHtml": "<p>시연이 막혔을 때도 원인과 현재 가능한 범위를 설명합니다. 녹화나 캡처는 보조 근거로 사용하고 실제 사용 환경과 다른 부분을 밝힙니다.</p>"
+      }
+    },
+    {
+      "id": "D51-L18",
+      "label": "완료 기준",
+      "role": "task",
+      "className": "",
+      "titleHtml": "열어 볼 수 있고<br>범위를 이해할 수 있어야 합니다.",
+      "blocks": [
+        {
+          "type": "steps",
+          "items": [
+            {
+              "labelHtml": "접근",
+              "bodyHtml": "파일·링크·권한·실행 방법 확인"
+            },
+            {
+              "labelHtml": "일치",
+              "bodyHtml": "설명과 실제 기능이 맞음"
+            },
+            {
+              "labelHtml": "근거",
+              "bodyHtml": "확인한 조건과 남은 일 구분"
+            }
+          ]
+        }
+      ],
+      "actionLabel": "직접 확인",
+      "actionHtml": "제출 체크만으로 품질이 보장되는 것은 아닙니다.",
+      "notes": {
+        "briefHtml": "<h3>완료 기준</h3><p>제출 체크만으로 품질이 보장되는 것은 아닙니다.</p>",
+        "summary": "예시·직접 해보기·완료 기준 펼치기",
+        "bodyHtml": "<p>시연 도구의 확인 표시는 학생의 수동 기록입니다. URL 입력이나 체크 완료를 실제 배포 검사·접근성 인증으로 표시하지 않습니다. 직접 실행한 근거를 함께 남깁니다.</p>"
+      }
+    },
+    {
+      "id": "D51-L19",
+      "label": "회고",
+      "role": "task",
+      "className": "",
+      "titleHtml": "잘된 요청과 판단을<br>다음 작업에 가져갑니다.",
+      "blocks": [
+        {
+          "type": "steps",
+          "items": [
+            {
+              "labelHtml": "유효한 요청",
+              "bodyHtml": "어떤 자료와 기준이 도움이 됐나"
+            },
+            {
+              "labelHtml": "사람의 판단",
+              "bodyHtml": "무엇을 직접 확인하고 고쳤나"
+            },
+            {
+              "labelHtml": "다음 질문",
+              "bodyHtml": "어떤 가정과 제약을 검토할까"
+            }
+          ]
+        }
+      ],
+      "actionLabel": "직접 확인",
+      "actionHtml": "기능 목록보다 배운 방법을 설명하세요.",
+      "notes": {
+        "briefHtml": "<h3>회고</h3><p>기능 목록보다 배운 방법을 설명하세요.</p>",
+        "summary": "예시·직접 해보기·완료 기준 펼치기",
+        "bodyHtml": "<p>AI가 자동으로 해결했다는 설명 대신, 계획을 조정한 이유와 실제 결과를 판단한 근거를 남깁니다. 오류가 없었다면 어떤 조건에서 확인했는지 설명합니다.</p>"
+      },
+      "demoLinks": [
+        {
+          "label": "회고 작성하기",
+          "path": "day/51/demo/?step=reflect"
+        }
+      ]
+    },
+    {
+      "id": "D51-L20",
+      "label": "이후 프로젝트",
+      "role": "task",
+      "className": "",
+      "titleHtml": "이번 연습을 바탕으로<br>서비스의 범위를 다시 설계합니다.",
+      "blocks": [
+        {
+          "type": "steps",
+          "items": [
+            {
+              "labelHtml": "이어갈 것",
+              "bodyHtml": "브랜드 약속·기획 근거·구현 경험"
+            },
+            {
+              "labelHtml": "검토할 것",
+              "bodyHtml": "사용자 흐름·기술·운영 조건"
+            },
+            {
+              "labelHtml": "결정할 것",
+              "bodyHtml": "실제 연결 범위와 우선순위"
+            }
+          ]
+        }
+      ],
+      "actionLabel": "직접 확인",
+      "actionHtml": "Part 3-3의 기획으로 돌아가 다음 질문을 정리하세요.",
+      "notes": {
+        "briefHtml": "<h3>이후 프로젝트</h3><p>Part 3-3의 기획으로 돌아가 다음 질문을 정리하세요.</p>",
+        "summary": "예시·직접 해보기·완료 기준 펼치기",
+        "bodyHtml": "<p>이번 챕터의 예시 기능은 전체 서비스의 구현 가능성을 증명하지 않습니다. 이후 프로젝트에서 실제 데이터·연동·운영 제약을 검토하고 필요한 범위를 구체화합니다.</p>"
+      }
+    }
+  ]
+}
