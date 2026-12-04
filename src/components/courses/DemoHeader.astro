@@ -1,10 +1,12 @@
 ---
 import '../../styles/courses/demo-lab.css';
+import CourseDropdowns from './CourseDropdowns.astro';
 const { day, title, description, advanced = false, chapterSlug = 'oz-ai-bx-3-web-foundations' } = Astro.props;
 const lessons = Object.entries(import.meta.glob('../../content/courses/*/day*.json', { eager: true, import: 'default' })).filter(([path]) => path.includes(`/${chapterSlug}/`)).map(([,lesson]) => lesson) as { day: number; title: string }[];
 const lessonTitle = lessons.find(lesson => lesson.day === Number(day))?.title ?? title;
 const base = `${import.meta.env.BASE_URL}courses/${chapterSlug}/day/`;
 ---
+<CourseDropdowns />
 <header class="demo-header">
   <nav class="demo-parts" aria-label="시연 파트 선택">
     <a href={`${import.meta.env.BASE_URL}courses/oz-ai-bx-3-web-foundations/day/42/demo/`} aria-current={chapterSlug === 'oz-ai-bx-3-web-foundations' ? 'true' : undefined}>Part 4-1 · 웹 기초</a>
@@ -32,4 +34,18 @@ const base = `${import.meta.env.BASE_URL}courses/${chapterSlug}/day/`;
 
 <script>
   import '../../scripts/courses/demo-return.js';
+  document.querySelectorAll<HTMLDetailsElement>('.demo-day-menu').forEach((menu) => {
+    document.addEventListener('click', (event) => {
+      if (event.target instanceof Node && !menu.contains(event.target)) menu.open = false;
+    });
+    menu.addEventListener('keydown', (event) => {
+      if (event.key === 'Escape' && menu.open) {
+        menu.open = false;
+        menu.querySelector('summary')?.focus();
+      }
+    });
+    menu.addEventListener('focusout', (event) => {
+      if (event.relatedTarget instanceof Node && !menu.contains(event.relatedTarget)) menu.open = false;
+    });
+  });
 </script>
