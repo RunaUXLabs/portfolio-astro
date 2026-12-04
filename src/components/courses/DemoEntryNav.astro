@@ -1,0 +1,12 @@
+---
+import { demoEntries } from '../../data/courses/oz-ai-bx-3-ai-web-development/demo-entries';
+interface Props { day: 47 | 48 | 49 }
+const { day } = Astro.props;
+---
+<section class="demo-entry" aria-label="공통 시연 단계">
+<label for="demo-entry-select">{day}일차 공통 시연 · 학습 단계</label>
+<select id="demo-entry-select">{demoEntries[day].map(([key,label])=><option value={key}>{label}</option>)}</select>
+<p id="demo-entry-status" role="status"></p>
+<details class="demo-support"><summary>단계 이동과 입력 보관 안내</summary><p>{day === 48 ? '동작 단계 선택 시 연습용 시작 상태로 바뀝니다. 직접 수행한 결과는 아닙니다. 작성 중인 요청은 유지됩니다.' : '같은 시연의 다른 단계로 이동합니다. 작성 중인 요청은 유지됩니다.'} 앞서 연 탭에서는 위 단계 선택으로 이어가세요. 새 탭은 별도로 시작하며, 새로고침하면 입력이 초기화됩니다.</p></details>
+</section>
+<style>.demo-entry{margin-bottom:24px;padding:20px;border:1px solid #465366}.demo-entry label{margin-right:12px}.demo-entry select{max-width:100%;margin:8px 0}.demo-entry p{font-size:14px;line-height:1.8;margin:8px 0}#demo-entry-status{color:#a6ceff}</style>

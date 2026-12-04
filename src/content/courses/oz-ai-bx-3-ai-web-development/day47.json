@@ -160,8 +160,8 @@
       },
       "demoLinks": [
         {
-          "label": "첫 요청과 결과 비교 시연",
-          "path": "day/47/demo/"
+          "label": "목록 예제 살펴보기",
+          "path": "day/47/demo/?entry=overview"
         }
       ]
     },
@@ -265,8 +265,8 @@
       },
       "demoLinks": [
         {
-          "label": "첫 요청과 결과 비교 시연",
-          "path": "day/47/demo/"
+          "label": "첫 요청 작성하기",
+          "path": "day/47/demo/?entry=request"
         }
       ]
     },
@@ -304,8 +304,8 @@
       },
       "demoLinks": [
         {
-          "label": "첫 요청과 결과 비교 시연",
-          "path": "day/47/demo/"
+          "label": "맛길 요청 예시 보기",
+          "path": "day/47/demo/?entry=example"
         }
       ]
     },
@@ -409,8 +409,8 @@
       },
       "demoLinks": [
         {
-          "label": "첫 요청과 결과 비교 시연",
-          "path": "day/47/demo/"
+          "label": "첫 결과의 차이 찾기",
+          "path": "day/47/demo/?entry=compare"
         }
       ]
     },
@@ -448,8 +448,8 @@
       },
       "demoLinks": [
         {
-          "label": "첫 요청과 결과 비교 시연",
-          "path": "day/47/demo/"
+          "label": "배치 수정 요청 살펴보기",
+          "path": "day/47/demo/?entry=revise"
         }
       ]
     },
@@ -487,8 +487,8 @@
       },
       "demoLinks": [
         {
-          "label": "첫 요청과 결과 비교 시연",
-          "path": "day/47/demo/"
+          "label": "수정 결과 비교하기",
+          "path": "day/47/demo/?entry=verify"
         }
       ]
     },

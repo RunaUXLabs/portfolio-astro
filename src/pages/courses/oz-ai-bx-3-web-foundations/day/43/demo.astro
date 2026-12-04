@@ -12,20 +12,20 @@ const base = `${import.meta.env.BASE_URL}courses/oz-ai-bx-3-web-foundations/`;
   <DemoHeader day={43} title="CSS 레이아웃 시연 · 기초" description="한 번에 하나의 값을 바꾸고 결과를 예상해 보세요. 42일차의 HTML 구조를 그대로 사용합니다."/>
   <main>
     <form aria-label="배치 규칙 조절" onsubmit="return false">
-      <label>카드 padding <select id="padding"><option>12</option><option selected>24</option><option>32</option><option>48</option></select> px</label>
-      <label>목록 gap <select id="gap"><option>0</option><option>12</option><option selected>24</option><option>48</option></select> px</label>
-      <label>목록 flex-direction <select id="direction"><option value="row">row · 가로</option><option value="column">column · 세로</option></select></label>
+      <label>카드 안쪽 여백 (padding) <select id="padding"><option>12</option><option selected>24</option><option>32</option><option>48</option></select> px</label>
+      <label>카드 사이 간격 (gap) <select id="gap"><option>0</option><option>12</option><option selected>24</option><option>48</option></select> px</label>
+      <label>배치 방향 (flex-direction) <select id="direction"><option value="row">row · 가로</option><option value="column">column · 세로</option></select></label>
       <label><input type="checkbox" id="long-title"/> 긴 제목 넣기</label>
       <button type="reset">기준값으로 복구</button>
     </form>
     <p id="readout" role="status" aria-live="polite"></p>
     <div class="workspace">
       <section><h2>브라우저 결과</h2><p>연한 파란 영역은 목록, 흰색 영역은 카드입니다.</p><iframe title="CSS 적용 결과" id="preview" sandbox="allow-same-origin"></iframe></section>
-      <section><h2>style.css</h2><p>조절값이 아래 코드에도 반영됩니다.</p><button type="button" id="copy-css">CSS 복사</button><pre><code id="css"></code></pre></section>
+      <section><h2>바뀐 CSS 확인</h2><details class="demo-support"><summary>코드 보기·복사</summary><p>조절값이 아래 코드에도 반영됩니다.</p><button type="button" id="copy-css">CSS 복사</button><pre><code id="css"></code></pre></details></section>
     </div>
     <details><summary>index.html 원문 · CSS 연결 포함</summary><p>아래 코드를 index.html로, 위 코드를 같은 폴더의 style.css로 저장하세요. 브라우저 시연은 CSS를 문서에 직접 넣어 보여 줍니다.</p><button type="button" id="copy-html">HTML 복사</button><pre><code id="html"></code></pre></details>
     <p id="copy-status" role="status"></p>
-    <section class="questions"><h2>화면을 보며 설명하기</h2><ol><li>padding을 24에서 48로 바꾸면 카드의 어느 공간이 달라지나요?</li><li>padding을 복구하고 gap만 0으로 바꾸면 무엇이 붙나요?</li><li>column으로 바꾸면 두 카드의 위치는 어떻게 달라지나요?</li><li>긴 제목을 넣어도 내용이 보이나요? 높이를 고정하면 어떤 문제가 생길까요?</li></ol><p>실습 후에는 개발자 도구에서 확인한 값을 VS Code 파일에 직접 저장하세요.</p></section>
+    <details class="questions demo-support"><summary>실습 후 질문과 기록 보기</summary><ol><li>padding을 24에서 48로 바꾸면 카드의 어느 공간이 달라지나요?</li><li>padding을 복구하고 gap만 0으로 바꾸면 무엇이 붙나요?</li><li>column으로 바꾸면 두 카드의 위치는 어떻게 달라지나요?</li><li>긴 제목을 넣어도 내용이 보이나요? 높이를 고정하면 어떤 문제가 생길까요?</li></ol><p>실습 후에는 개발자 도구에서 확인한 값을 VS Code 파일에 직접 저장하세요.</p></details>
   </main>
 </body>
 </html>

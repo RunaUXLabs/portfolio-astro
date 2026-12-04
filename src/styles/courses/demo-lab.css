@@ -50,3 +50,16 @@ body.demo-lab.demo-lab .demo-header .demo-parts a{font-size:14px;font-weight:600
 body.demo-lab.demo-lab .demo-header .demo-parts a[aria-current=true]{background:#2a3545;color:#a6ceff}
 body.demo-lab.demo-lab .demo-header nav a:hover{background:#252d38;color:#e7edf5}
 @media(max-width:600px){body.demo-lab.demo-lab .demo-header .demo-parts a{font-size:12px}}
+
+/* Secondary material stays available without competing with the exercise. */
+body.demo-lab.demo-lab .demo-header .demo-day-menu{margin:0 0 0 auto;padding:0;border:0;background:transparent;max-width:100%}
+body.demo-lab.demo-lab .demo-day-menu>summary{padding:10px 12px;cursor:pointer;color:#b8d7ff;min-height:44px}
+body.demo-lab.demo-lab .demo-day-menu nav{margin:8px 0 0}
+body.demo-lab.demo-lab .demo-support{padding:16px 20px;margin-top:20px}
+body.demo-lab.demo-lab .demo-support>summary{cursor:pointer;font-weight:600;min-height:28px}
+body.demo-lab.demo-lab .demo-support[open]>summary{margin-bottom:16px}
+body.demo-lab.demo-lab .demo-support p{font-size:14px;line-height:1.8}
+body.demo-lab.demo-lab .demo-header{gap:12px;padding-top:14px;padding-bottom:14px}
+body.demo-lab.demo-lab .demo-header .demo-parts{padding-bottom:8px}
+body.demo-lab.demo-lab .demo-intro{padding-top:10px;padding-bottom:10px}
+@media(max-width:600px){body.demo-lab.demo-lab .demo-header .demo-day-menu{margin-left:0;width:100%}}

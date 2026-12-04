@@ -127,8 +127,8 @@
       },
       "demoLinks": [
         {
-          "label": "브랜드의 의도와 화면 변화 시연",
-          "path": "day/49/demo/"
+          "label": "사진과 자료 역할 살펴보기",
+          "path": "day/49/demo/?entry=photo"
         }
       ]
     },
@@ -199,8 +199,8 @@
       },
       "demoLinks": [
         {
-          "label": "브랜드의 의도와 화면 변화 시연",
-          "path": "day/49/demo/"
+          "label": "브랜드 적용 요청 보기",
+          "path": "day/49/demo/?entry=request"
         }
       ]
     },
@@ -230,18 +230,12 @@
         }
       ],
       "actionLabel": "직접 확인",
-      "actionHtml": "같은 역할인데 값이 다른 곳을 찾아보세요.",
+      "actionHtml": "앞서 연 시연 탭에서 같은 역할의 버튼과 반복 요소를 비교하세요.",
       "notes": {
         "briefHtml": "<h3>공통 값 이해</h3><p>같은 역할인데 값이 다른 곳을 찾아보세요.</p>",
         "summary": "예시·직접 해보기·완료 기준 펼치기",
-        "bodyHtml": "<p>CSS 변수는 이름으로 값을 참조하는 방법입니다. 예: --brand-primary를 정의하고 버튼에서 var(--brand-primary)를 사용합니다. 변수를 만들기만 하고 요소에서 참조하지 않으면 화면은 바뀌지 않습니다. 모든 수치를 변수로 바꾸는 것이 목표는 아닙니다. 기존 프로젝트의 공통 스타일 구조를 사용하세요.</p><p>참고: <a href=\"https://developer.mozilla.org/en-US/docs/Web/CSS/Guides/Cascading_variables/Using_custom_properties\" target=\"_blank\" rel=\"noopener\">MDN · CSS 사용자 지정 속성</a></p><p>시연에서는 공통 스타일의 구현 소스 대신 같은 역할의 버튼과 반복 요소가 일관되게 보이는지 살펴봅니다. 구체적인 값과 파일 구조는 프로젝트에 맞게 선택합니다.</p>"
-      },
-      "demoLinks": [
-        {
-          "label": "브랜드의 의도와 화면 변화 시연",
-          "path": "day/49/demo/"
-        }
-      ]
+        "bodyHtml": "<p>CSS 변수는 이름으로 값을 참조하는 방법입니다. 예: --brand-primary를 정의하고 버튼에서 var(--brand-primary)를 사용합니다. 변수를 만들기만 하고 요소에서 참조하지 않으면 화면은 바뀌지 않습니다. 모든 수치를 변수로 바꾸는 것이 목표는 아닙니다. 기존 프로젝트의 공통 스타일 구조를 사용하세요.</p><p>참고: <a href=\"https://developer.mozilla.org/en-US/docs/Web/CSS/Guides/Cascading_variables/Using_custom_properties\" target=\"_blank\" rel=\"noopener\">MDN · CSS 사용자 지정 속성</a></p><p>시연에서는 공통 스타일의 구현 소스 대신 같은 역할의 버튼과 반복 요소가 일관되게 보이는지 살펴봅니다. 구체적인 값과 파일 구조는 프로젝트에 맞게 선택합니다.</p><p>앞서 연 시연 탭에서 같은 역할의 버튼과 반복 요소를 비교하세요.</p>"
+      }
     },
     {
       "id": "D49-L07",
@@ -277,8 +271,8 @@
       },
       "demoLinks": [
         {
-          "label": "브랜드의 의도와 화면 변화 시연",
-          "path": "day/49/demo/"
+          "label": "정보 위계 살펴보기",
+          "path": "day/49/demo/?entry=hierarchy"
         }
       ]
     },
@@ -316,8 +310,8 @@
       },
       "demoLinks": [
         {
-          "label": "브랜드의 의도와 화면 변화 시연",
-          "path": "day/49/demo/"
+          "label": "저장 피드백 확인하기",
+          "path": "day/49/demo/?entry=feedback"
         }
       ]
     },
@@ -355,8 +349,8 @@
       },
       "demoLinks": [
         {
-          "label": "브랜드의 의도와 화면 변화 시연",
-          "path": "day/49/demo/"
+          "label": "선택과 빈 결과 안내 보기",
+          "path": "day/49/demo/?entry=selection"
         }
       ]
     },
@@ -386,18 +380,12 @@
         }
       ],
       "actionLabel": "직접 확인",
-      "actionHtml": "파일을 넣은 뒤 실제 크기에서 읽어 보세요.",
+      "actionHtml": "앞서 연 시연 탭의 ‘사진과 자료’ 단계에서 이어서 확인하세요.",
       "notes": {
         "briefHtml": "<h3>이미지와 글꼴</h3><p>파일을 넣은 뒤 실제 크기에서 읽어 보세요.</p>",
         "summary": "예시·직접 해보기·완료 기준 펼치기",
-        "bodyHtml": "<p>의미를 전달하는 이미지는 그 맥락에 필요한 설명을 제공합니다. 주변 글과 중복되는 장식 이미지는 빈 alt를 사용할 수 있습니다. 로고가 링크라면 링크 목적도 이해할 수 있어야 합니다. 글꼴은 원본 배포처의 사용 조건을 확인하고, 로딩되지 않을 때의 대체 글꼴에서도 내용이 읽히는지 봅니다. 필요한 자산만 적용하며 새 이미지·웹폰트 추가는 필수가 아닙니다.</p><p>참고: <a href=\"https://www.w3.org/WAI/tutorials/images/\" target=\"_blank\" rel=\"noopener\">W3C WAI · 이미지의 역할과 대체텍스트</a></p><p>시연의 음식 사진은 분위기와 배치 비교용입니다. 실제 레시피의 조리 결과와 구분해 안내합니다. 운영 서비스에서는 메뉴 내용과 일치하는 사진으로 교체해야 합니다.</p>"
-      },
-      "demoLinks": [
-        {
-          "label": "브랜드의 의도와 화면 변화 시연",
-          "path": "day/49/demo/"
-        }
-      ]
+        "bodyHtml": "<p>의미를 전달하는 이미지는 그 맥락에 필요한 설명을 제공합니다. 주변 글과 중복되는 장식 이미지는 빈 alt를 사용할 수 있습니다. 로고가 링크라면 링크 목적도 이해할 수 있어야 합니다. 글꼴은 원본 배포처의 사용 조건을 확인하고, 로딩되지 않을 때의 대체 글꼴에서도 내용이 읽히는지 봅니다. 필요한 자산만 적용하며 새 이미지·웹폰트 추가는 필수가 아닙니다.</p><p>참고: <a href=\"https://www.w3.org/WAI/tutorials/images/\" target=\"_blank\" rel=\"noopener\">W3C WAI · 이미지의 역할과 대체텍스트</a></p><p>시연의 음식 사진은 분위기와 배치 비교용입니다. 실제 레시피의 조리 결과와 구분해 안내합니다. 운영 서비스에서는 메뉴 내용과 일치하는 사진으로 교체해야 합니다.</p><p>앞서 연 시연 탭의 ‘사진과 자료’ 단계에서 이어서 확인하세요.</p>"
+      }
     },
     {
       "id": "D49-L11",
@@ -433,8 +421,8 @@
       },
       "demoLinks": [
         {
-          "label": "브랜드의 의도와 화면 변화 시연",
-          "path": "day/49/demo/"
+          "label": "좁은 화면 확인하기",
+          "path": "day/49/demo/?entry=responsive"
         }
       ]
     },
@@ -472,8 +460,8 @@
       },
       "demoLinks": [
         {
-          "label": "브랜드의 의도와 화면 변화 시연",
-          "path": "day/49/demo/"
+          "label": "브랜드 적용 전후 비교하기",
+          "path": "day/49/demo/?entry=compare"
         }
       ]
     },
@@ -544,8 +532,8 @@
       },
       "demoLinks": [
         {
-          "label": "브랜드의 의도와 화면 변화 시연",
-          "path": "day/49/demo/"
+          "label": "브랜드 적용 후 동작 확인하기",
+          "path": "day/49/demo/?entry=feedback"
         }
       ]
     },

@@ -1,4 +1,5 @@
 ---
+import DemoEntryNav from '../../../../../components/courses/DemoEntryNav.astro';
 import CourseFavicon from '../../../../../components/courses/CourseFavicon.astro';
 import DemoHeader from '../../../../../components/courses/DemoHeader.astro';
 ---
@@ -6,7 +7,7 @@ import DemoHeader from '../../../../../components/courses/DemoHeader.astro';
 <html lang="ko"><head><CourseFavicon /><meta charset="utf-8"/><meta name="viewport" content="width=device-width,initial-scale=1"/><title>DAY 48 · 행동·상태·화면 연결 시연</title></head>
 <body class="demo-lab day48">
 <DemoHeader day={48} chapterSlug="oz-ai-bx-3-ai-web-development" title="행동·상태·화면 연결 시연" description="강사 예제의 실제 동작을 살펴보고, 같은 확인 방법을 본인이 선택한 프로젝트에 적용하세요."/>
-<main>
+<main><DemoEntryNav day={48} />
 <p class="tip">수업용으로 준비한 기능 예시입니다. AI를 호출하지 않습니다. 후보는 이 탭의 시연 안에서만 유지되며 새로고침하거나 다른 페이지로 이동하면 사라집니다. 실제 예약·주문·서버 저장은 하지 않습니다.</p>
 <div class="controls"><button id="reset-demo">시연 처음부터 · 조건과 후보 초기화</button><span>초기화는 수업용 확인 도구입니다. 학생 서비스의 필수 기능이 아닙니다.</span></div>
 <div class="workspace">
@@ -24,13 +25,14 @@ import DemoHeader from '../../../../../components/courses/DemoHeader.astro';
 <p id="service-status" class="service-status" role="status" aria-live="polite"></p>
 <footer>고정 가상 데이터입니다. 실제 조리 시간이나 영양 정보를 검증한 자료가 아닙니다.</footer>
 </div></section>
-<section class="inspector" aria-labelledby="inspect-title"><h2 id="inspect-title">행동 → 상태 → 화면</h2><p>아래는 수업용 관찰 도구입니다. 실제 서비스에 넣을 필수 UI가 아닙니다.</p><h3>방금 한 행동</h3><p id="last-action">시연 시작</p><h3>화면이 기억하는 값</h3><dl><dt>현재 화면</dt><dd id="state-screen">S01 메뉴 찾기</dd><dt>시간 조건</dt><dd id="state-filter">전체</dd><dt>후보 수</dt><dd id="state-count">0개</dd><dt>후보 ID</dt><dd id="state-ids">없음</dd></dl><h3>지금 비교할 것</h3><p id="observe"></p><h3>동작 확인 순서</h3><ol><li>20분 이내 → 두부 상세 → 저장 → 후보 목록</li><li>같은 상세 재진입 → 저장 버튼 비활성·후보 1개</li><li>후보 삭제 → 0개·메뉴 찾기 안내</li><li>5분 이내 → 빈 결과 → 전체 메뉴 보기</li><li>Tab·Enter로 상세 진입과 복귀</li></ol><p>선택한 프로젝트에 없는 기능은 추가하지 않아도 됩니다. 해당 서비스의 행동과 결과로 바꿔 확인하세요.</p></section>
+<section class="inspector" aria-labelledby="inspect-title"><h2 id="inspect-title">행동 → 상태 → 화면</h2><p>아래는 수업용 관찰 도구입니다. 실제 서비스에 넣을 필수 UI가 아닙니다.</p><h3>방금 한 행동</h3><p id="last-action">시연 시작</p><h3>화면이 기억하는 값</h3><dl><dt>현재 화면</dt><dd id="state-screen">S01 메뉴 찾기</dd><dt>시간 조건</dt><dd id="state-filter">전체</dd><dt>후보 수</dt><dd id="state-count">0개</dd><dt>후보 ID</dt><dd id="state-ids">없음</dd></dl><h3>지금 비교할 것</h3><p id="observe"></p><details class="demo-support"><summary>전체 동작 확인 순서</summary><ol><li>20분 이내 → 두부 상세 → 저장 → 후보 목록</li><li>같은 상세 재진입 → 저장 버튼 비활성·후보 1개</li><li>후보 삭제 → 0개·메뉴 찾기 안내</li><li>5분 이내 → 빈 결과 → 전체 메뉴 보기</li><li>Tab·Enter로 상세 진입과 복귀</li></ol><p>선택한 프로젝트에 없는 기능은 추가하지 않아도 됩니다. 해당 서비스의 행동과 결과로 바꿔 확인하세요.</p></details></section>
 </div>
-<section class="request-section"><h2>내 프로젝트의 동작 요청으로 바꾸기</h2><p>강사 예시를 참고해 화면·조건·행동·결과를 바꾸세요. 입력은 이 화면에서만 사용되며 새로고침하면 초기화됩니다.</p><label for="request-kind">강사 요청 예시</label><select id="request-kind"><option value="filter">조건 선택과 빈 결과</option><option value="save">저장과 중복 방지</option><option value="back">상세에서 목록 복귀</option></select><button id="load-request">선택 예시 불러오기</button><label class="request-label" for="request-text">AI 개발 도구에 전달할 요청</label><textarea id="request-text" rows="9"></textarea><button id="copy-request">작성한 요청 복사</button><p id="copy-status" role="status" aria-live="polite"></p></section>
-<section class="questions"><h2>직접 실행한 결과 기록하기</h2><p>시작 화면·상태 / 행동 순서 / 기대 결과 / 실제 결과 / 판정 / 수정·재확인</p><p>시연을 관찰한 기록과 본인 프로젝트에서 확인한 기록을 구분하세요. AI의 완료 답변만으로 통과라고 적지 않습니다.</p></section>
-<section aria-label="이번 챕터의 실습 범위"><h2>서비스 전체보다 구현 방법을 연습합니다.</h2><p>기존 기획의 일부를 구현하거나, 기능을 단순화하거나, 맛길 예제로 연습하세요. 실제 AI·결제·외부 연동 대신 예시 데이터를 사용해도 됩니다. 전체 서비스의 범위와 구현 가능성은 이후 프로젝트에서 구체적으로 검토합니다.</p><p>실제 연결된 기능·예시 데이터로 동작하는 부분·미구현 항목을 구분해 기록하세요.</p></section>
+<details class="request-section demo-support"><summary>내 프로젝트의 요청 작성·복사</summary><h2>내 프로젝트의 동작 요청으로 바꾸기</h2><p>강사 예시를 참고해 화면·조건·행동·결과를 바꾸세요. 입력은 이 화면에서만 사용되며 새로고침하면 초기화됩니다.</p><label for="request-kind">강사 요청 예시</label><select id="request-kind"><option value="filter">조건 선택과 빈 결과</option><option value="save">저장과 중복 방지</option><option value="back">상세에서 목록 복귀</option></select><button id="load-request">선택 예시 불러오기</button><label class="request-label" for="request-text">AI 개발 도구에 전달할 요청</label><textarea id="request-text" rows="9"></textarea><button id="copy-request">작성한 요청 복사</button><p id="copy-status" role="status" aria-live="polite"></p></details>
+<details class="questions demo-support"><summary>실습 후 질문과 기록 보기</summary><p>시작 화면·상태 / 행동 순서 / 기대 결과 / 실제 결과 / 판정 / 수정·재확인</p><p>시연을 관찰한 기록과 본인 프로젝트에서 확인한 기록을 구분하세요. AI의 완료 답변만으로 통과라고 적지 않습니다.</p></details>
+<details class="demo-support"><summary>내 과제에 적용할 범위</summary><p>기존 기획의 일부를 구현하거나, 기능을 단순화하거나, 맛길 예제로 연습하세요. 실제 AI·결제·외부 연동 대신 예시 데이터를 사용해도 됩니다. 전체 서비스의 범위와 구현 가능성은 이후 프로젝트에서 구체적으로 검토합니다.</p><p>실제 연결된 기능·예시 데이터로 동작하는 부분·미구현 항목을 구분해 기록하세요.</p></details>
 </main>
 <script>
+import { initDemoEntry } from '../../../../../scripts/courses/demo-entry';
 import { menus as sourceMenus } from '../../../../../data/courses/oz-ai-bx-3-ai-web-development/day47-demo';
 const ids=['vegetable','tofu','soup'];
 const menus=sourceMenus.map((m,i)=>({...m,id:ids[i]}));
@@ -72,6 +74,7 @@ el('load-request').onclick=()=>{request.value=requests[(el('request-kind') as HT
 request.oninput=()=>el('copy-status').textContent='';
 el('copy-request').onclick=async()=>{if(!request.value.trim()){el('copy-status').textContent='요청 내용을 먼저 작성하세요.';return;}try{await navigator.clipboard.writeText(request.value);el('copy-status').textContent='작성한 요청을 복사했습니다.';}catch{el('copy-status').textContent='복사가 차단됐습니다. 입력 칸의 내용을 직접 선택해 복사하세요.';}};
 renderList();renderSaved();updateSaved();inspect('시연 시작 · 전체 메뉴와 후보 0개');
+initDemoEntry(48,key=>{if(key==='request')return;limit=key==='empty'?'5':(['detail','save','duplicate'].includes(key)?'20':'all');saved.clear();selected='tofu';origin='list';if(['duplicate','delete'].includes(key))saved.add('tofu');show(key==='delete'?'saved':['detail','save','duplicate'].includes(key)?'detail':'list','학습 단계 시작 상태 준비 · 직접 실행 전');});
 </script>
 <style is:global>
 body.demo-lab.day48 .tip{padding:16px 20px;line-height:1.8}body.demo-lab.day48 .controls{margin-bottom:24px}body.demo-lab.day48 .controls span{font-size:14px;color:#b4bfce}
