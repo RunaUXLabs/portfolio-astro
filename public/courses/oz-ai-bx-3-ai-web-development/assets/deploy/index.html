@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>맛길 배포 연습</title>
+  <style>
+    body { max-width: 36rem; margin: 10vh auto; padding: 1rem; background: #f6f3ec; color: #27382e; font: 1.1rem/1.7 system-ui; }
+    button { font: inherit; padding: .4rem 1rem; border: 1px solid #27382e; background: transparent; color: inherit; cursor: pointer; }
+    button[aria-pressed="true"] { background: #27382e; color: white; }
+    li { border-top: 1px solid #aaa; padding: 1rem 0; }
+    ul { list-style: none; padding: 0; }
+  </style>
+</head>
+<body>
+  <main>
+    <!-- 재배포할 때 아래 제목을 바꿔 보세요. -->
+    <h1>맛길 · 오늘의 저녁</h1>
+    <button aria-pressed="true" data-limit="60">전체</button>
+    <button aria-pressed="false" data-limit="20">20분 이내</button>
+    <p role="status">메뉴 3개</p>
+    <ul>
+      <li data-time="15">두부구이 · 15분</li>
+      <li data-time="20">버섯덮밥 · 20분</li>
+      <li data-time="35">채소 카레 · 35분</li>
+    </ul>
+  </main>
+  <script>
+    const buttons = document.querySelectorAll('button');
+    const menus = document.querySelectorAll('li');
+    for (const button of buttons) {
+      button.onclick = () => {
+        for (const item of buttons) item.setAttribute('aria-pressed', String(item === button));
+        for (const menu of menus) menu.hidden = Number(menu.dataset.time) > Number(button.dataset.limit);
+        document.querySelector('[role=status]').textContent = '메뉴 ' + document.querySelectorAll('li:not([hidden])').length + '개';
+      };
+    }
+  </script>
+</body>
+</html>

@@ -65,32 +65,32 @@
       "label": "실습 범위",
       "role": "core",
       "className": "",
-      "titleHtml": "내 기획의 일부 또는<br>강사 예제로 마무리합니다.",
+      "titleHtml": "친구에게 링크만 보낸다면<br>어디서부터 시작할까요?",
       "blocks": [
         {
           "type": "steps",
           "items": [
             {
-              "labelHtml": "선택",
-              "bodyHtml": "기존 기획 일부·기능 단순화·강사 예제"
+              "labelHtml": "목적",
+              "bodyHtml": "누가 어떤 문제를 해결하는가"
             },
             {
-              "labelHtml": "구분",
-              "bodyHtml": "실제 연결·예시 데이터·미구현"
+              "labelHtml": "시작",
+              "bodyHtml": "첫 화면에서 무엇을 누르는가"
             },
             {
-              "labelHtml": "이후",
-              "bodyHtml": "전체 서비스 설계는 프로젝트에서 구체화"
+              "labelHtml": "완료",
+              "bodyHtml": "어떤 결과가 보이면 되는가"
             }
           ]
         }
       ],
       "actionLabel": "직접 확인",
-      "actionHtml": "어려운 기능을 새로 추가할 필요는 없습니다.",
+      "actionHtml": "처음 보는 사람이 따라 할 한 문장을 적으세요.",
       "notes": {
-        "briefHtml": "<h3>실습 범위</h3><p>어려운 기능을 새로 추가할 필요는 없습니다.</p>",
+        "briefHtml": "<h3>실습 범위</h3><p>처음 보는 사람이 따라 할 한 문장을 적으세요.</p>",
         "summary": "예시·직접 해보기·완료 기준 펼치기",
-        "bodyHtml": "<p>Part 3-3의 가상 브랜드 전체를 구현할 필요는 없습니다. 예시 데이터로 화면과 동작을 연습해도 됩니다. 강사와 같은 주제·화면 수·기능 수를 요구하지 않습니다.</p>"
+        "bodyHtml": "<p>예시 문장 — 20분 이내를 선택해 두부 메뉴를 저장하고 후보 목록에서 확인하세요. 내 기획 일부나 단순화한 기능, 강사 예제 중 이번에 연습한 범위로 안내합니다.</p>"
       }
     },
     {
@@ -164,32 +164,32 @@
       "label": "공개 범위",
       "role": "core",
       "className": "",
-      "titleHtml": "공유할 파일과 내용을<br>먼저 확인합니다.",
+      "titleHtml": "이 폴더를 그대로<br>공개해도 될까요?",
       "blocks": [
         {
           "type": "steps",
           "items": [
             {
-              "labelHtml": "파일",
-              "bodyHtml": "웹에 필요한 결과물만 선택"
+              "labelHtml": "포함",
+              "bodyHtml": "index.html과 연결된 CSS·JS·이미지"
             },
             {
-              "labelHtml": "내용",
-              "bodyHtml": "개인정보·비밀키·불필요한 원본 점검"
+              "labelHtml": "제외",
+              "bodyHtml": ".env 파일·비밀 키·개인정보·백업"
             },
             {
-              "labelHtml": "표시",
-              "bodyHtml": "가상 서비스·예시 기능·저장 범위"
+              "labelHtml": "점검",
+              "bodyHtml": "공개할 폴더만 따로 열어 실행"
             }
           ]
         }
       ],
       "actionLabel": "직접 확인",
-      "actionHtml": "공개해도 되는 자료인지 직접 확인하세요.",
+      "actionHtml": "HTML과 JS 안에 직접 적은 키도 확인하세요.",
       "notes": {
-        "briefHtml": "<h3>공개 범위</h3><p>공개해도 되는 자료인지 직접 확인하세요.</p>",
+        "briefHtml": "<h3>공개 범위</h3><p>HTML과 JS 안에 직접 적은 키도 확인하세요.</p>",
         "summary": "예시·직접 해보기·완료 기준 펼치기",
-        "bodyHtml": "<p>브라우저로 보내는 코드에 비밀 API 키를 넣지 않습니다. 실제 연동이 없다면 키를 새로 발급받을 필요도 없습니다. 이미지와 문구의 사용 조건을 확인하고 수업용 자료를 실제 서비스 증거처럼 소개하지 않습니다.</p>"
+        "bodyHtml": "<p>사진과 글꼴의 공개 사용 범위를 확인하세요. 브라우저로 전달되는 파일은 누구나 읽을 수 있습니다. 서버 비밀 키가 필요하면 공개 파일에서 제거하고 서버 환경을 준비하거나 해당 기능을 예시로 제한하세요.</p>"
       },
       "demoLinks": [
         {
@@ -269,32 +269,32 @@
       "label": "정적 배포 시연",
       "role": "core",
       "className": "",
-      "titleHtml": "준비한 결과 폴더로<br>배포 과정을 따라갑니다.",
+      "titleHtml": "정적 웹 폴더를 올리고<br>공유 주소를 확인합니다.",
       "blocks": [
         {
           "type": "steps",
           "items": [
             {
               "labelHtml": "준비",
-              "bodyHtml": "시작 HTML과 참조 파일 확인"
+              "bodyHtml": "폴더를 열면 바로 index.html이 보이게 구성"
             },
             {
               "labelHtml": "업로드",
-              "bodyHtml": "호스팅의 수동 배포 메뉴 사용"
+              "bodyHtml": "Netlify Drop에 결과 폴더 끌어놓기"
             },
             {
-              "labelHtml": "주소",
-              "bodyHtml": "완료 상태와 발급 URL 기록"
+              "labelHtml": "확인",
+              "bodyHtml": "발급된 주소를 새 창에서 열고 직접 실행"
             }
           ]
         }
       ],
       "actionLabel": "직접 확인",
-      "actionHtml": "배포 화면의 완료 안내 다음에 실제 주소를 여세요.",
+      "actionHtml": "시연 ②에서 연습 파일이나 내 정적 결과물을 선택하세요.",
       "notes": {
-        "briefHtml": "<h3>정적 배포 시연</h3><p>배포 화면의 완료 안내 다음에 실제 주소를 여세요.</p>",
+        "briefHtml": "<h3>정적 배포 시연</h3><p>시연 ②에서 연습 파일이나 내 정적 결과물을 선택하세요.</p>",
         "summary": "예시·직접 해보기·완료 기준 펼치기",
-        "bodyHtml": "<p>강사 예: Netlify의 수동 배포에 준비된 정적 결과 폴더를 올리고 발급 주소를 확인합니다. 빌드가 필요한 프로젝트는 자신의 빌드 명령과 출력 폴더를 먼저 확인합니다. 계정·서비스 UI는 수업 시점에 다시 확인하세요.</p><p>공식 안내: <a href=\"https://docs.netlify.com/deploy/create-deploys/\" target=\"_blank\" rel=\"noopener\">Netlify 배포 생성 안내</a>. 2026-12-03 확인. 수업에서는 준비된 정적 출력 폴더를 사용하는 경로로 설명합니다.</p>"
+        "bodyHtml": "<p>계정에 로그인하고 공개 가능한 자료만 올리세요. 빌드가 필요하면 먼저 빌드한 결과를 사용합니다. 서버가 필요한 앱은 해당 실행 환경을 지원하는 배포 절차를 따릅니다. <a href=\"https://docs.netlify.com/deploy/create-deploys/\" target=\"_blank\" rel=\"noopener\">Netlify 공식 안내</a></p>"
       },
       "demoLinks": [
         {
@@ -308,32 +308,32 @@
       "label": "배포 실패",
       "role": "core",
       "className": "",
-      "titleHtml": "오류가 난 단계를<br>먼저 구분합니다.",
+      "titleHtml": "첫 화면이 안 열리나요?<br>사진만 안 보이나요?",
       "blocks": [
         {
           "type": "steps",
           "items": [
             {
-              "labelHtml": "빌드",
-              "bodyHtml": "오류 문구·명령·환경 확인"
+              "labelHtml": "첫 화면 404",
+              "bodyHtml": "배포 폴더 바로 아래에 index.html이 있는지 확인"
             },
             {
-              "labelHtml": "업로드",
-              "bodyHtml": "결과 폴더·계정·배포 상태 확인"
+              "labelHtml": "이미지 404",
+              "bodyHtml": "Network에서 요청 경로와 파일명 대소문자 비교"
             },
             {
-              "labelHtml": "화면",
-              "bodyHtml": "경로·리소스·실제 주소 확인"
+              "labelHtml": "이전 화면",
+              "bodyHtml": "배포한 버전과 지금 연 주소 대조"
             }
           ]
         }
       ],
       "actionLabel": "직접 확인",
-      "actionHtml": "관찰한 오류와 실행 순서로 수정 요청을 작성하세요.",
+      "actionHtml": "어떤 주소에서 어떤 파일을 찾지 못했는지 적으세요.",
       "notes": {
-        "briefHtml": "<h3>배포 실패</h3><p>관찰한 오류와 실행 순서로 수정 요청을 작성하세요.</p>",
+        "briefHtml": "<h3>배포 실패</h3><p>어떤 주소에서 어떤 파일을 찾지 못했는지 적으세요.</p>",
         "summary": "예시·직접 해보기·완료 기준 펼치기",
-        "bodyHtml": "<p>AI에게 전체를 다시 만들라고 요청하기 전에 오류가 발생한 단계를 알려 줍니다. 실제 키나 비밀번호를 요청문에 붙이지 않습니다. 수정 후 같은 단계부터 다시 실행합니다.</p>"
+        "bodyHtml": "<p>예를 들어 HTML은 images/Menu.jpg를 요청하지만 실제 파일은 images/menu.jpg라면 이름을 일치시킵니다. F12 → Network를 열고 새로고침한 뒤 실패한 요청을 확인하세요. 수정 후 같은 프로젝트에 다시 배포합니다.</p>"
       }
     },
     {
@@ -380,32 +380,32 @@
       "label": "버전 확인",
       "role": "core",
       "className": "",
-      "titleHtml": "수정한 결과가<br>공유 주소에 반영됐나요?",
+      "titleHtml": "같은 주소에서<br>수정한 버전을 확인합니다.",
       "blocks": [
         {
           "type": "steps",
           "items": [
             {
               "labelHtml": "수정",
-              "bodyHtml": "같은 원본에서 필요한 부분 변경"
+              "bodyHtml": "원본에서 바꾸고 필요하면 다시 빌드"
             },
             {
-              "labelHtml": "반영",
-              "bodyHtml": "필요한 빌드 후 수정 결과 재배포"
+              "labelHtml": "재배포",
+              "bodyHtml": "기존 프로젝트의 Deploys에 결과 폴더 업로드"
             },
             {
-              "labelHtml": "재확인",
-              "bodyHtml": "배포 버전·변경 내용·핵심 흐름"
+              "labelHtml": "검증",
+              "bodyHtml": "공유 주소에서 바뀐 문구와 핵심 동작 확인"
             }
           ]
         }
       ],
       "actionLabel": "직접 확인",
-      "actionHtml": "최종으로 확인한 주소와 버전을 함께 적으세요.",
+      "actionHtml": "바뀐 문구 하나를 기준으로 배포 전후를 구별하세요.",
       "notes": {
-        "briefHtml": "<h3>버전 확인</h3><p>최종으로 확인한 주소와 버전을 함께 적으세요.</p>",
+        "briefHtml": "<h3>버전 확인</h3><p>바뀐 문구 하나를 기준으로 배포 전후를 구별하세요.</p>",
         "summary": "예시·직접 해보기·완료 기준 펼치기",
-        "bodyHtml": "<p>수동 배포는 로컬 파일을 수정했다고 자동 반영되지 않습니다. 기존 사이트의 업데이트 경로를 사용하고, 새 사이트를 만들었다면 제출 주소도 갱신합니다. 이전 버전 복구는 호스팅 방식에 맞춰 준비합니다.</p>"
+        "bodyHtml": "<p>Netlify 수동 배포 예입니다. 연습 파일의 제목을 수정하고 기존 프로젝트에 다시 올려 보세요. Git 연동 프로젝트에서는 연결한 브랜치와 배포 완료 상태를 확인합니다.</p>"
       }
     },
     {
@@ -485,32 +485,32 @@
       "label": "배포 미완료",
       "role": "core",
       "className": "",
-      "titleHtml": "안 된 부분을 밝히고<br>재현 가능한 결과를 남깁니다.",
+      "titleHtml": "배포가 막혔다면<br>어디까지 확인했나요?",
       "blocks": [
         {
           "type": "steps",
           "items": [
             {
-              "labelHtml": "현재",
-              "bodyHtml": "배포 전·진행 중·실패 상태"
+              "labelHtml": "목표",
+              "bodyHtml": "공유 주소에서 핵심 흐름까지 직접 확인"
             },
             {
-              "labelHtml": "근거",
-              "bodyHtml": "실행 원본·오류·확인 기록"
+              "labelHtml": "막힌 경우",
+              "bodyHtml": "실행 원본·실패 단계·오류·다음 행동 기록"
             },
             {
-              "labelHtml": "다음",
-              "bodyHtml": "확인한 원인·모르는 점·다음 행동"
+              "labelHtml": "제출 기준",
+              "bodyHtml": "미배포 상태의 인정 여부는 운영진 안내 확인"
             }
           ]
         }
       ],
       "actionLabel": "직접 확인",
-      "actionHtml": "미배포를 배포 완료로 표시하지 마세요.",
+      "actionHtml": "주소 발급과 동작 확인을 구분해 적으세요.",
       "notes": {
-        "briefHtml": "<h3>배포 미완료</h3><p>미배포를 배포 완료로 표시하지 마세요.</p>",
+        "briefHtml": "<h3>배포 미완료</h3><p>주소 발급과 동작 확인을 구분해 적으세요.</p>",
         "summary": "예시·직접 해보기·완료 기준 펼치기",
-        "bodyHtml": "<p>환경이나 계정 문제로 배포가 막히면 로컬 실행 방법과 원본, 실패 단계와 사유를 정리합니다. 제출 인정 범위는 기관 안내를 따릅니다. 동작 영상을 원본과 실행 방법의 대체물로만 제출하지 않습니다.</p><p>원인을 아직 모르면 추측을 확정해서 쓰지 말고, 확인한 오류와 다음에 확인할 항목을 적으세요. 수업에서는 배포를 시도하고 실제 주소에서 확인하는 것까지 진행하며, 막혔을 때의 기록은 그 진행 상태를 설명하는 자료입니다.</p>"
+        "bodyHtml": "<p>로컬 실행 방법과 확인 기록은 문제를 재현하기 위한 자료입니다. 배포 성공으로 표시하지 마세요. 영상만으로 원본을 대체하지 않습니다.</p>"
       }
     },
     {
@@ -539,18 +539,12 @@
         }
       ],
       "actionLabel": "직접 확인",
-      "actionHtml": "전체 서비스 완성은 필수가 아닙니다.",
+      "actionHtml": "앞서 작성한 ④ 제출 정리에서 최종 기록을 복사하세요.",
       "notes": {
         "briefHtml": "<h3>Part 4-2 제출</h3><p>전체 서비스 완성은 필수가 아닙니다.</p>",
         "summary": "예시·직접 해보기·완료 기준 펼치기",
         "bodyHtml": "<p>기능의 크기나 강사 화면과의 유사성보다 요구사항을 전달하고 결과를 확인·수정한 과정을 설명합니다. 실제 연결·예시 데이터·미구현 구분을 반드시 포함하세요.</p>"
-      },
-      "demoLinks": [
-        {
-          "label": "제출 묶음 정리하기",
-          "path": "day/51/demo/?step=submit"
-        }
-      ]
+      }
     },
     {
       "id": "D51-L16",
@@ -656,32 +650,32 @@
       "label": "회고",
       "role": "task",
       "className": "",
-      "titleHtml": "잘된 요청과 판단을<br>다음 작업에 가져갑니다.",
+      "titleHtml": "AI의 제안 중 무엇을<br>내 판단으로 바꿨나요?",
       "blocks": [
         {
           "type": "steps",
           "items": [
             {
-              "labelHtml": "유효한 요청",
-              "bodyHtml": "어떤 자료와 기준이 도움이 됐나"
+              "labelHtml": "Part 3-3",
+              "bodyHtml": "사용자와 브랜드를 정한 이유"
             },
             {
-              "labelHtml": "사람의 판단",
-              "bodyHtml": "무엇을 직접 확인하고 고쳤나"
+              "labelHtml": "Part 4-1",
+              "bodyHtml": "구조·배치·동작을 이해한 순간"
             },
             {
-              "labelHtml": "다음 질문",
-              "bodyHtml": "어떤 가정과 제약을 검토할까"
+              "labelHtml": "Part 4-2",
+              "bodyHtml": "AI의 결과를 직접 검증하고 고친 사례"
             }
           ]
         }
       ],
       "actionLabel": "직접 확인",
-      "actionHtml": "기능 목록보다 배운 방법을 설명하세요.",
+      "actionHtml": "한 가지 결정을 골라 수정 전후를 설명하세요.",
       "notes": {
-        "briefHtml": "<h3>회고</h3><p>기능 목록보다 배운 방법을 설명하세요.</p>",
+        "briefHtml": "<h3>회고</h3><p>한 가지 결정을 골라 수정 전후를 설명하세요.</p>",
         "summary": "예시·직접 해보기·완료 기준 펼치기",
-        "bodyHtml": "<p>AI가 자동으로 해결했다는 설명 대신, 계획을 조정한 이유와 실제 결과를 판단한 근거를 남깁니다. 오류가 없었다면 어떤 조건에서 확인했는지 설명합니다.</p>"
+        "bodyHtml": "<p>강사 예제로 연습했다면 예제에서 발견한 문제와 자신의 프로젝트에 적용할 방법을 연결합니다. ⑤ 회고를 작성한 뒤 최종 기록에 포함했는지 확인하세요.</p>"
       },
       "demoLinks": [
         {
@@ -695,32 +689,32 @@
       "label": "이후 프로젝트",
       "role": "task",
       "className": "",
-      "titleHtml": "이번 연습을 바탕으로<br>서비스의 범위를 다시 설계합니다.",
+      "titleHtml": "이제 내 서비스에서<br>무엇을 먼저 검증할까요?",
       "blocks": [
         {
           "type": "steps",
           "items": [
             {
-              "labelHtml": "이어갈 것",
-              "bodyHtml": "브랜드 약속·기획 근거·구현 경험"
+              "labelHtml": "기획",
+              "bodyHtml": "사용자가 끝내야 할 일 하나"
             },
             {
-              "labelHtml": "검토할 것",
-              "bodyHtml": "사용자 흐름·기술·운영 조건"
+              "labelHtml": "구현",
+              "bodyHtml": "예시 데이터에서 실제 연결로 바꿀 부분"
             },
             {
-              "labelHtml": "결정할 것",
-              "bodyHtml": "실제 연결 범위와 우선순위"
+              "labelHtml": "검증",
+              "bodyHtml": "다른 사람이 성공했는지 판단할 기준"
             }
           ]
         }
       ],
       "actionLabel": "직접 확인",
-      "actionHtml": "Part 3-3의 기획으로 돌아가 다음 질문을 정리하세요.",
+      "actionHtml": "다음 프로젝트에서 가장 먼저 확인할 질문을 남기세요.",
       "notes": {
-        "briefHtml": "<h3>이후 프로젝트</h3><p>Part 3-3의 기획으로 돌아가 다음 질문을 정리하세요.</p>",
+        "briefHtml": "<h3>이후 프로젝트</h3><p>다음 프로젝트에서 가장 먼저 확인할 질문을 남기세요.</p>",
         "summary": "예시·직접 해보기·완료 기준 펼치기",
-        "bodyHtml": "<p>이번 챕터의 예시 기능은 전체 서비스의 구현 가능성을 증명하지 않습니다. 이후 프로젝트에서 실제 데이터·연동·운영 제약을 검토하고 필요한 범위를 구체화합니다.</p>"
+        "bodyHtml": "<p>여러분은 AI가 만든 화면을 직접 판단하고, 원하는 방향으로 수정하고, 다른 사람이 확인할 수 있도록 준비했습니다. 다음 프로젝트에서는 Part 3-3의 기획으로 돌아가 실제 사용자를 만나 어떤 가정을 먼저 검증할지 정해 보세요.</p>"
       }
     }
   ]
